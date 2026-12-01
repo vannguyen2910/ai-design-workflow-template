@@ -39,8 +39,8 @@ Then you go through the stages:
 |---|---|---|
 | A new interview or survey | Save the file (anonymised) in `work/` | `Extract insights from the file <file-name>. Propose first, do not create.` |
 | Images, wireframes, a prototype | Drop them into a new folder in `work/` | `Add the files in the folder <folder-name> to the report.` |
-| A design decision | No file needed first | `Record a decision: <one sentence>. It tests hypothesis H1. Reason: <...>. Not accepted yet.` |
-| A new need or hypothesis | No file needed first | `Record a user need: <one sentence>. Impact <high/medium/low>, because <reason>.` |
+| A design decision | No file needed first | `Record an insight: <one sentence>. It links to I6. Reason: <...>. Not accepted yet.` |
+| A new insight | No file needed first | `Record an insight: <one sentence>. Source: <...>. Severity <0 to 4>, because <reason>.` |
 | A measured result after launch | No file needed first | `Metric M1 measured <number> on <date>, the target was <...>. Verdict: <met / missed>.` |
 
 **Where things go:** work you have done lives in `work/`; what you learned and decided lives in `insights/`. Each piece of information is written in one place only.
@@ -62,7 +62,7 @@ The report changes only when it is rebuilt. Just added a file and do not see it?
 | Word | Meaning |
 |---|---|
 | **Hub** | The whole project folder and the `index.html` report that shows it |
-| **Item** | A need, hypothesis, metric, decision, evidence or finding. Each item is one file in `insights/` |
+| **Insight** | One thing learned, in one standard shape: the insight, its source, its severity, its limits, what it means, and what it links to. Each insight is one file in `insights/` |
 | **Working file** | A file in `work/` (for example `scope.md`) |
 | **Step card** | A ready-made procedure for the AI to run (it lives in `skills/`, outside the project and shared). You do not need to name it: say what you want done and the AI picks the right procedure |
 | **Context** | The files in `context/` that the AI reads first in every step |
@@ -76,7 +76,7 @@ The report changes only when it is rebuilt. Just added a file and do not see it?
 | "assumed" | Nobody has confirmed this number |
 | "Draft" / "verified" | Not checked yet / I have checked it |
 | "Proposed" / "accepted" | A decision just suggested / a decision that has been accepted |
-| "Link to H1" | Record the relationship to item H1 (for example the decision tests hypothesis H1) |
+| "Link to I6" | Add I6 to the links of the insight, with a few words on how they relate |
 | "Rebuild the report" | Refresh the report from the current files so the menu and the tables match the latest changes |
 
 To understand more deeply how the workspace works, tell the AI: *"Explain to me how this workspace works."*

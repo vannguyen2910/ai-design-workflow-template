@@ -711,13 +711,13 @@ def diagram(title, jn, je, lanes, main, legend, out_name):
 
 
 def load_decision_codes(case_dir):
-    """solution code -> [decision IDs], from the `solutions` property of insights/decisions/*.md"""
+    """solution code -> [decision IDs], from the `solutions` property of insights/I*.md"""
     out = {}
-    d = os.path.join(case_dir, "insights", "decisions")
+    d = os.path.join(case_dir, "insights")
     if not os.path.isdir(d):
         return out
     for fn in sorted(os.listdir(d)):
-        m = re.match(r"([A-Z]\d+)\.md$", fn)
+        m = re.match(r"(I\d+)\.md$", fn)
         if not m:
             continue
         txt = open(os.path.join(d, fn), encoding="utf-8").read()
@@ -812,7 +812,7 @@ def main():
                     "to the current look; no Mermaid source needed")
     ap.add_argument("--title", default="", help="product name used in diagram titles")
     ap.add_argument("--legend", default="", help='names for solution-code letters, e.g. "A=Onboarding,D=Discover,P=Plan"')
-    ap.add_argument("--project", "--case", dest="case", default="", help="project folder holding insights/decisions (default: the project you are standing in)")
+    ap.add_argument("--project", "--case", dest="case", default="", help="project folder holding insights/ (default: the project you are standing in)")
     ap.add_argument("--layout", choices=["scroll", "archify"], default="scroll",
                     help="scroll: one horizontal row per phase with a sideways scroll bar (default); "
                          "archify: checked archify diagrams, long chains wrap into rows of 6")

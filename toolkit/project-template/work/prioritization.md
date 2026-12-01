@@ -23,4 +23,4 @@ More than 3 opportunities compete for attention.
 |  |  |  |  |  |  |
 
 ## Ask the AI tool
-> Rank the opportunities in insights/opportunities by impact and confidence from the evidence given. I decide the final order; just show your reasoning.
+> Rank the insights in insights/ by severity and confidence from the evidence given. I decide the final order; just show your reasoning.

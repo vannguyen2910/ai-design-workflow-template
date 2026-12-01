@@ -8,13 +8,13 @@ takeaways:
   - "A single HTML file (about 2.6 MB after the images were compressed), nothing to install and no separate network needed for data; it uses React and fonts loaded from a CDN, so it needs the internet to open."
   - "It is a reference for developers and for the test round, not production code."
 supports:
-  - "[[D1]]"
-  - "[[D2]]"
-  - "[[D3]]"
-  - "[[D4]]"
-  - "[[D5]]"
-  - "[[D6]]"
-  - "[[D7]]"
+  - "[[I12]]"
+  - "[[I13]]"
+  - "[[I14]]"
+  - "[[I15]]"
+  - "[[I16]]"
+  - "[[I17]]"
+  - "[[I18]]"
 embed: true
 ---
 # Final prototype: Travel Buddy

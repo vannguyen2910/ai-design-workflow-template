@@ -14,7 +14,7 @@ Turn a new piece of research (interview, survey, test results) into items in `in
 | When | After you add a research file to `work/` (or `work/<name>/index.md`) and want to bring what was learned into the hub |
 | Before | Anonymise the data, save a checkpoint (commit or copy the folder) |
 | Working file | None. The result is written into `insights/` and the document's `supports` property |
-| Related | `../../toolkit/tools/new-item.py` (creates items), `../../skills/refresh-hub/SKILL.md` (checks the warnings afterwards) |
+| Related | `../../toolkit/tools/new-item.py` (creates insights), `../../skills/refresh-hub/SKILL.md` (checks the warnings afterwards) |
 
 The hub does **not extract insights by itself** from files in `work/`. This workflow is the step that does that, and you approve before any file is created.
 
@@ -25,9 +25,9 @@ The hub does **not extract insights by itself** from files in `work/`. This work
 **Output:** A proposal table right in the chat. **No file is created yet.**
 
 **Instruction:**
-> Read the new document. Propose the insights that are in that document itself, one table row per insight with: (1) a short excerpt or quote code as the source, (2) the proposed item type (evidence, opportunity, finding, hypothesis), (3) a one-sentence title, (4) its relationships to existing items (`tests`, `serves`, `found_in`...) using codes that really exist, (5) whether it **reinforces**, **contradicts** or is **new** compared with the existing items, (6) how sure it is: one source or several.
+> Read the new document. Propose the insights that are in that document itself, one table row per insight with: (1) a short excerpt or quote code as the source, (2) the area it belongs to (a topic, free text), (3) a one-sentence title, (4) its links to existing insights using codes that really exist, (5) whether it **reinforces**, **contradicts** or is **new** compared with the existing items, (6) how sure it is: one source or several.
 >
-> Rules: use only what is in the document, do not infer more. An interview or a test is always one evidence; propose a new opportunity only when the need is not in the list yet. If an insight contradicts an existing item, say so clearly and do not merge them. Do not set any decision to `accepted`, and do not pick a rank or an impact yourself: leave it empty for me to decide.
+> Rules: use only what is in the document, do not infer more. Say how many people or notes stand behind each insight. Propose a new insight only when it is not in the list yet. If an insight contradicts an existing item, say so clearly and do not merge them. Do not set `resolution` to `fixed` or `accepted`, and do not pick a severity yourself: leave it empty for me to decide.
 
 **Check:** Open the document and cross-check any three rows: is the source really there?
 **Failure sign:** An insight with no source in the document; an item code in the relationship column that does not exist; the AI merged a contradicting insight into an old item without saying so.
@@ -38,7 +38,7 @@ The hub does **not extract insights by itself** from files in `work/`. This work
 **Input:** The proposal table from step 1
 **Output:** The list of approved rows, with your edits
 
-For each row pick one: keep it, edit the title or the relationships, or cut it. For a new opportunity, say the `impact`, the `confidence` and the reason for the rank yourself (or leave it empty and fill it in later).
+For each row pick one: keep it, edit the title or the relationships, or cut it. For each kept row, say the severity (0 to 4) and why yourself (or leave it empty and fill it in later).
 
 **Check:** Can you defend each kept row by pointing to a passage in the document?
 **Failure sign:** Keeping a row only because the AI wrote it in a way that sounds reasonable.
@@ -50,7 +50,7 @@ For each row pick one: keep it, edit the title or the relationships, or cut it. 
 **Output:** New files in `insights/<type>/`
 
 **Instruction:**
-> For each approved row, run `python3 ../../toolkit/tools/new-item.py <type> --title "..." <relationships> --no-build`. For the evidence of an interview or a test that has taken place: `--status run --participants <number of people>`. Do not overwrite files. After creating them, fill in the content of each file with what is in the document, with its source. If the command says a code does not exist, stop and ask me, do not guess.
+> For each approved row, run `python3 ../../toolkit/tools/new-item.py --title "..." --links <codes> --source "<quote or document>" --severity <0 to 4 if you rated it> --no-build`. Do not overwrite files. After creating them, fill in the content of each file with what is in the document, with its source. If the command says a code does not exist, stop and ask me, do not guess.
 
 **Check:** Open two of the new files: do the title, the relationships and the source match the row you approved?
 **Failure sign:** More files were created than rows approved; an item has `status: run` but the test never ran.

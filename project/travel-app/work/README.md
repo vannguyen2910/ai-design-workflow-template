@@ -52,7 +52,7 @@ In any page or item (a stage page, a decision, evidence, a finding), write:
 ![Image description](path/image.png)
 ```
 
-The path is counted **from the file you are writing in**. For example in `insights/decisions/D4.md`, if the image is at `work/wireframes/3-plan.png`, write `![Plan screen](wireframes/3-plan.png)`. Videos are inserted with the same syntax (`![demo](../../work/flow/demo.mp4)`). For PDFs and HTML, use a normal link or way 1.
+The path is counted **from the file you are writing in**. For example in `insights/I16.md`, if the image is at `work/wireframes/3-plan.png`, write `![Plan screen](wireframes/3-plan.png)`. Videos are inserted with the same syntax (`![demo](../../work/flow/demo.mp4)`). For PDFs and HTML, use a normal link or way 1.
 
 ### Files the report does not pick up
 

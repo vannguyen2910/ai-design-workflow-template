@@ -9,11 +9,11 @@ takeaways:
   - "Flexible planning is the most important feature (4.38/5), ahead of the journal (3.62/5)."
   - "Price is the number 1 barrier to trying it (7 of 13); location privacy is rising (4 of 13)."
 supports:
-  - "[[O1]]"
-  - "[[O2]]"
-  - "[[O3]]"
-  - "[[O4]]"
-  - "[[O5]]"
+  - "[[I1]]"
+  - "[[I2]]"
+  - "[[I3]]"
+  - "[[I4]]"
+  - "[[I5]]"
 source: "sources/anonymised/05_Research_Synthesis.md"
 media:
   - "sources/anonymised/04_User_Survey.md"

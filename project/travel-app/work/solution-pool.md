@@ -8,10 +8,10 @@ takeaways:
   - "Solutions that serve all three kinds of user: peer tips, safety context, offline, free-first, value-first onboarding."
   - "Unresolved tension: automatic recording versus location privacy."
 supports:
-  - "[[O1]]"
-  - "[[O2]]"
-  - "[[O3]]"
-  - "[[O4]]"
-  - "[[O5]]"
+  - "[[I1]]"
+  - "[[I2]]"
+  - "[[I3]]"
+  - "[[I4]]"
+  - "[[I5]]"
 source: "original-docs/07_Solution_Pool.md"
 ---

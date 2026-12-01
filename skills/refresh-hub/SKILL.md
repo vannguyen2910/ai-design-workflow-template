@@ -18,7 +18,7 @@ Ask the AI to read the item files and list what is not linked, does not match or
 ## Step 1: Review (AI)
 
 **Who:** AI
-**Input:** `insights/opportunities/*.md`, `insights/hypotheses/*.md`, `insights/metrics/*.md`, `insights/decisions/*.md`, `insights/evidence/*.md`, `insights/findings/*.md`, `standards/gates.md`, `standards/principle-checks.md`
+**Input:** `insights/I*.md`, `standards/gates.md`, `standards/principle-checks.md`
 **Output:** The list of problems found, answered in the chat. Nothing is written to a file.
 
 **Instruction:**

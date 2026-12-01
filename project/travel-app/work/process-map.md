@@ -9,12 +9,12 @@ takeaways:
   - "A visitor can browse without an account, and the chat with a local only opens when both sides have shown interest."
   - "Four steps have no source yet: the sign-up screen, where the crowd signal gets its data, how a traveler finds one specific local, and editing what was recorded before the journal is built."
 supports:
-  - "[[D2]]"
-  - "[[D3]]"
-  - "[[D4]]"
-  - "[[D5]]"
-  - "[[D6]]"
-  - "[[D7]]"
+  - "[[I13]]"
+  - "[[I14]]"
+  - "[[I15]]"
+  - "[[I16]]"
+  - "[[I17]]"
+  - "[[I18]]"
 source: "process-map-diagram/process-map.html"
 media:
   - "process-map-diagram/process-map.html"

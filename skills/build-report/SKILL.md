@@ -25,7 +25,7 @@ Turning Markdown into HTML is a deterministic transformation. The script gives t
 | In | Not in |
 |---|---|
 | `README.md`, `context/`, `stages/`, `work/`, `insights/`, `standards/` | Sections with "(AI draft)" in the heading, `work/sources/` |
-| Every item file (O, H, M, D, E) | `_personal/`, `work/sources/`, `AGENTS.md`, `../../skills/*.md` |
+| Every insight file (`insights/I*.md`) | `_personal/`, `work/sources/`, `AGENTS.md`, `../../skills/*.md` |
 | `insights/project-log.md`, `standards/principle-checks.md` | `../../toolkit/guides/03-how-the-hub-works.md` (a guide for the writer) |
 
 The "How to fill" blocks are left out of the report. Links to files outside the report show as dotted-underlined text and cannot be clicked.

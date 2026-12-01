@@ -33,7 +33,7 @@ For example: a rare error that wipes out all the data can be level 4. An annoyan
 
 ## Using this scale in the hub
 
-- Each finding is a file in `insights/findings/` with the properties `severity` (0 to 4) and `principle` (see [Principle checks](principle-checks.md)). The report ranks findings by level by itself, and the Findings page in Stages shows the list.
+- Each insight is a file in `insights/` with the properties `severity` (0 to 4, empty if not rated yet) and `principles` (see [Principle checks](principle-checks.md)). The report ranks findings by level by itself, and the Findings page in Stages shows the list.
 - At the Deliver gate, check 4b requires findings to be ranked by importance: use this scale.
 - Level **4** blocks handoff: the report warns while a level 4 finding still has `resolution: open`, and flags the decision that is affected.
 - Level **3** needs a clear decision: fix it, or accept it as a trade-off and record it in `insights/project-log.md`.

@@ -14,9 +14,9 @@ The report is an OUTPUT. Never edit it by hand: change the markdown and export a
 Included : README.md, stages/, work/, insights/, standards/ and context/
 Excluded : AI drafts, _personal/, work/sources/, AGENTS.md
 
-Layout: Overview, Context, Stages, Work, Insights, Standards (one menu item per top-level folder). Items (O, H, M, D, E) are not in the menu:
-they live in the Trace tab as a tree  Opportunity > Hypothesis > Decision / Evidence / Metric, with search
-and filters, so the report still works with hundreds of items.
+Layout: Overview, Context, Stages, Work, Insights, Standards (one menu item per top-level folder). Insights are not in the menu:
+they live in the Insights page as cards, a tree grouped by area, or a table, with search
+and filters, so the report still works with hundreds of insights. Every item is one kind of file: an insight.
 """
 import argparse
 import base64
@@ -49,19 +49,11 @@ import csv
 import shutil
 import urllib.parse
 
-TYPES = [
-    # letter, folder, singular, plural
-    ("O", "opportunities", "Opportunity", "Opportunities"),
-    ("H", "hypotheses", "Hypothesis", "Hypotheses"),
-    ("M", "metrics", "Metric", "Metrics"),
-    ("D", "decisions", "Design decision", "Decisions"),
-    ("E", "evidence", "Evidence", "Evidence"),
-    ("F", "findings", "Finding", "Findings"),
-]
+TYPES = [("I", "insights", "Insight", "Insights")]  # one kind of item: every card is an insight
 LETTER_NAME = {t[0]: t[2] for t in TYPES}
 EXCLUDE_HUB_FILES = {"how-the-hub-works.md"}
-VI_NAME = {"O": ("Opportunity", "Opportunity"), "H": ("Hypothesis", "Hypothesis"), "M": ("Metric", "Metric"),
-           "D": ("Decision", "Design decision"), "E": ("Evidence", "Evidence"), "F": ("Finding", "Finding")}
+VI_NAME = {"I": ("Insight", "Insight")}
+NOT_WRITTEN = "_Not written yet._"
 CLOSED_STATES = {"shipped", "superseded", "dropped"}
 SEVERITY_LABEL = {"0": "0 · Not a problem", "1": "1 · Cosmetic", "2": "2 · Minor", "3": "3 · Major", "4": "4 · Catastrophe"}
 RESOLUTION_LABEL = {"open": "Open", "fixed": "Fixed", "accepted": "Accepted", "deferred": "Deferred"}
@@ -69,7 +61,7 @@ RESOLVED = {"fixed", "accepted", "deferred"}
 STATE_LABEL = {"proposed": "Proposed", "accepted": "Accepted", "active": "Active", "shipped": "Shipped", "superseded": "Superseded", "dropped": "Dropped"}
 VERDICT_LABEL = {"pending": "Not measured", "met": "Target met", "missed": "Target missed", "inconclusive": "Inconclusive"}
 LEVEL_LABEL = {"high": "High", "medium": "Medium", "low": "Low"}
-VI_SHORT = {"O": "Opportunity", "H": "Hypothesis", "M": "Metric", "D": "Decision", "E": "Evidence", "F": "Finding"}
+VI_SHORT = {"I": "Insight"}
 PROP_LABEL = {"type": "Type", "rank": "Rank", "evidence": "Evidence source", "serves": "Serves need", "metric": "Metric",
               "tests": "Tests hypothesis", "follows": "Follows principle", "pulls_against": "Pulls against principle",
               "measures": "Measures metric", "status": "Status", "baseline": "Baseline", "measured_by": "Measured by",
@@ -78,16 +70,15 @@ PROP_LABEL = {"type": "Type", "rank": "Rank", "evidence": "Evidence source", "se
               "impact": "Impact", "confidence": "Confidence", "rank_reason": "Rank reason",
               "target": "Target", "measured_on": "Measured on", "verdict": "Verdict", "solutions": "Solution codes",
               "severity": "Severity", "found_in": "Found in", "affects": "Affects decision",
-              "principle": "Principle violated", "resolution": "Resolution"}
+              "principle": "Principle violated", "resolution": "Resolution",
+              "links": "Links", "principles": "Principles", "aliases": "Old codes"}
 VALUE_LABEL = {"status": {"assumed": "Assumed", "planned": "Planned", "run": "Run"},
                "participants_type": {"simulated": "Simulated", "real": "Real users"},
                "state": STATE_LABEL,
                "verdict": VERDICT_LABEL, "impact": LEVEL_LABEL, "confidence": LEVEL_LABEL,
                "severity": SEVERITY_LABEL,
                "resolution": RESOLUTION_LABEL}
-BACK_LABEL = {"serves": "Served by", "metric": "Metric of", "tests": "Tested by",
-              "measures": "Measured by", "follows": "Followed by", "pulls_against": "Pulled against by",
-              "found_in": "Has finding", "affects": "Affected by finding"}
+BACK_LABEL = {"links": "Linked insights"}
 STATUS_VI = {"open": "Open", "passed": "Passed", "failed": "Failed"}
 AGREE_VI = {"agreed": "Agreed", "pending": "Pending", "not available": "Not available"}
 
@@ -407,8 +398,14 @@ def _front(md):
     return data, md[m.end():]
 
 
-REL_KEYS = ("serves", "metric", "tests", "measures", "follows", "pulls_against", "found_in", "affects", "principle")
-TYPE_WORD = {"O": "opportunity", "H": "hypothesis", "M": "metric", "D": "decision", "E": "evidence", "F": "finding"}
+REL_KEYS = ("links", "principles")
+TYPE_WORD = {"I": "insight"}
+
+
+def _section(body, name):
+    """Text under "## name" in an insight file, "" if the section is missing."""
+    m = re.search(r"^##\s+%s\s*\n(.*?)(?=^##\s|\Z)" % re.escape(name), body or "", flags=re.M | re.S)
+    return m.group(1).strip() if m else ""
 
 
 def _ids(value):
@@ -417,7 +414,7 @@ def _ids(value):
     v = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", value or "")
     v = re.sub(r"\[\[([^\]]+)\]\]", r"\1", v)
     v = re.sub(r"\]\([^)]*\)", "]", v)
-    return re.findall(r"\b([OHMDEFP]\d+)\b", v)
+    return re.findall(r"\b([OHMDEFIP]\d+)\b", v)  # O H M D E F are the old codes, kept as aliases
 
 
 def _natkey(s):
@@ -588,114 +585,55 @@ def auto_checks(G, principles):
     """Checks of the gates that the data can answer by itself: check id -> (ok or None, detail).
     They are shown next to the status a person set; they never change it."""
     out = {}
-    PLACEHOLDERS = ("quote ID hoặc nguồn", "quote ID or source")  # the template text, in either language
-    NO_SOURCE = ("chưa có", "none yet")
-
-    def has_src(o):
-        v = str(G.items[o].meta.get("evidence", "")).strip()
-        return bool(v) and v.lower() not in NO_SOURCE and not any(ph in v for ph in PLACEHOLDERS)
-
-    O = [o for o in G.O if o not in G.closed]
-    H = [h for h in G.H if h not in G.closed]
-    D = [d for d in G.D if d not in G.closed]
-    if O:
-        n = sum(1 for o in O if has_src(o))
+    I = [i for i in G.I if i not in G.closed]
+    if I:
+        n = sum(1 for i in I if G.has_source(i))
         for cid in ("1b", "2a"):
-            out[cid] = (n == len(O), "%d of %d opportunities have an evidence source" % (n, len(O)))
-    if H:
-        n = sum(1 for h in H if G.tests_of(h) and G.metric.get(h))
-        out["2c"] = (n == len(H), "%d of %d hypotheses have evidence and a metric" % (n, len(H)))
+            out[cid] = (n == len(I), "%d of %d insights have a source" % (n, len(I)))
+        rated = [i for i in I if G.severity[i] is not None]
+        if rated:
+            bad = [i for i in rated if not G.has_source(i)]
+            out["4b"] = (not bad, "%d rated insights, %d without a source" % (len(rated), len(bad)))
     real = [(k, nm, chk) for k, (nm, chk) in principles.items() if not nm.startswith("(")]
     if real:
         n = sum(1 for _, _, chk in real if chk.strip())
         out["2d"] = (n == len(real), "%d of %d principles have a yes/no question" % (n, len(real)))
-    if D:
-        unlinked = sum(1 for d in D if not any(G.serves.get(h) for h in G.tests.get(d, [])))
-        unserved = sum(1 for o in O if not any(G.decisions_of(h) for h in G.hyps_of(o)))
-        out["3b"] = (unlinked == 0 and unserved == 0, "%d decisions not traced to a need, %d opportunities without a decision" % (unlinked, unserved))
-        n = sum(1 for d in D if G.follows.get(d) or G.strains.get(d))
-        out["3c"] = (n == len(D), "%d of %d decisions checked against principles" % (n, len(D)))
-    if H:
-        def kind(t):
-            m = G.items[t].meta
-            return not (str(m.get("status", "")).lower() == "planned" or str(m.get("participants_type", "")).lower() == "simulated")
-        n = sum(1 for h in H if any(kind(t) for t in G.tests_of(h)))
-        out["4a"] = (n == len(H), "%d of %d hypotheses have evidence from real users" % (n, len(H)))
-    if G.F:
-        bad = [f for f in G.F if G.severity[f] is None or not G.found_in[f]]
-        out["4b"] = (not bad, "%d findings, %d missing severity or source" % (len(G.F), len(bad)))
     return out
 
 
 # --------------------------------------------------------------------------- graph
 def _gen_tables(G, page_dir):
-    """The six tables of the stage pages, built from the item files (the single source of truth)."""
-    def link(i):
-        p = G.items[i]
-        folder = {"O": "opportunities", "H": "hypotheses", "M": "metrics", "D": "decisions", "E": "evidence", "F": "findings"}[p.letter]
-        rel = os.path.relpath(p.path, page_dir).replace(os.sep, "/")
-        return "[%s](%s)" % (i, rel)
-
-    def ids(xs):
-        return ", ".join(xs) if xs else "—"
-
+    """The tables of the stage pages, built from the insight files (the single source of truth)."""
     def row(cells):
         return "| " + " | ".join(str(c).replace("|", "\\|").replace("\n", " ") for c in cells) + " |"
 
     def table(head, rows):
         return "\n".join([row(head), "|" + "---|" * len(head)] + rows)
 
-    T = {}
-    def lvl(o, k):
-        v = str(G.items[o].meta.get(k) or "").strip().lower()
-        return LEVEL_LABEL.get(v, v) or "\u2014"
+    def link(i):
+        return "[%s](%s)" % (i, os.path.relpath(G.items[i].path, page_dir).replace(os.sep, "/"))
 
-    def met(m, k, dash="\u2014"):
-        return str(G.items[m].meta.get(k) or "").strip() or dash
+    def sev(i):
+        return SEVERITY_LABEL.get(str(G.severity[i]), "").replace(" \u00b7 ", " ") if G.severity[i] is not None else "not rated"
 
-    T["opportunities"] = table(["Rank", "ID", "Opportunity", "Impact", "Confidence", "Rank reason"], [
-        row([n + 1, link(o), G.items[o].title, lvl(o, "impact"), lvl(o, "confidence"), met(o, "rank_reason")]) for n, o in enumerate(G.O)])
-    T["hypotheses"] = table(["ID", "Hypothesis", "Serves", "Evidence"], [
-        row([link(h), G.items[h].title, ids(G.serves.get(h, [])), ", ".join(G.tests_of(h)) or "none yet"]) for h in G.H])
-    T["metrics"] = table(["ID", "Metric", "Baseline", "Target", "Result", "Verdict"], [
-        row([link(m), G.items[m].title, met(m, "baseline", "unknown"), met(m, "target"), met(m, "result"),
-             VERDICT_LABEL.get(met(m, "verdict", "pending").lower(), met(m, "verdict", "pending"))]) for m in G.M])
-    T["decisions"] = table(["ID", "Decision", "Tests", "Follows principle", "Pulls against principle", "Owner", "Date", "State"], [
-        row([link(d), G.items[d].title, ids(G.tests.get(d, [])), ids(G.follows.get(d, [])), ids(G.strains.get(d, [])),
-             met(d, "owner"), met(d, "decided_on"), STATE_LABEL.get(G.state.get(d, ""), G.state.get(d) or "\u2014")]) for d in G.D])
-    T["evidence"] = table(["ID", "Evidence", "Tests", "Measures"], [
-        row([link(e), G.items[e].title, ids(G.tests.get(e, [])), ids(G.measures.get(e, []))]) for e in G.E])
-
-    def opps_of_metric(m):
-        hs = [h for h in G.H if m in G.metric.get(h, [])]
-        return hs, sorted({o for h in hs for o in G.serves.get(h, [])}, key=_natkey)
-
-    def outcome_row(m):
-        hs, os_ = opps_of_metric(m)
-        vd = met(m, "verdict", "pending").lower()
-        back = ids(os_) + (" (revisit)" if vd == "missed" and os_ else "")
-        return row([link(m), G.items[m].title, met(m, "target"), met(m, "result"), met(m, "measured_on"),
-                    VERDICT_LABEL.get(vd, vd), ids(hs), back])
-    T["outcomes"] = table(["ID", "Metric", "Target", "Result", "Measured on", "Verdict", "Hypothesis", "Opportunity behind it"],
-                          [outcome_row(m) for m in G.M])
-    fo = sorted(G.F, key=lambda f: (-(G.severity[f] if G.severity[f] is not None else -1), _natkey(f)))
-    T["findings"] = table(["ID", "Finding", "Severity", "Principle", "Found in", "Affects", "Resolution"], [
-        row([link(f), G.items[f].title,
-             SEVERITY_LABEL.get(str(G.severity[f]), "not rated").replace(" · ", " ") if G.severity[f] is not None else "not rated",
-             ids(G.principle_of.get(f, [])), ids(G.found_in.get(f, [])), ids(G.affects.get(f, [])),
-             G.resolution.get(f, "open").capitalize()]) for f in fo])
-    return T
+    def line(i):
+        return row([link(i), G.items[i].title, G.area[i] or "\u2014", sev(i), "yes" if G.has_source(i) else "none yet",
+                    ", ".join(G.links[i]) or "\u2014"])
+    head = ["ID", "Insight", "Area", "Severity", "Source", "Links"]
+    by_sev = sorted(G.I, key=lambda i: (-(G.severity[i] if G.severity[i] is not None else -1), _natkey(i)))
+    return {"insights": table(head, [line(i) for i in G.I]),
+            "severity": table(head, [line(i) for i in by_sev if G.severity[i] is not None])}
 
 
 # How much a warning matters. "block": the project's conclusions are not safe to hand off yet.
 # "review": worth a look, the owner decides. "info": housekeeping; listed, never counted, no badge on items.
 WARN_TIER = {
-    "no-need": "block", "d-no-owner": "review", "o-no-reason": "review", "m-no-target": "review", "m-no-result": "review", "m-missed": "review", "f-sev4": "block", "d-open-finding": "block", "gate-mismatch": "block", "log-unknown-id": "block",
-    "strain": "review", "unserved": "review", "untested": "review", "nometric": "review", "no-real-evidence": "review",
-    "f-sev3": "review", "f-noevidence": "review", "f-nosev": "review", "simulated": "review", "no-log": "review",
-    "planned": "info", "art-orphan": "info", "principles": "info",
+    "i-sev4": "block", "gate-mismatch": "block", "log-unknown-id": "block",
+    "i-sev3": "review", "i-no-link": "review", "i-no-source": "review", "no-log": "review",
+    "i-nosev": "info", "i-incomplete": "info", "art-orphan": "info", "principles": "info",
 }
 TIER_LABEL = {"block": "Fix before handoff", "review": "Worth a look", "info": "Housekeeping"}
+STANDARD_SECTIONS = ("Insight", "Sources", "Severity", "Limitations", "Implication")
 
 
 def warn_tier(kind):
@@ -706,40 +644,36 @@ class Graph(object):
     def __init__(self, items, principles):
         self.items = {p.id: p for p in items}
         self.principles = principles
-        # Optional properties on any item: `area` (a topic, free text) and `state`.
-        # A closed item (shipped, superseded, dropped) is hidden by default and raises no warnings.
+        # Old codes (O1, D3...) live on as `aliases`, so older notes and documents still resolve.
+        self.alias = {}
+        for i, p in self.items.items():
+            a = p.meta.get("aliases", [])
+            for x in (a if isinstance(a, list) else [a]):
+                if str(x).strip():
+                    self.alias[str(x).strip()] = i
+        # Optional properties on any insight: `area` (a topic, free text) and `state`.
+        # A closed insight (shipped, superseded, dropped) is hidden by default and raises no warnings.
         self.area = {i: str(p.meta.get("area") or "").strip() for i, p in self.items.items()}
         self.state = {i: str(p.meta.get("state") or "").strip().lower() for i, p in self.items.items()}
         self.closed = {i for i, st in self.state.items() if st in CLOSED_STATES}
-        g = lambda i, k: _ids(self.items[i].meta.get(k, ""))
-        self.serves = {i: [x for x in g(i, "serves") if x in self.items] for i, p in self.items.items() if p.letter == "H"}
-        self.metric = {i: [x for x in g(i, "metric") if x in self.items] for i, p in self.items.items() if p.letter == "H"}
-        self.tests = {i: [x for x in g(i, "tests") if x in self.items] for i, p in self.items.items() if p.letter in "DE"}
-        self.measures = {i: [x for x in g(i, "measures") if x in self.items] for i, p in self.items.items() if p.letter == "E"}
-        self.follows = {i: g(i, "follows") for i, p in self.items.items() if p.letter == "D"}
-        self.strains = {i: g(i, "pulls_against") for i, p in self.items.items() if p.letter == "D"}
-        # Findings: where a usability problem was seen, which decision it touches, how bad it is, and what was done.
-        self.found_in = {i: [x for x in g(i, "found_in") if x in self.items] for i, p in self.items.items() if p.letter == "F"}
-        self.affects = {i: [x for x in g(i, "affects") if x in self.items] for i, p in self.items.items() if p.letter == "F"}
-        self.principle_of = {i: [x for x in g(i, "principle") if x in principles] for i, p in self.items.items() if p.letter == "F"}
+        self.I = sorted(self.items, key=_natkey)
+        self.links = {i: [] for i in self.items}
+        for i, p in self.items.items():
+            for t in _ids(p.meta.get("links", "")):
+                t = self.resolve(t)
+                if t in self.items and t != i and t not in self.links[i]:
+                    self.links[i].append(t)
+        self.principle_of = {i: [x for x in _ids(p.meta.get("principles", "")) if x in principles] for i, p in self.items.items()}
+        self.back = {}
+        for src, ts in self.links.items():
+            for t in ts:
+                self.back.setdefault(t, []).append((src, "links"))
+
         def _sev(i):
             m = re.match(r"\s*([0-4])\b", str(self.items[i].meta.get("severity", "")))
             return int(m.group(1)) if m else None
-        self.severity = {i: _sev(i) for i, p in self.items.items() if p.letter == "F"}
-        self.resolution = {i: (str(p.meta.get("resolution") or "open").strip().lower()) for i, p in self.items.items() if p.letter == "F"}
-        letters = lambda L: sorted([i for i, p in self.items.items() if p.letter == L], key=_natkey)
-        self.O, self.H, self.M, self.D, self.E, self.F = [letters(L) for L in "OHMDEF"]
-        self.O.sort(key=lambda i: (self.items[i].rank, _natkey(i)))
-        self.back = {}
-        for src, p in self.items.items():
-            for label, val in p.meta.items():
-                if label not in REL_KEYS:
-                    continue
-                for t in _ids(val):
-                    if t in self.items and t != src:
-                        e = (src, label)
-                        if e not in self.back.setdefault(t, []):
-                            self.back[t].append(e)
+        self.severity = {i: _sev(i) for i in self.items}
+        self.resolution = {i: str(p.meta.get("resolution") or "open").strip().lower() for i, p in self.items.items()}
         self.warn = {}
         self.warnings = []  # (kind, [ids], text)
 
@@ -754,111 +688,42 @@ class Graph(object):
                 self.warn.setdefault(i, []).append(text)
         self.flag = flag
 
-        for d in self.D:
-            hs = self.tests.get(d, [])
-            if not hs or all(not self.serves.get(h) for h in hs):
-                flag("no-need", [d], "This decision is not traced to any opportunity")
-        for d in self.D:
-            for p in self.strains.get(d, []):
-                flag("strain", [d], "This decision pulls against principle %s: consider changing it, or record why you accept it" % p)
-        for o in self.O:
-            hs = [h for h in self.H if o in self.serves.get(h, [])]
-            if not hs or not any(self.decisions_of(h) for h in hs):
-                flag("unserved", [o], "No decision serves this opportunity yet")
-        for h in self.H:
-            if not self.tests_of(h):
-                flag("untested", [h], "This hypothesis has no test yet")
-            if not self.metric.get(h):
-                flag("nometric", [h], "This hypothesis has no metric to tell if it is right")
-        # Evidence quality: a test can be planned (not run) or run with simulated participants. Neither counts as evidence.
-        def kind(t):
-            m = self.items[t].meta
-            if str(m.get("status", "")).lower() == "planned":
-                return "planned"
-            if str(m.get("participants_type", "")).lower() == "simulated":
-                return "simulated"
-            return "real"
-        for t in self.E:
-            k = kind(t)
-            if k == "planned":
-                flag("planned", [t], "This evidence is only planned, not run yet")
-            elif k == "simulated":
-                flag("simulated", [t], "This evidence uses simulated people, not real users: it does not count as real evidence")
-        for h in self.H:
-            ts = self.tests_of(h)
-            if ts and not any(kind(t) == "real" for t in ts):
-                flag("no-real-evidence", [h], "This hypothesis has no evidence from real users yet")
-        # Decisions: an accepted decision has an owner. Opportunities: a rank has a reason. Metrics: a target, then a verdict.
-        for d in self.D:
-            m_ = self.items[d].meta
-            if self.state.get(d) == "accepted" and not str(m_.get("owner") or "").strip():
-                flag("d-no-owner", [d], "This decision is accepted but has no owner")
-        if len(self.O) > 1:
-            for o in self.O:
-                m_ = self.items[o].meta
-                if not str(m_.get("rank_reason") or "").strip():
-                    flag("o-no-reason", [o], "This opportunity has a rank but no reason (impact, confidence)")
-        for m in self.M:
-            m_ = self.items[m].meta
-            vd = str(m_.get("verdict") or "pending").strip().lower()
-            if not str(m_.get("target") or "").strip():
-                flag("m-no-target", [m], "This metric has no target: success is not defined")
-            if vd in ("met", "missed") and not str(m_.get("result") or "").strip():
-                flag("m-no-result", [m], "This metric has a verdict but no measured result")
-            if vd == "missed":
-                flag("m-missed", [m], "This metric missed its target: revisit the hypothesis and opportunity behind it")
-        # Findings
-        for f in self.F:
-            if self.severity[f] is None:
-                flag("f-nosev", [f], "This finding has no valid severity (a number from 0 to 4)")
-            if not self.found_in[f]:
-                flag("f-noevidence", [f], "This finding is not linked to any evidence (found_in is empty)")
-            if self.is_open_finding(f) and self.severity[f] == 4:
-                flag("f-sev4", [f], "Severity 4 finding is unresolved: blocks handoff")
-            elif self.is_open_finding(f) and self.severity[f] == 3:
-                flag("f-sev3", [f], "Severity 3 finding is unresolved: fix it, or accept it and record why")
-        for d in self.D:
-            bad = [f for f in self.F if d in self.affects.get(f, []) and self.is_open_finding(f) and (self.severity[f] or 0) >= 3]
-            if bad:
-                flag("d-open-finding", [d], "This decision still has serious unresolved findings: %s" % ", ".join(bad))
+        for i in self.I:
+            if not self.links[i] and not self.back.get(i):
+                flag("i-no-link", [i], "This insight is not linked to any other insight")
+            if not self.has_source(i):
+                flag("i-no-source", [i], "This insight has no source")
+            sv = self.severity[i]
+            if sv is None:
+                flag("i-nosev", [i], "This insight has no severity yet (a number from 0 to 4)")
+            elif self.is_open(i) and sv == 4:
+                flag("i-sev4", [i], "Severity 4 insight is unresolved: blocks handoff")
+            elif self.is_open(i) and sv == 3:
+                flag("i-sev3", [i], "Severity 3 insight is unresolved: fix it, or accept it and record why")
+            if any(NOT_WRITTEN in self.body(i, s) or not self.body(i, s) for s in STANDARD_SECTIONS):
+                flag("i-incomplete", [i], "Some sections of this insight are not written yet")
         empty = [p for p, (nm, chk) in principles.items() if not chk.strip() and not nm.startswith("(")]
         if empty:
             self.warnings.append(("principles", empty, "Principle has no yes/no question to check against"))
 
-    def is_open_finding(self, f):
-        return f not in self.closed and self.resolution.get(f, "open") not in RESOLVED
+    def resolve(self, i):
+        return i if i in self.items else self.alias.get(i, i)
 
-    def findings_of(self, e):
-        return sorted([f for f in self.F if e in self.found_in.get(f, [])], key=lambda f: (-(self.severity[f] if self.severity[f] is not None else -1), _natkey(f)))
+    def body(self, i, name):
+        return _section(getattr(self.items[i], "body", ""), name)
 
-    def hyps_of(self, o):
-        return [h for h in self.H if o in self.serves.get(h, [])]
+    def has_source(self, i):
+        s = self.body(i, "Sources")
+        return (bool(s) and NOT_WRITTEN not in s) or bool(str(self.items[i].meta.get("evidence", "")).strip())
 
-    def decisions_of(self, h):
-        return [d for d in self.D if h in self.tests.get(d, [])]
+    def is_open(self, i):
+        return i not in self.closed and self.resolution.get(i, "open") not in RESOLVED
 
-    def tests_of(self, h):
-        return [t for t in self.E if h in self.tests.get(t, [])]
+    def sev_key(self, i):
+        return str(self.severity[i]) if self.severity[i] is not None else "-"
 
-    def paths(self, i, depth=0):
-        """chains from an Opportunity down to item i (list of id lists)"""
-        p = self.items[i]
-        if p.letter == "O":
-            return [[i]]
-        parents = []
-        if p.letter == "H":
-            parents = self.serves.get(i, [])
-        elif p.letter in "DE":
-            parents = self.tests.get(i, [])
-        elif p.letter == "F":
-            parents = self.found_in.get(i, [])
-        elif p.letter == "M":
-            parents = [h for h in self.H if i in self.metric.get(h, [])]
-        res = []
-        for par in parents:
-            for chain in self.paths(par, depth + 1):
-                res.append(chain + [i])
-        return res
+    def sev_order(self, i):
+        return (-(self.severity[i] if self.severity[i] is not None else -1), _natkey(i))
 
 
 # --------------------------------------------------------------------------- html
@@ -920,7 +785,7 @@ details.help ul,details.help dl{margin:10px 0 4px}
 details.help dt{font-weight:700;margin-top:10px}
 details.help dd{margin:2px 0 0;color:var(--muted)}
 .chip,.idc,.idtag{display:inline-block;font-weight:800;font-size:.8rem;line-height:1;padding:4px 8px;border-radius:7px;text-decoration:none;letter-spacing:.03em;vertical-align:middle;border:2px solid transparent;white-space:nowrap}
-.t-O{background:var(--purple);color:var(--on-purple)}
+.t-O,.t-I{background:var(--purple);color:var(--on-purple)}
 .t-H{border-color:var(--purple);color:var(--link)}
 .t-D{background:var(--ink);color:var(--bg)}
 .t-E{border-color:var(--ink);color:var(--ink)}
@@ -1582,7 +1447,7 @@ THEME_CSS = r"""
 [data-theme=minimal] table td{border-bottom:1px dashed var(--line)}
 [data-theme=minimal] table.props th{background:none;color:#637381;font-weight:500;border-radius:0;border-bottom:1px dashed var(--line)}
 [data-theme=minimal] .chip,[data-theme=minimal] .idc,[data-theme=minimal] .idtag{border-radius:6px;font-weight:700;font-size:.75rem;border:1px solid transparent}
-[data-theme=minimal] .t-O{background:#00a76f;color:#fff}
+[data-theme=minimal] .t-O,[data-theme=minimal] .t-I{background:#00a76f;color:#fff}
 [data-theme=minimal] .t-H{background:transparent;border-color:rgba(0,167,111,.5);color:#007867}
 [data-theme=minimal] .t-D{background:#1c252e;color:#fff}
 [data-theme=minimal] .t-E{background:transparent;border-color:rgba(28,37,46,.35);color:#1c252e}
@@ -1860,10 +1725,9 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
                              os.path.join(case, "reference", "project-log.md")) if os.path.isfile(q)), None)
     log_rows = parse_case_log(open(_clp, encoding="utf-8").read()) if _clp else []
     logged = {i for r in log_rows for i in r[3]}
-    unknown_ids = sorted({i for i in logged if i not in G.items and i not in principles}, key=_natkey)
+    unknown_ids = sorted({i for i in logged if i not in G.items and i not in G.alias and i not in principles}, key=_natkey)
     if unknown_ids:
         G.warnings.append(("log-unknown-id", unknown_ids, "The project log mentions IDs that have no file"))
-    G.flag("no-log", [d for d in G.D if d not in logged], "This decision has no line in the project log")
 
     # Gates: what the data says, next to what a person set. A gate marked passed while the data disagrees is a warning.
     auto = auto_checks(G, principles)
@@ -1937,23 +1801,21 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         return "broken", url
 
     # --- consistency checks
-    folder_of = {t[0]: {"O": "opportunities", "H": "hypotheses", "M": "metrics", "D": "decisions", "E": "evidence", "F": "findings"}.get(t[0]) for t in TYPES}
     for p in items:
         parent = os.path.basename(os.path.dirname(p.path))
-        if parent != "insights" and folder_of.get(p.letter) and parent != folder_of[p.letter]:
-            problems.append("%s is in folder %s/, should be in %s/" % (os.path.basename(p.path), parent, folder_of[p.letter]))
+        if parent != "insights":
+            problems.append("%s is in folder %s/, insights go directly in insights/" % (os.path.basename(p.path), parent))
         if not p.meta:
             problems.append("%s: missing the properties block (--- ... ---) at the top of the file" % os.path.basename(p.path))
         elif not p.meta.get("title"):
             problems.append("%s: missing the title property" % os.path.basename(p.path))
         tp = str(p.meta.get("type", "")).lower()
-        if p.meta and tp and tp != TYPE_WORD[p.letter]:
-            problems.append("%s: type property is '%s' but ID %s is a %s" % (p.id, tp, p.id, TYPE_WORD[p.letter]))
-    for f in G.F:
-        if G.severity[f] is None:
-            problems.append("%s: severity must be a number from 0 to 4" % f)
-        if G.resolution[f] not in ("open", "fixed", "accepted", "deferred"):
-            problems.append("%s: resolution is '%s', must be open, fixed, accepted or deferred" % (f, G.resolution[f]))
+        if p.meta and tp and tp != "insight":
+            problems.append("%s: type property is '%s', it must be insight" % (p.id, tp))
+        if str(p.meta.get("severity", "")).strip() and G.severity[p.id] is None:
+            problems.append("%s: severity must be a number from 0 to 4 (or empty if not rated yet)" % p.id)
+        if G.resolution[p.id] not in ("open", "fixed", "accepted", "deferred"):
+            problems.append("%s: resolution is '%s', must be open, fixed, accepted or deferred" % (p.id, G.resolution[p.id]))
     seen = {}
     for p in pages:
         if p.id in seen:
@@ -1964,7 +1826,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
             if label not in REL_KEYS:
                 continue
             for t in _ids(val):
-                if t not in G.items and t not in principles:
+                if t not in G.items and t not in G.alias and t not in principles:
                     problems.append("%s points to %s but there is no matching file or principle row" % (i, t))
 
     def item_name(i):
@@ -1981,6 +1843,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         _title_count[_p.title] = _title_count.get(_p.title, 0) + 1
 
     def chip(i, cls="chip"):
+        i = G.resolve(i)
         if i in A:
             return '<a class="%s t-A" href="#/%s" title="%s">%s</a>' % (cls, i, esc(A[i].title), esc(A[i].title if len(A[i].title) < 28 else A[i].title[:26] + "…"))
         if i in G.items:
@@ -2002,7 +1865,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
     def val_html(x, r):
         def link(m):
             tid = (m.group(2) or m.group(1)).strip()
-            return chip(tid) if (tid in G.items or tid in principles) else esc(tid)
+            return chip(tid) if (G.resolve(tid) in G.items or tid in principles) else esc(tid)
         if re.search(r"\[\[", x):
             return re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", lambda m: "\x00" + link(m) + "\x00", esc(x)).replace("\x00", "")
         return r.inline(x)
@@ -2010,7 +1873,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
     def prop_table(p, r):
         rows_ = ""
         for k, v in p.meta.items():
-            if k in ("title", "type"):  # both already shown in the page header
+            if k in ("title", "type", "links", "principles", "aliases"):  # shown in the header or in the Links section
                 continue
             vals = v if isinstance(v, list) else [v]
             if k == "type" and p.letter in VI_NAME:
@@ -2028,8 +1891,8 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
     art_for = {}
     for a in arts:
         for s in a.supports:
-            if s in G.items:
-                art_for.setdefault(s, []).append(a.id)
+            if G.resolve(s) in G.items:
+                art_for.setdefault(G.resolve(s), []).append(a.id)
             elif s not in principles:
                 problems.append("Document %s points to %s but that item does not exist" % (a.id, s))
         if a.id in seen:
@@ -2095,11 +1958,10 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         for i_ in ids_:
             w_rows[warn_tier(kd_)].add((kd_, i_))
     n_block, n_review = len(w_rows["block"]), len(w_rows["review"])
-    stats = "".join('<span><b>%d</b>%s</span>' % (len(getattr(G, L)), pl.lower()) for L, _, _, pl in TYPES)
-    measured_ = [m for m in G.M if str(G.items[m].meta.get("verdict") or "pending").strip().lower() in ("met", "missed", "inconclusive")]
-    if measured_:
-        hit_ = sum(1 for m in measured_ if str(G.items[m].meta.get("verdict")).strip().lower() == "met")
-        stats += '<span><b>%d/%d</b>metrics on target</span>' % (hit_, len(measured_))
+    sev_open = sum(1 for i in G.I if (G.severity[i] or 0) >= 3 and G.is_open(i))
+    stats = '<span><b>%d</b>insights</span>' % len(G.I)
+    if sev_open:
+        stats += '<span><b>%d</b>severity 3 or 4 open</span>' % sev_open
     if n_block:
         stats += '<span class="w bad"><b>%d</b>to fix</span>' % n_block
     if n_review or not n_block:
@@ -2113,65 +1975,41 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
             esc(g["name"].split("(")[0].strip()), esc(g["name"].split("(")[-1].rstrip(")")) if "(" in g["name"] else "",
             stc, STATUS_VI.get(g["status"], g["status"]), pct, g["passed"], g["total"])
     rows = ""
-    for d in G.D:
-        hs = G.tests.get(d, [])
-        os_ = []
-        for h in hs:
-            for o in G.serves.get(h, []):
-                if o not in os_:
-                    os_.append(o)
-        ts = []
-        for h in hs:
-            for t_ in G.tests_of(h):
-                if t_ not in ts:
-                    ts.append(t_)
-        rows += '<tr data-type="D" data-warn="%s" data-closed="%s" data-area="%s" data-text="%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            "1" if d in G.warn else "0", "1" if d in G.closed else "0", esc(G.area[d]), esc((d + " " + G.items[d].title).lower()),
-            '<a class="iref" href="#/%s"><span class="irt">%s</span></a>' % (d, esc(G.items[d].title)), chips(hs), chips(os_), chips(ts),
-            chips(G.follows.get(d, [])) if G.follows.get(d) else "—",
-            chips(G.strains.get(d, [])) if G.strains.get(d) else "—")
-    align_table = ('<div class="table-wrap atable"><table><thead><tr><th>Decision</th><th>Hypothesis</th><th>Opportunity</th><th>Evidence</th><th>Follows principle</th><th>Pulls against principle</th></tr></thead><tbody>%s</tbody></table></div>' % rows) if rows else '<p class="ok">No decisions yet.</p>'
-    n_dec = len(G.D)
-    n_traced = sum(1 for d in G.D if any(G.serves.get(h) for h in G.tests.get(d, [])))
-    n_tested = sum(1 for d in G.D if any(G.tests_of(h) for h in G.tests.get(d, [])))
-    n_strain = sum(1 for d in G.D if G.strains.get(d))
-    n_bad_f = sum(1 for f in G.F if G.is_open_finding(f) and (G.severity[f] or 0) >= 3)
-    if n_dec:
+    for i in sorted(G.I, key=G.sev_order):
+        sv = G.severity[i]
+        rows += '<tr data-type="%s" data-warn="%s" data-closed="%s" data-area="%s" data-text="%s"><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            G.sev_key(i), "1" if i in G.warn else "0", "1" if i in G.closed else "0", esc(G.area[i]), esc((i + " " + G.items[i].title).lower()),
+            '<a class="iref" href="#/%s"><span class="irt">%s</span></a>' % (i, esc(G.items[i].title)), esc(G.area[i] or "—"),
+            esc(SEVERITY_LABEL.get(str(sv), "Not rated")), "yes" if G.has_source(i) else '<span class="missing">none yet</span>',
+            chips(G.links[i]) if G.links[i] else "—")
+    align_table = ('<div class="table-wrap atable"><table><thead><tr><th>Insight</th><th>Area</th><th>Severity</th><th>Source</th><th>Links</th></tr></thead><tbody>%s</tbody></table></div>' % rows) if rows else '<p class="ok">No insights yet.</p>'
+    n_rated = sum(1 for i in G.I if G.severity[i] is not None)
+    n_src = sum(1 for i in G.I if G.has_source(i))
+    n_lnk = sum(1 for i in G.I if G.links[i] or G.back.get(i))
+    n_bad_f = sum(1 for i in G.I if G.is_open(i) and (G.severity[i] or 0) >= 3)
+    if G.I:
         def stat(n, label):
             return '<div class="astat"><b>%d</b><span>%s</span></div>' % (n, label)
         align = ('<div class="astats">%s%s%s%s%s</div>'
-                 '<p><button type="button" class="linkbtn" data-open-table="1">Open the full alignment table in Insights</button></p>') % (
-            stat(n_dec, "decisions"), stat(n_traced, "traced to an opportunity"),
-            stat(n_tested, "have evidence"), stat(n_strain, "pull against a principle"),
-            stat(n_bad_f, "severity 3 or 4 findings unresolved"))
+                 '<p><button type="button" class="linkbtn" data-open-table="1">Open the full table in Insights</button></p>') % (
+            stat(len(G.I), "insights"), stat(n_rated, "have a severity"), stat(n_src, "have a source"),
+            stat(n_lnk, "are linked"), stat(n_bad_f, "severity 3 or 4 unresolved"))
     else:
-        align = '<p class="ok">No decisions yet.</p>'
+        align = '<p class="ok">No insights yet.</p>'
     if G.warnings:
         # One group per kind of problem, so the section stays scannable however many items are added.
         # Each group says what is wrong once, then lists the items in a compact grid.
         W_KINDS = [
-            ("no-need", "Decision not traced to an opportunity", "Link the decision to a hypothesis that serves an opportunity, or cut it."),
-            ("strain", "Decision pulls against a principle", "Change the decision, or record why you accept the trade-off."),
-            ("unserved", "Opportunity without a decision", "Add a decision for this opportunity, or lower its rank."),
-            ("untested", "Hypothesis without a test", "Plan a test for this hypothesis."),
-            ("nometric", "Hypothesis without a metric", "Attach a metric to tell if the hypothesis is right."),
-            ("planned", "Evidence only planned", "Run the test or study, then record the result."),
-            ("simulated", "Evidence uses simulated people", "Does not count as real evidence. Run it again with real users."),
-            ("no-real-evidence", "Hypothesis without real-user evidence", "Needs at least one test with real users."),
-            ("f-sev4", "Severity 4 finding unresolved", "Blocks handoff. Fix it, or accept it and record why in the project log."),
-            ("f-sev3", "Severity 3 finding unresolved", "Needs a decision: fix it, or accept it as a trade-off and record it in the project log."),
-            ("d-open-finding", "Decision has serious unresolved findings", "See the findings on the decision page, then fix or record why you accept them."),
-            ("f-nosev", "Finding without a valid severity", "Set severity from 0 to 4 (see Severity levels)."),
-            ("f-noevidence", "Finding not linked to evidence", "Set found_in to the evidence where it was found."),
-            ("m-missed", "Metric missed its target", "Open the Learning page: record what you learned and which opportunity to revisit."),
-            ("m-no-result", "Metric has a verdict but no result", "Fill in result (and measured_on) in the metric file."),
-            ("m-no-target", "Metric without a target", "Fill in target: the threshold that shows the hypothesis is right."),
-            ("d-no-owner", "Accepted decision without an owner", "Fill in owner (who is responsible) and decided_on."),
-            ("o-no-reason", "Opportunity without a rank reason", "Fill in impact, confidence and rank_reason so others understand the rank."),
-            ("no-log", "Decision not in the project log", "Add a line to insights/project-log.md and put the decision ID in the Items column."),
-            ("log-unknown-id", "Project log mentions an ID that does not exist", "Fix the ID in the Items column or create the missing item file."),
+            ("i-sev4", "Severity 4 insight unresolved", "Blocks handoff. Fix it, or accept it and record why in the project log."),
+            ("i-sev3", "Severity 3 insight unresolved", "Needs a decision: fix it, or accept it as a trade-off and record it in the project log."),
+            ("i-no-source", "Insight without a source", "Add the quote, document or test it comes from under Sources."),
+            ("i-no-link", "Insight not linked to another insight", "Add the insights it supports, contradicts or depends on to links."),
+            ("i-nosev", "Insight without a severity", "Set severity from 0 to 4 (see Severity levels)."),
+            ("i-incomplete", "Insight with sections not written yet", "Fill in the sections marked 'Not written yet'."),
+            ("no-log", "Decision not in the project log", "Add a line to insights/project-log.md and put the insight code in the Items column."),
+            ("log-unknown-id", "Project log mentions a code that does not exist", "Fix the code in the Items column or create the missing insight file."),
             ("gate-mismatch", "Gate set by hand differs from the data", "See the Auto check column on the Gates page; fix the data or change the check status."),
-            ("art-orphan", "Document not linked to any item", "Fill in the supports property in the document."),
+            ("art-orphan", "Document not linked to any insight", "Fill in the supports property in the document."),
             ("principles", "Principle without a check question", "Write a yes/no question for each principle."),
         ]
         by_kind = {}
@@ -2205,7 +2043,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
 
         warn_html = ""
         if not (n_block or n_review):
-            warn_html += '<p class="ok">Nothing to fix: every decision traces back to an opportunity, and serious findings have a way forward.</p>'
+            warn_html += '<p class="ok">Nothing to fix: every insight has a source and a link, and serious ones have a way forward.</p>'
         for tr in ("block", "review", "info"):
             kinds_ = [k for k in ordered if warn_tier(k) == tr]
             if not kinds_:
@@ -2219,22 +2057,19 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
             else:
                 warn_html += '<h3 class="wtier wtier-%s">%s <span class="wcount">%d</span></h3><div class="wgroups">%s</div>' % (tr, esc(TIER_LABEL[tr]), cnt, inner)
     else:
-        warn_html = '<p class="ok">Nothing to fix: every decision traces back to an opportunity, and every hypothesis has a test and a metric.</p>'
+        warn_html = '<p class="ok">Nothing to fix: every insight has a source and a link.</p>'
     banner = ""
     if placeholders:
         banner = '<div class="banner" role="note"><strong>This report still has sample content or blanks</strong> (about %d, including items labelled [EXAMPLE]). Fill them in or delete them before sharing.</div>' % placeholders
     howto = (
         '<details class="help"><summary>How to read the report, and key terms</summary>'
-        '<p>Key idea: <strong>every decision traces back to the user need behind it.</strong> '
-        'Use the left menu to move between pages. Open the items marked ⚠ in Insights to see what needs a look.</p>'
-        '<dl><dt>Opportunity</dt><dd>What users need or struggle with, backed by evidence. Not a feature.</dd>'
-        '<dt>Hypothesis</dt><dd>What the team believes, with how it will know if it is right.</dd>'
-        '<dt>Decision</dt><dd>A specific design choice, with the reason.</dd>'
-        '<dt>Evidence</dt><dd>A test or study that checks a hypothesis, with its result. A <em>planned</em> or <em>simulated</em> label means it is not evidence from real users yet.</dd>'
-        '<dt>Metric</dt><dd>The number that tells if a hypothesis is right. An <em>assumed</em> label means the product owner has not confirmed it.</dd>'
+        '<p>Key idea: <strong>every card is an insight with a source, a severity and a consequence.</strong> '
+        'Use the left menu to move between pages. Open the cards marked ⚠ in Insights to see what needs a look.</p>'
+        '<dl><dt>Insight</dt><dd>One thing learned, in a standard shape: the insight, its source, how serious it is, what it does not tell us, what it means for the design, and what it links to.</dd>'
+        '<dt>Source</dt><dd>Where the insight comes from: a quote, a document or a test, with how many people it covers.</dd>'
+        '<dt>Severity</dt><dd>From 0 (not a problem) to 4 (catastrophe). Empty means not rated yet.</dd>'
         '<dt>Principle</dt><dd>A design rule every decision should meet, for example the 10 usability heuristics by Nielsen (P1 to P10).</dd>'
-        '<dt>Gate</dt><dd>A check before moving to the next stage.</dd>'
-        '<dt>Alignment</dt><dd>How well each decision traces to a user need and meets the principles.</dd></dl></details>')
+        '<dt>Gate</dt><dd>A check before moving to the next stage.</dd></dl></details>')
     # --- overview as a story: where you are, the problem, what you chose, what testing showed, what to do next
     card_ = {}
     for m_ in re.finditer(r"^\|\s*([^|\n]+?)\s*\|\s*([^|\n]*?)\s*\|\s*$", overview.md, flags=re.M):
@@ -2281,83 +2116,60 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
                 int(100 * ver_ / tot_) if tot_ else 0, int(100 * dr_ / tot_) if tot_ else 0))
     strip = '<div class="sgrid">%s</div>' % strip
 
-    open_O = [o_ for o_ in G.O if o_ not in G.closed]
-    def o_card(o_):
-        m_ = G.items[o_].meta
-        bits_ = []
-        for k_, lab_ in (("impact", "Impact"), ("confidence", "Confidence")):
-            v_ = str(m_.get(k_) or "").strip().lower()
-            if v_:
-                bits_.append("%s %s" % (lab_, LEVEL_LABEL.get(v_, v_).lower()))
-        return ('<li><div class="st-t"><strong>%s</strong></div><div class="st-m">%s</div></li>'
-                % (esc(G.items[o_].title), " · ".join([chip(o_)] + [esc(b_) for b_ in bits_])))
-    if open_O:
-        s_problem = '<ul class="slist">%s</ul>%s' % (
-            "".join(o_card(o_) for o_ in open_O[:3]),
-            ('<p class="smore"><a href="#/trace">View all %d &rarr;</a></p>' % len(open_O)) if len(open_O) > 3 else "")
-    else:
-        s_problem = '<p class="sempty">No opportunity yet. It comes from what users said: run <code>../../skills/interview/SKILL.md</code> or <code>../../skills/user-voice-synthesis/SKILL.md</code>, then <code>../../skills/framing/SKILL.md</code>.</p>'
+    open_I = [i_ for i_ in G.I if i_ not in G.closed]
+    top_I = sorted(open_I, key=G.sev_order)
 
-    def d_card(d_):
+    def i_card(i_):
+        sv_ = G.severity[i_]
         return ('<li><div class="st-t"><strong>%s</strong></div><div class="st-m">%s · %s</div></li>' % (
-            esc(G.items[d_].title), chip(d_), esc(STATE_LABEL.get(G.state.get(d_), "Proposed"))))
-    open_D = [d_ for d_ in G.D if d_ not in G.closed]
-    n_acc = sum(1 for d_ in open_D if G.state.get(d_) in ("accepted", "active", "shipped"))
-    if open_D:
-        s_choice = '<p class="sline">%s, %s accepted.</p><ul class="slist">%s</ul>%s' % (
-            n_word(len(open_D), "decision"), n_acc, "".join(d_card(d_) for d_ in open_D[:3]),
-            ('<p class="smore"><a href="#/trace">View all %d &rarr;</a></p>' % len(open_D)) if len(open_D) > 3 else "")
+            esc(G.items[i_].title), chip(i_), esc(SEVERITY_LABEL.get(str(sv_), "Not rated").replace(" · ", " "))))
+    if open_I:
+        s_problem = '<ul class="slist">%s</ul>%s' % (
+            "".join(i_card(i_) for i_ in top_I[:3]),
+            ('<p class="smore"><a href="#/trace">View all %d &rarr;</a></p>' % len(open_I)) if len(open_I) > 3 else "")
     else:
-        s_choice = '<p class="sempty">No decision yet. Compare directions first: run <code>../../skills/ideation/SKILL.md</code>.</p>'
-
-    def real_e(e_):
-        m_ = G.items[e_].meta
-        return str(m_.get("status", "")).lower() != "planned" and str(m_.get("participants_type", "")).lower() != "simulated"
-    open_E = [e_ for e_ in G.E if e_ not in G.closed]
-    n_real = sum(1 for e_ in open_E if real_e(e_))
-    bad_F = [f_ for f_ in G.F if G.is_open_finding(f_) and (G.severity[f_] or 0) >= 3]
-    s_test_bits = []
-    if open_E:
-        s_test_bits.append('<p class="sline">%s, %s with real users.</p>' % (n_word(len(open_E), "piece of evidence", "pieces of evidence"), n_real))
-    if bad_F:
-        s_test_bits.append('<p class="sline">%s to handle:</p><ul class="slist">%s</ul>%s' % (n_word(len(bad_F), "serious finding"), "".join(
-            '<li><div class="st-t"><strong>%s</strong></div><div class="st-m">%s · Severity %d</div></li>' % (esc(G.items[f_].title), chip(f_), G.severity[f_])
-            for f_ in bad_F[:3]), ""))
-    elif G.F:
-        s_test_bits.append('<p class="sline ok">No serious finding is waiting.</p>')
-    if len(bad_F) > 3:
-        s_test_bits.append('<p class="smore"><a href="#/trace">View all %d &rarr;</a></p>' % len(bad_F))
-    s_test = "".join(s_test_bits) or '<p class="sempty">Nothing tested yet. Build a prototype with <code>../../skills/prototype/SKILL.md</code>, then test it with <code>../../skills/user-testing/SKILL.md</code>.</p>'
+        s_problem = '<p class="sempty">No insight yet. It comes from what users said: run <code>../../skills/interview/SKILL.md</code> or <code>../../skills/user-voice-synthesis/SKILL.md</code>.</p>'
+    need_I = [i_ for i_ in open_I if not G.has_source(i_) or not (G.links[i_] or G.back.get(i_))]
+    if need_I:
+        s_choice = '<p class="sline">%s without a source or a link.</p><ul class="slist">%s</ul>' % (
+            n_word(len(need_I), "insight"), "".join(i_card(i_) for i_ in need_I[:3]))
+    elif open_I:
+        s_choice = '<p class="sline ok">Every insight has a source and a link.</p>'
+    else:
+        s_choice = '<p class="sempty">Nothing yet.</p>'
+    bad_I = [i_ for i_ in open_I if G.is_open(i_) and (G.severity[i_] or 0) >= 3]
+    if bad_I:
+        s_test = '<p class="sline">%s to handle:</p><ul class="slist">%s</ul>%s' % (
+            n_word(len(bad_I), "serious insight"), "".join(i_card(i_) for i_ in sorted(bad_I, key=G.sev_order)[:3]),
+            ('<p class="smore"><a href="#/trace">View all %d &rarr;</a></p>' % len(bad_I)) if len(bad_I) > 3 else "")
+    elif open_I:
+        s_test = '<p class="sline ok">No serious insight is waiting.</p>'
+    else:
+        s_test = '<p class="sempty">Nothing rated yet.</p>'
 
     # next steps: first matching rules, at most three
     nxt = []
     def step(title, why, say):
         nxt.append('<li><strong>%s</strong><code>%s</code></li>' % (esc(title), esc(say)))
-    has_proto = any(a_.type == "prototype" or "prototype" in a_.id for a_ in arts)
     if not biz_q:
         step("Fill in the Project card", "The business question and the owner are still empty.", "Open README.md and fill in the Project card")
-    if not open_O:
-        step("Learn what users need", "Without it there is no problem to frame.", "Run ../../skills/interview/SKILL.md")
-        step("Then frame the problem", "Turns what you learned into opportunities.", "Run ../../skills/framing/SKILL.md")
-    elif not G.H:
-        step("Write hypotheses", "Each opportunity needs something you can test.", "Run step 5 of ../../skills/framing/SKILL.md")
-    elif not open_D:
-        step("Compare directions", "Choose a direction and record why you parked the others.", "Run ../../skills/ideation/SKILL.md")
-    elif not has_proto and not open_E:
-        step("Build a prototype", "So the chosen direction can be tested.", "Run ../../skills/prototype/SKILL.md")
-    elif not n_real:
-        step("Test with real users", "No evidence from real users yet.", "Run ../../skills/user-testing/SKILL.md")
-    if any((G.severity[f_] or 0) == 4 for f_ in bad_F):
-        step("Handle the severity 4 findings", "They block handoff.", "Fix, accept with a reason, or defer each one")
-    elif bad_F:
-        step("Decide on the severity 3 findings", "Fix them or accept them as a trade-off.", "Say which you fix and which you accept")
-    if open_D and n_acc < len(open_D) and not nxt:
-        step("Get the decisions accepted", "%d still proposed." % (len(open_D) - n_acc), "Agree with the owner, then set state to accepted")
-    if not nxt and n_real and not bad_F:
-        step("Hand off", "Evidence is in and nothing serious is open.", "Run ../../skills/handoff/SKILL.md")
+    if not open_I:
+        step("Learn what users need", "Without it there is no insight to build on.", "Run ../../skills/interview/SKILL.md")
+        step("Then frame the problem", "Turns what you learned into a problem to solve.", "Run ../../skills/framing/SKILL.md")
+    else:
+        if any((G.severity[i_] or 0) == 4 for i_ in bad_I):
+            step("Handle the severity 4 insights", "They block handoff.", "Fix, accept with a reason, or defer each one")
+        elif bad_I:
+            step("Decide on the severity 3 insights", "Fix them or accept them as a trade-off.", "Say which you fix and which you accept")
+        if need_I:
+            step("Add a source or a link", "%d insight(s) are missing one." % len(need_I), "Open the card and fill in Sources or links")
+        if any(G.severity[i_] is None for i_ in open_I):
+            step("Rate the severity", "Some insights have no severity yet.", "Set severity from 0 to 4 on each card")
+    if not nxt:
+        step("Hand off", "Every insight has a source and nothing serious is open.", "Run ../../skills/handoff/SKILL.md")
     s_next = '<ol class="snext">%s</ol>' % "".join(nxt[:3]) if nxt else '<p class="sempty">Nothing suggested.</p>'
 
-    if not (open_D or G.F):
+    if not G.I:
         s_block = '<p class="sempty">Nothing to check yet.</p>'
     elif n_block:
         s_block = '<p class="sline bad">%s to fix before handoff.</p>' % n_word(n_block, "item")
@@ -2381,13 +2193,13 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         '<div class="ovgrid">%s%s%s%s%s</div>'
         '<details class="ovmore"%s><summary>Warnings <span class="wcount">%d</span></summary>%s</details>'
         '<details class="ovmore"><summary>Gates</summary><div class="glist">%s</div></details>'
-        '<details class="ovmore"><summary>Decision alignment</summary>%s</details>'
+        '<details class="ovmore"><summary>Insights at a glance</summary>%s</details>'
         '%s</div></section>'
     ) % (banner, esc(name),
          ('<p class="lede">%s</p>' % esc(biz_q)) if biz_q else '<p class="lede">The business question is not filled in yet (Project card in <code>README.md</code>).</p>',
          ov_meta, strip,
-         ovc("The problem", s_problem), ovc("What you chose", s_choice),
-         ovc("What testing showed", s_test), ovc("Before handoff", s_block),
+         ovc("Most serious insights", s_problem), ovc("Needs attention", s_choice),
+         ovc("Still open", s_test), ovc("Before handoff", s_block),
          ovc("Next", s_next, "wide"),
          " open" if n_block else "", n_block + n_review, warn_html, gate_html, align, howto)
 
@@ -2395,9 +2207,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
     def doc_html(p, extra_pre="", extra_post="", reading=True):
         return render_md(p.md, p.path, resolver, problems, team)
 
-    STAGE_TABLE_TITLE = {"opportunities": "Opportunities (ranked)", "hypotheses": "Hypotheses", "metrics": "Success metrics",
-                         "decisions": "Design decisions", "evidence": "Evidence", "outcomes": "Outcomes: metric, result and the need behind it",
-                         "findings": "Findings (by severity)"}
+    STAGE_TABLE_TITLE = {"insights": "Insights", "severity": "Insights by severity"}
     stage_tables = _gen_tables(G, os.path.dirname(os.path.join(case_abs, "stages", "README.md")))
     SRC_STATUS = {"verified": ("Verified", "ok"), "draft": ("Draft, not verified", "w"),
                   "simulated": ("Simulated people", "w"), "planned": ("Planned only", "w")}
@@ -2413,7 +2223,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
             problems.append("Stages · %s: work/%s not found (check the From work column in stages/README.md)" % (p.id, ref))
         def link_log_ids(h):
             def one(m):
-                inner = re.sub(r"\b([OHMDEFP]\d+)\b", lambda t: chip(t.group(1)) if (t.group(1) in G.items or t.group(1) in principles) else t.group(1), m.group(2))
+                inner = re.sub(r"\b([OHMDEFIP]\d+)\b", lambda t: chip(t.group(1)) if (G.resolve(t.group(1)) in G.items or t.group(1) in principles) else t.group(1), m.group(2))
                 return m.group(1) + inner + m.group(3)
             return re.sub(r"(<td[^>]*>)(.*?)(</td>)", one, h, flags=re.S).replace("<td></td>", '<td class="dash">—</td>')
 
@@ -2430,7 +2240,12 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
             if os.path.basename(path) == "project-log.md":
                 body_html = link_log_ids(body_html)
             out += '<section class="stsrc"><div class="sthead">%s</div>%s</section>' % (head, body_html)
-        for key in p.spec["tables"]:
+        keys_ = []
+        for key in p.spec["tables"]:  # the older table names (opportunities, findings...) all mean the insights now
+            k2 = key if key in STAGE_TABLE_TITLE else ("severity" if key == "findings" else "insights")
+            if k2 not in keys_:
+                keys_.append(k2)
+        for key in keys_:
             if key not in stage_tables:
                 problems.append("Stages · %s: no item table named '%s' (use: %s)" % (p.id, key, ", ".join(STAGE_TABLE_TITLE)))
                 continue
@@ -2476,7 +2291,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         h = re.sub(r"<td>\s*(passed|open|failed)\s*</td>", lambda m: '<td><span class="gst gst-%s">%s</span></td>' % (m.group(1), STATUS_VI[m.group(1)]), h)
         if p.id == "project-log":
             def link_ids(m):
-                inner = re.sub(r"\b([OHMDEFP]\d+)\b", lambda t: chip(t.group(1)) if (t.group(1) in G.items or t.group(1) in principles) else t.group(1), m.group(2))
+                inner = re.sub(r"\b([OHMDEFIP]\d+)\b", lambda t: chip(t.group(1)) if (G.resolve(t.group(1)) in G.items or t.group(1) in principles) else t.group(1), m.group(2))
                 return m.group(1) + inner + m.group(3)
             h = re.sub(r"(<td[^>]*>)(.*?)(</td>)", link_ids, h, flags=re.S)
         return h.replace("<td></td>", '<td class="dash">—</td>')
@@ -2623,39 +2438,24 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         a = '<a class="node" href="#/%s" data-id="%s"><span class="idn">%s</span><span class="nt">%s%s</span>%s</a>' % (
             i, i, esc(item_name(i)), esc(p.title), ('<span class="cnt">%s</span>' % cnt) if cnt else "",
             ('<span class="wb" title="%s" aria-label="has a warning">⚠</span>' % esc("; ".join(G.warn[i]))) if w else "")
-        attrs = 'class="n%s" data-type="%s" data-warn="%s" data-closed="%s" data-area="%s" data-text="%s"' % (" leaf" if not kids else "", p.letter, "1" if w else "0", "1" if i in G.closed else "0", esc(G.area[i]), esc((i + " " + p.title).lower()))
+        attrs = 'class="n%s" data-type="%s" data-warn="%s" data-closed="%s" data-area="%s" data-text="%s"' % (" leaf" if not kids else "", G.sev_key(i), "1" if w else "0", "1" if i in G.closed else "0", esc(G.area[i]), esc((i + " " + p.title).lower()))
         if kids:
             return '<li %s><details%s><summary>%s</summary><ul>%s</ul></details></li>' % (attrs, " open" if opened else "", a, kids)
         return "<li %s>%s</li>" % (attrs, a)
 
-    placed = set()
     top = ""
-    first_open = next((k for k, o in enumerate(G.O) if G.hyps_of(o)), 0)
-    for k, o in enumerate(G.O):
-        placed.add(o)
-        hk = ""
-        for h in G.hyps_of(o):
-            placed.add(h)
-            ds, ts, ms = G.decisions_of(h), G.tests_of(h), G.metric.get(h, [])
-            kids = ""
-            for x in ds + ts + ms:
-                placed.add(x)
-                fk = ""
-                for f in (G.findings_of(x) if x in G.E else []):
-                    placed.add(f)
-                    fk += tnode(f)
-                kids += tnode(x, fk, plural(len(G.findings_of(x)), "finding", "findings") if fk else "")
-            cnt = " · ".join(s for s in [plural(len(ds), "decision", "decisions") if ds else "", plural(len(ts), "evidence", "evidence") if ts else "", plural(len(ms), "metric", "metrics") if ms else ""] if s) or "no decisions or tests yet"
-            hk += tnode(h, kids, cnt)
-        n_h = len(G.hyps_of(o))
-        top += tnode(o, hk, plural(n_h, "hypothesis", "hypotheses") if n_h else "no hypothesis yet", opened=(k == first_open))
-    loose = [i for i in sorted(G.items, key=_natkey) if i not in placed]
-    if loose:
-        lk = "".join(tnode(i) for i in loose)
-        top += '<li class="n" data-type="" data-warn="0" data-text=""><details open><summary><span class="gh">Not linked to any opportunity (%d)</span></summary><ul>%s</ul></details></li>' % (len(loose), lk)
+    by_area = {}
+    for i in G.I:
+        by_area.setdefault(G.area[i] or "No area", []).append(i)
+    for ar, ids_ in sorted(by_area.items(), key=lambda kv: (kv[0] == "No area", kv[0])):
+        kids = "".join(tnode(i, cnt=SEVERITY_LABEL.get(str(G.severity[i]), "Not rated").replace(" · ", " ")) for i in sorted(ids_, key=G.sev_order))
+        top += '<li class="n" data-type="" data-warn="0" data-text=""><details open><summary><span class="gh">%s (%d)</span></summary><ul>%s</ul></details></li>' % (esc(ar[:1].upper() + ar[1:]), len(ids_), kids)
     ttabs = '<button type="button" role="tab" aria-selected="true" data-type="">All<span class="n">%d</span></button>' % len(G.items)
-    ttabs += "".join('<button type="button" role="tab" aria-selected="false" data-type="%s">%s<span class="n">%d</span></button>' % (
-        L, pl, len(getattr(G, L))) for L, _, _, pl in TYPES)
+    for k_ in ("4", "3", "2", "1", "0", "-"):
+        n_ = sum(1 for i in G.I if G.sev_key(i) == k_)
+        if n_:
+            ttabs += '<button type="button" role="tab" aria-selected="false" data-type="%s">%s<span class="n">%d</span></button>' % (
+                k_, "Not rated" if k_ == "-" else "Severity " + k_, n_)
     filters = '<button type="button" aria-pressed="false" data-warn="1">⚠ Warnings only</button>'
     areas_ = sorted({a for a in G.area.values() if a})
     tbar = ""
@@ -2674,14 +2474,12 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         p = G.items[i]
         r = Renderer(p.path, resolver, problems)
         body = re.sub(r"^<h1>.*?</h1>\n?", "", r.render(getattr(p, "body", p.md)), count=1)
+        wiki = r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]"
+        body = re.sub(r"<li>" + wiki, lambda m: "<li>" + (iref(G.resolve(m.group(1).strip())) if G.resolve(m.group(1).strip()) in G.items else m.group(0)), body)
+        body = re.sub(wiki, lambda m: chip((m.group(2) or m.group(1)).strip()), body)  # a [[link]] in the text becomes a chip
         body = prop_table(p, r) + body
         warn = "".join('<p class="warnbox">⚠ %s</p>' % esc(w) for w in G.warn.get(i, []))
-        chains = G.paths(i)
         path = ""
-        if chains and p.letter != "O":
-            more = ('<span class="more">and %d more paths</span>' % (len(chains) - 3)) if len(chains) > 3 else ""
-            path = '<div class="path"><span>From the user need:</span>%s%s</div>' % ("".join(
-                '<span class="chips chain">%s</span>' % " › ".join(chip(x) for x in c) for c in chains[:3]), more)
         bl = ""
         if G.back.get(i):
             groups = {}
@@ -2699,61 +2497,37 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
                     ('<span class="st st-%s">%s</span>' % (a_.status, esc(ART_STATUS.get(a_.status, a_.status)))) if a_.status else "")
             bl += '<aside class="backlinks"><h2>Related documents</h2><div class="dlist">%s</div></aside>' % dl
         idocs += ('<section class="doc" id="%s" data-title="%s"><a class="back back-tree" href="#/trace">← Insights</a>'
-                  '<header class="ihead"><div><p class="kind">%s · %s</p><h1>%s</h1></div></header>%s%s<div class="reading">%s</div>%s%s</section>') % (
-            i, esc(i + " " + p.title), esc(VI_NAME[p.letter][0]), esc(i), esc(p.title), warn, path, body, bl, srcfile(p.path))
+                  '<header class="ihead"><div><p class="kind">%s</p><h1>%s</h1></div></header>%s%s<div class="reading">%s</div>%s%s</section>') % (
+            i, esc(i + " " + p.title), esc(item_name(i) + ((" · " + G.area[i]) if G.area[i] else "")), esc(p.title), warn, path, body, bl, srcfile(p.path))
     def icard(i):
         p = G.items[i]
         w = i in G.warn
-        meta = ""
-        if p.letter == "O":
-            n_h = len(G.hyps_of(i))
-            meta = plural(n_h, "hypothesis", "hypotheses") if n_h else "no hypothesis yet"
-        elif p.letter == "F":
-            sv = G.severity[i]
-            meta = " · ".join(x for x in [
-                ("Level %d" % sv) if sv is not None else "no severity",
-                ", ".join(item_name(x) for x in G.principle_of[i]),
-                RESOLUTION_LABEL.get(G.resolution[i], G.resolution[i])] if x)
-        elif p.letter == "M":
-            vd_ = str(p.meta.get("verdict") or "pending").strip().lower()
-            meta = " · ".join(x for x in [VERDICT_LABEL.get(vd_, vd_), ("target " + str(p.meta.get("target")).strip()) if str(p.meta.get("target") or "").strip() else ""] if x)
-        elif p.letter == "D" and (str(p.meta.get("owner") or "").strip() or G.state.get(i)):
-            meta = " · ".join(x for x in [STATE_LABEL.get(G.state.get(i, ""), G.state.get(i, "")), str(p.meta.get("owner") or "").strip()] if x)
-        elif p.letter == "H":
-            ds_, ts_, ms_ = G.decisions_of(i), G.tests_of(i), G.metric.get(i, [])
-            meta = " · ".join(x for x in [plural(len(ds_), "decision", "decisions") if ds_ else "", plural(len(ts_), "evidence", "evidence") if ts_ else "", plural(len(ms_), "metric", "metrics") if ms_ else ""] if x) or "no decisions or tests yet"
-        else:
-            for k_ in REL_KEYS:
-                ids_ = _ids(p.meta.get(k_, ""))
-                if ids_:
-                    meta = "%s: %s" % (PROP_LABEL.get(k_, k_), ", ".join(ids_))
-                    break
+        sv = G.severity[i]
+        meta = " · ".join(x for x in [
+            SEVERITY_LABEL.get(str(sv), "").replace(" · ", " ") if sv is not None else "Not rated",
+            plural(len(G.links[i]), "link", "links") if G.links[i] else "no links yet"] if x)
         if w:
             meta = G.warn[i][0]
         return ('<a class="icard" href="#/%s" data-type="%s" data-warn="%s" data-closed="%s" data-area="%s" data-text="%s"><span class="top">'
                 '<span class="itype">%s</span>%s</span><h3>%s</h3><p>%s</p></a>') % (
-            i, p.letter, "1" if w else "0", "1" if i in G.closed else "0", esc(G.area[i]), esc((i + " " + p.title).lower()),
+            i, G.sev_key(i), "1" if w else "0", "1" if i in G.closed else "0", esc(G.area[i]), esc((i + " " + p.title).lower()),
             esc(item_name(i) + ((" · " + G.area[i]) if G.area[i] else "") + ((" · " + STATE_LABEL.get(G.state[i], G.state[i])) if i in G.closed else "")),
             '<span class="w" title="has a warning">⚠</span>' if w else "", esc(p.title), esc(meta))
-    def _card_order(L):
-        if L == "F":  # worst findings first
-            return sorted(G.F, key=lambda f: (-(G.severity[f] if G.severity[f] is not None else -1), _natkey(f)))
-        return sorted(getattr(G, L), key=_natkey)
-    icards = "".join(icard(i) for L, _, _, _pl in TYPES for i in _card_order(L))
+    icards = "".join(icard(i) for i in sorted(G.I, key=G.sev_order))
     v_trace = (
         '<section class="view" id="v-trace"><div class="wrap"><div class="trace">'
-        '<div class="pane-tree"><h1>Insights</h1><p class="lede">Opportunities, hypotheses, decisions, evidence, findings and metrics, linked to each other. Filter by type, or switch to Tree to see the chain of reasons from need to decision.</p>'
+        '<div class="pane-tree"><h1>Insights</h1><p class="lede">Every card is an insight: what we learned, where it comes from, how serious it is, what it does not tell us, what it means for the design, and what it links to. Filter by severity, or switch to Tree to group them by area.</p>'
         '%s'
         '<div class="trow"><input id="tsearch" class="tsearch" type="search" placeholder="Search by ID or name" aria-label="Search insights">'
         '<div class="vmode" role="group" aria-label="View"><button type="button" data-vmode="cards" aria-pressed="true">Cards</button><button type="button" data-vmode="tree" aria-pressed="false">Tree</button><button type="button" data-vmode="table" aria-pressed="false">Matrix</button></div></div>'
-        '<div class="tabs2" role="tablist" aria-label="Filter by type">%s</div>'
+        '<div class="tabs2" role="tablist" aria-label="Filter by severity">%s</div>'
         '%s'
         '<p class="tcount" id="tcount" aria-live="polite"></p>'
         '<div class="icards">%s</div>%s'
         '<ul class="tree" id="tree">%s</ul></div>'
         '<div class="pane-detail">%s</div>'
         '</div></div></section>'
-    ) % (where(["insights/"], "copy a template from <code>insights/_templates/</code> into the matching type folder (one file per card)."), ttabs, tbar, icards or '<div class="empty"><p><strong>Nothing here yet.</strong></p></div>', align_table, top or '<li class="n"><span class="nt">Nothing here yet.</span></li>', idocs)
+    ) % (where(["insights/"], "copy <code>insights/_templates/_template-insight.md</code> to <code>insights/I&lt;next number&gt;.md</code> (one file per card)."), ttabs, tbar, icards or '<div class="empty"><p><strong>Nothing here yet.</strong></p></div>', align_table, top or '<li class="n"><span class="nt">Nothing here yet.</span></li>', idocs)
 
     # --- guide: how to use this report (guide.md at the project root; optional)
     v_guide = ""
@@ -2859,8 +2633,8 @@ def main():
             z = shutil.make_archive(bundle_dir, "zip", bundle_dir)
             print("Zip: %s (%.1f MB)" % (z, os.path.getsize(z) / 1048576.0))
     print("Project: %s" % name)
-    print("Included in the report: %d stage pages, %d standards, %d documents (artifacts), %d items (O %d, H %d, M %d, D %d, E %d)" % (
-        len(weekly), len(ref), len(arts), len(G.items), len(G.O), len(G.H), len(G.M), len(G.D), len(G.E)))
+    print("Included in the report: %d stage pages, %d standards, %d documents (artifacts), %d insights" % (
+        len(weekly), len(ref), len(arts), len(G.items)))
     if a.team:
         print("  Team version: AI-draft sections are shown (collapsed). Do not send this version to stakeholders.")
     if G.warnings:

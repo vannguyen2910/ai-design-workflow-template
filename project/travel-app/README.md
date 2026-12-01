@@ -28,7 +28,7 @@ The original project was made before this workspace's AI-assisted way of working
 | `work/problem-brief.md` | Problem brief | Define |
 | `work/alignment.md`, `work/process-map.md`, `work/wireframes/` | Alignment, the E2E process map, wireframes | Develop |
 | `work/test-plan.md`, `findings.md`, `handoff.md`, `measurement-plan.md` | Test plan, findings, handoff, measurement plan | Deliver |
-| `insights/` | 5 needs, 6 hypotheses, 7 decisions, 2 evidence, 7 findings, 5 metrics | All stages |
+| `insights/` | 39 insights, each with a source, a severity, its limits, what it means and its links | All stages |
 | `stages/README.md` | The table of seven stage pages (scope, evidence, problem brief, develop, alignment, findings, handoff); each page is built from `work/` and `insights/` | All stages |
 | `standards/` | Gates, principle checks, severity levels, project log | All stages |
 | `../../skills/` | (outside this folder, in `toolkit/`) The steps for working with the AI and the document templates, shared | All stages |
@@ -45,7 +45,7 @@ The original project was made before this workspace's AI-assisted way of working
 
 - `RH1`..`RH10`: the research hypotheses of the original project (`H1`..`H10` in `01_Research_Hypotheses.md`).
 - `SP-D1`, `SP-P3`...: IDs in the original Solution Pool (`work/original-docs/07_Solution_Pool.md`).
-- `O`, `H`, `D`, `E`, `M` in `insights/`: workspace items (Opportunity, Hypothesis, Decision, Evidence, Metric).
+- `I1`..`I39` in `insights/`: the workspace's insights. Their old codes (`O1`, `H1`, `D3`, `E1`, `F4`, `M1`) are kept as aliases, so older notes still find them. Do not confuse `H1` in an old note with the original project's `RH1`.
 - The original documents are kept as they are; the working files, items and standards are written in English too.
 - AI tool names, the owner's name, the interviewees' cities and private prototype links were removed from the copies in `work/original-docs/` and `sources/`.
 

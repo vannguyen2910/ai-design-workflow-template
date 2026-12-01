@@ -9,11 +9,11 @@ takeaways:
   - "Every opportunity has at least one bet to test; the trip record has two, on automatic journaling and on sharing."
   - "Confidence is weakest for the trip record (unclear whether it is behaviour or wish) and for connecting with locals, which depends on a supply side that has not been researched."
 supports:
-  - "[[O1]]"
-  - "[[O2]]"
-  - "[[O3]]"
-  - "[[O4]]"
-  - "[[O5]]"
+  - "[[I1]]"
+  - "[[I2]]"
+  - "[[I3]]"
+  - "[[I4]]"
+  - "[[I5]]"
 embed: true
 ---
 The problem broken down into the five ranked opportunities and the design bets (hypotheses) under each. Open `opportunity-map.html` in a browser to see it.

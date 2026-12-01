@@ -12,7 +12,7 @@ Hand the design to the people who will build it, and agree how you will know aft
 | | |
 |---|---|
 | Working files | `work/handoff.md` (steps 1 to 3 and 6 to 7) and `work/measurement-plan.md` (steps 4 and 5) |
-| Sources | The accepted decisions in `insights/decisions/`, `work/findings.md` and `insights/findings/`, the prototype in `work/prototype/`, `context/design-system-notes.md`, `insights/metrics/`, `insights/hypotheses/` |
+| Sources | The accepted decisions and the insights in `insights/` (open the ones with severity 3 or 4), `work/findings.md`, the prototype in `work/prototype/`, `context/design-system-notes.md` |
 | Original data | `work/sources/_raw-private/` (the AI does not read it) |
 | Final output | `work/handoff.md`, `work/measurement-plan.md`, the report `index.html` (or the bundle) to send, and the metric items updated |
 | Related | `../../skills/user-testing/SKILL.md` is the step before; `../../skills/refresh-hub/SKILL.md` (warnings before handoff); `../../skills/build-report/SKILL.md` (the bundle); `../../skills/handoff/templates/measurement-plan.md` for the shape |
@@ -81,7 +81,7 @@ Open the prototype and walk through it with the pack in hand. Check **every** sc
 ## Step 4: Draft the measurement plan
 
 **Who:** AI
-**Input:** `insights/metrics/`, `insights/hypotheses/`, `work/problem-brief.md` (the outcome and baseline), `../../skills/handoff/templates/measurement-plan.md` (the shape only)
+**Input:** the insights in `insights/` that hold a target or a belief to measure, `work/problem-brief.md` (the outcome and baseline), `../../skills/handoff/templates/measurement-plan.md` (the shape only)
 **Output:** `## Measurement plan (AI draft)` in `work/measurement-plan.md`
 
 **Instruction:**
@@ -95,7 +95,7 @@ Open the prototype and walk through it with the pack in hand. Check **every** sc
 **Input:** `## Measurement plan (AI draft)`, and the people who own the data
 **Output:** `## Measurement plan` (final), and the metric items updated
 
-Check each definition with the person who owns the data (analytics, engineering): can it be measured with the current events? Who builds the missing tracking, and by when? Name an owner and a review date for each metric. Set the decision rules **now**, before the numbers exist. Update `target` and `baseline` in the `insights/metrics/M*.md` files (the item is the single source). Only you set `verdict` later.
+Check each definition with the person who owns the data (analytics, engineering): can it be measured with the current events? Who builds the missing tracking, and by when? Name an owner and a review date for each metric. Set the decision rules **now**, before the numbers exist. Write the `target` and `baseline` in the Implication section of the insight that holds the metric (the insight file is the single source). Only you set `verdict` later.
 
 **Gate C:** Can every metric be measured? Has each one an owner and a date? Are the rules for continue, adjust and stop written before the numbers arrive?
 **Failure sign:** "We will look at the dashboard"; a metric with no owner; rules written after seeing the first week.

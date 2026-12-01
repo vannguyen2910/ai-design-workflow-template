@@ -14,7 +14,7 @@ Turn what you learned in Discover into a problem worth solving: a few opportunit
 | Working file | `work/problem-brief.md` (the Define page in Stages is built from this file). Each step fills one section |
 | Sources | The checked evidence from Discover: `work/user-voice-synthesis.md` (verified sections), checked interview summaries from `../../skills/interview/SKILL.md`, and the `insights/` items that already exist |
 | Original data | `work/sources/_raw-private/` (the AI does not read it) |
-| Final output | `work/problem-brief.md`, plus the files `insights/opportunities/O*.md`, `insights/hypotheses/H*.md` and `insights/metrics/M*.md` |
+| Final output | `work/problem-brief.md`, plus one insight file `insights/I<n>.md` per opportunity, belief and metric (a metric goes in the Implication section: its baseline and target) |
 | Related | `../../skills/framing/templates/problem-brief.md` and `opportunity-solution-tree.md` (document shapes), `../../toolkit/tools/new-item.py` (creates the items), `standards/principle-checks.md` |
 | Examples | `../../skills/framing/examples/`: the Travel Buddy sample, to see the shape. Do not copy its content |
 
@@ -50,7 +50,7 @@ Two rules: the AI returns only its own section, and the AI draft is always kept 
 **Input:** `work/scope.md`, `context/product-and-users.md`
 **Output:** `## Outcome and success metrics`
 
-Write one outcome the business cares about, within the team's reach, then the signal you would see and the metric that measures it, with today's baseline and a target. Write `assumed` for any number nobody has confirmed. Create each metric as an item with `new-item.py M` (the item file is the single source).
+Write one outcome the business cares about, within the team's reach, then the signal you would see and the metric that measures it, with today's baseline and a target. Write `assumed` for any number nobody has confirmed. Write each metric in the Implication section of the insight it measures (the insight file is the single source).
 
 **Check:** Can you measure it? Is the baseline real or marked `assumed`?
 **Failure sign:** "Improve the experience"; a target with no baseline and no `assumed` label.
@@ -80,13 +80,13 @@ For each statement, open two of the cited IDs and check the evidence says what t
 ## Step 4: Propose opportunities · Gate B
 
 **Who:** AI proposes, then YOU decide
-**Input:** `## Problem statements (verified)` (the chosen one), the verified evidence, the existing opportunities in `insights/opportunities/`
-**Output:** A proposal table in the chat. **No file is created yet.** After you approve, the items are created with `new-item.py O` and listed in `## Opportunities (ranked)`
+**Input:** `## Problem statements (verified)` (the chosen one), the verified evidence, the existing insights in `insights/`
+**Output:** A proposal table in the chat. **No file is created yet.** After you approve, the insights are created with `new-item.py --title "..." --links ... --source "..."` and listed in `## Opportunities (ranked)`
 
 **Instruction:**
 > Break the chosen problem into 3 to 5 opportunities, each written as "[user] needs [outcome] because [insight]", a user need and not a feature. For each: the evidence IDs behind it, how many people or sources, and one How-might-we question that does not contain a solution. Say whether it is new or already exists in the list (give its code). Do not rank and do not set impact or confidence: leave them empty for me. Say what evidence is missing for each.
 
-**Your decision:** keep, edit or cut each row. Then set the **impact**, **confidence** and the reason for the rank yourself, weighing severity, context and breadth, not only how many quotes mention it. Ask the AI to create the approved ones with `new-item.py O --title "..." --evidence-note "I01-02"`.
+**Your decision:** keep, edit or cut each row. Then set the **severity** and its reason yourself, weighing severity, context and breadth, not only how many quotes mention it. Ask the AI to create the approved ones with `new-item.py --title "..." --source "I01-02"`.
 
 **Gate B:** Can you defend each opportunity by pointing at the evidence you checked? Does any opportunity secretly describe a solution?
 **Failure sign:** Opportunities written as features ("add a filter"); no evidence IDs; the top rank goes to the need with the most quotes automatically.
@@ -95,7 +95,7 @@ For each statement, open two of the cited IDs and check the evidence says what t
 
 **Who:** AI proposes, then YOU decide
 **Input:** `## Opportunities (ranked)`, `## Outcome and success metrics`
-**Output:** A proposal table in the chat. After you approve, the items are created with `new-item.py H` (`--serves O1 --metric M1`) and listed in `## Hypotheses`
+**Output:** A proposal table in the chat. After you approve, the insights are created with `new-item.py --title "..." --links I1` and listed in `## Hypotheses`
 
 **Instruction:**
 > For the top two opportunities, propose hypotheses in the form: "We believe that [change] for [users] will [effect], and we will know by [test] and [metric]." Each hypothesis must link to an existing opportunity code and an existing metric code. Give the cheapest way to test it and what result would prove it wrong. Do not propose a solution design. Return a table: hypothesis, serves, metric, how to test, what would disprove it.

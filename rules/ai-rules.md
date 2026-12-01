@@ -11,7 +11,7 @@ The rules every project shares. Each project's `AGENTS.md` points here, so there
 5. **Any number that is not confirmed is `assumed`.** An inference that is not in the sources is `inferred`.
 6. **Stop and tell the owner** if you see data that looks not anonymised (names, emails, usernames, company names) in a folder you are allowed to read.
 7. **Say what you are unsure about.** List the items you are unsure of instead of guessing a link or a relationship.
-8. **Never make a copy of an item.** An item exists only in its own file (`insights/decisions/D2.md`...). Relationships live in the properties (the `---` block at the top of the file) as wikilinks in quotes, declared in one direction only. Tables elsewhere are `generated` blocks; do not fill them by hand.
+8. **Never make a copy of an insight.** An insight exists only in its own file (`insights/I2.md`...). Links to other insights live in the `links` property (the `---` block at the top of the file) as wikilinks in quotes. Tables elsewhere are `generated` blocks; do not fill them by hand.
 9. **If the folder is a git repo with uncommitted changes,** suggest the owner says "Lưu lại" before you write files, so there is a point to go back to (see Save and publish).
 
 ## Writing

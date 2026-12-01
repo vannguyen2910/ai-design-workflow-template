@@ -27,4 +27,4 @@ supports: []
 *The part the AI drafted and the part you rewrote. No final copy written by the AI goes out without you reviewing it.*
 
 ## Design decisions
-*Each design decision is a file in `insights/decisions/` (D1, D2 ...) and that file is the single source. Record the hypothesis it tests (`Tests`), the principle it follows (`Follows`) or pulls against (`Pulls against`). Do not keep a duplicate table here.*
+*Each design decision is an insight file in `insights/` (I1, I2 ...) and that file is the single source. Link it to the insight it relies on and to the principles it follows or pulls against. Do not keep a duplicate table here.*

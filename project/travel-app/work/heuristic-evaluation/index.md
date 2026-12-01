@@ -9,12 +9,12 @@ takeaways:
   - "The prototype often shows a state the traveller did not set: a destination that was preselected, a trip and journals that already exist, and a capture banner for a trip never started. All are minor, and some may be sample data."
   - "One evaluator wrote this draft. Levels should be confirmed by at least three people who rate separately before the team decides what to fix."
 supports:
-  - "[[F8]]"
-  - "[[F9]]"
-  - "[[F10]]"
-  - "[[F11]]"
-  - "[[F12]]"
-  - "[[F13]]"
+  - "[[I29]]"
+  - "[[I30]]"
+  - "[[I31]]"
+  - "[[I32]]"
+  - "[[I33]]"
+  - "[[I34]]"
 links:
   - "Final prototype|#/final-prototype"
 embed: true

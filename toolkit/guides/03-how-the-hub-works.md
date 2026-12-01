@@ -18,28 +18,30 @@ Double-click the `index.html` file in the project folder: it opens in the browse
 | **Context** | `context/` | What the product is, who the users are, the data rules, the design system |
 | **Stages** | `stages/` | The story of the project stage by stage: scope, evidence, problem brief, the directions explored, findings, handoff. Assembled from the files in `work/` and the items in `insights/`, not written separately |
 | **Work** | `work/` | Everything made in the project: working files, competitor analysis, personas, surveys, wireframes, prototype |
-| **Insights** | `insights/` (`opportunities/`, `hypotheses/`, `decisions/`, `evidence/`, `findings/`, `metrics/`) | All the linked items. You can filter, search, and view them as Cards, Tree or Alignment table |
+| **Insights** | `insights/` (`I1.md`, `I2.md`...) | All the insights, one file each. You can filter by severity, search, and view them as Cards, Tree (grouped by area) or a table |
 | **Standards** | `standards/` | The yardsticks to check against: gates, principle checks, severity levels |
 
-## The six types of item
+## One kind of item: the insight
 
-| Type | What it is | Example |
+Everything the project learns, decides or measures is an **insight**: one file, one standard shape. There are no types.
+
+| Section | What it says | Example |
 |---|---|---|
-| **Opportunity** | A user need or difficulty, backed by evidence. Not a feature | "Travellers want to plan in one place" |
-| **Hypothesis** | Something the team believes is true, with how it will be known whether it is | "One-tap save gets information into the plan faster" |
-| **Decision** | A specific design choice, with its reason | "Open the Explore tab in Near Me mode" |
-| **Evidence** | A test or a study that checks a hypothesis, with its result | "Usability test with 8 people" |
-| **Metric** | The number that tells you whether a hypothesis is right | "80% of users complete the task without help" |
-| **Finding** | A usability problem found in an evaluation or a test, with a severity (0 to 4) | "There is no way to invite someone who is not on the list" |
+| **Insight** | What we learned, in two or three sentences | "Travellers use 8 to 10 tools per trip and copy between them by hand" |
+| **Sources** | Where it comes from: quotes, documents, tests, with how many people | "Survey n=13; interview P1" |
+| **Severity** | 0 to 4, and why. Empty if not rated yet | "3: the task cannot be finished without a workaround" |
+| **Limitations** | What the sources do not tell us | "A sample of 13, skewed to young people in Asia" |
+| **Implication** | What it means for the design or the decision, and what to do next | "Build one-tap save first" |
+| **Links** | The other insights it supports, contradicts or depends on | "I6 — supports" |
 
-The right reading chain is: **Opportunity → Hypothesis → Decision**, and **Evidence** checks the hypothesis measured by a **Metric**. From Evidence, a **Finding** says which problem showed up and which decision it affects.
+A need, a belief, a design decision, a test result, a usability problem and a measured number all fit this shape. The link between insights replaces the old chain of types.
 
 ## A few things to know when reading
 
-- **The ⚠ sign** means that spot needs a second look, it is not an error. It may be a decision not yet linked to any need, a hypothesis with no test, or evidence that is only a plan.
+- **The ⚠ sign** means that spot needs a second look, it is not an error. It may be an insight with no source, no link, or a severity 3 or 4 that is still open.
 - **assumed** is a number nobody has confirmed. Do not treat it as fact.
-- **Evidence labelled Simulated or Planned** is not yet evidence from real users. The hub labels it so you do not mistake it.
-- **Items whose `state` is `shipped`, `superseded` or `dropped`** are hidden by default in Insights. Turn on "Show closed items" to see them again.
+- **A source that is simulated or only planned** is not evidence from real users. Say so in Sources and in Limitations.
+- **Insights whose `state` is `shipped`, `superseded` or `dropped`** are hidden by default in Insights. Turn on "Show closed items" to see them again.
 - **Sharing:** send the `index.html` file (rename it so it is easy to recognise, for example `onboarding-redesign-report.html`), not the whole folder.
 
 ---
@@ -61,10 +63,10 @@ This part is for the person who keeps the hub.
 │   ├── sources/           research data (anonymised/ and _raw-private/)
 │   └── prototype/
 ├── insights/
-│   ├── opportunities/     O1.md, O2.md ...   one file per item, one folder per type
-│   ├── hypotheses/  metrics/  decisions/  evidence/  findings/
-│   ├── _templates/        empty templates for each item type (copy into the type folder)
-│   └── traceability.base  tables by item type, used when opened in Obsidian
+│   ├── I1.md, I2.md ...   one file per insight, all in the same shape
+│   ├── _templates/        the empty insight template
+│   ├── project-log.md     the decision log
+│   └── traceability.base  tables, used when opened in Obsidian
 ├── standards/             gates, principle checks, severity levels, and the project log
 └── _personal/             private notes
 ```
@@ -84,47 +86,43 @@ The decision log is at `insights/project-log.md`, and the principles (P1 to P10)
 | The status of each check in `standards/gates.md` | The Gates table and the gate row of each stage |
 | Your verdicts in `work/alignment.md` | The Outcomes table on the Learning page |
 
-## Create an item
+## Create an insight
 
-1. Copy a file from `insights/_templates/` into the folder of its type (for example `insights/decisions/`).
-2. Name the file after the next code (for example `D4.md`). A code is unique across the whole hub; the first letter tells the type: O, H, M, D, E.
-3. Fill in the information at the top of the file and a few lines of description.
+1. Run `python3 ../../toolkit/tools/new-item.py --title "..." --links I1,I6 --severity 2 --source "..."`, or copy `insights/_templates/_template-insight.md` to `insights/I<next number>.md`.
+2. A code is unique across the whole project (`I4`, `I5`...).
+3. Fill in the six sections and the information at the top of the file.
 
-The block at the top of the file (between the two `---` lines) is the only place that records **relationships between items**. A relationship is written in one direction only, from the later item back to the earlier one:
+The block at the top of the file (between the two `---` lines) holds the **links between insights**:
 
-| Type | What to fill in | Points to |
-|---|---|---|
-| Opportunity | `title`, `rank`, `evidence` | a quote code or a source |
-| Hypothesis | `title`, `serves`, `metric` | Opportunity, Metric |
-| Metric | `title`, `status`, `baseline`, `measured_by` | values |
-| Decision | `title`, `tests`, `follows`, `pulls_against` | Hypothesis, principle |
-| Evidence | `title`, `tests`, `measures`, `participants`, `result`; optional `status` (`planned` if not run yet) and `participants_type` (`simulated` if not real people) | Hypothesis, Metric |
-| Finding | `title`, `severity` (0 to 4), `principle`, `found_in`, `affects`, `resolution` (`open`, `fixed`, `accepted`, `deferred`) | Principle, Evidence, Decision |
-
-How to record a relationship:
+| Property | What it holds |
+|---|---|
+| `title` | One sentence: what we learned |
+| `area` | A topic, free text |
+| `severity` | 0 to 4, or empty if not rated yet |
+| `resolution` | `open`, `fixed`, `accepted` or `deferred`; it matters when severity is 3 or 4 |
+| `links` | The insights it relates to, for example `"[[I6]]"` |
+| `principles` | Design principles, for example `"P1"` |
+| `aliases` | Old codes, so older notes still find it |
 
 ```
 ---
-type: "decision"
+type: "insight"
 title: "Add a progress bar to the checklist"
-tests:
-  - "[[H1]]"
-follows:
-  - "[[principle-checks|P1]]"
-pulls_against:
-  - "[[principle-checks|P8]]"
+severity: 2
+resolution: "open"
+links:
+  - "[[I6]]"
+principles:
+  - "P1"
 ---
 ```
 
 Rules:
 
-1. **Write each link as `"[[H1]]"`**, with quotes and two pairs of square brackets. For a principle, write `"[[principle-checks|P8]]"`.
+1. **Write each link as `"[[I6]]"`**, with quotes and two pairs of square brackets.
 2. **If there is none, write `[]`.** Do not delete the line.
 3. **In Obsidian you do not need to type it by hand:** click the field, type `[[`, choose the file.
-4. A decision that goes against a principle gets `pulls_against`, and the reason it was accepted is written in the description.
-5. If you cannot confirm it yet, write `assumed`.
-
-The reverse direction (which hypothesis serves this opportunity, which evidence this hypothesis has) is **not written in the file**: the report works it out and shows it under "Linked from".
+4. A link is written at one end only. The report shows the other end under "Linked from".
 
 ## Topic and state (optional)
 
@@ -165,25 +163,18 @@ This step only returns the list of problems found; it writes to no file. After i
 
 To rebuild `index.html`, ask the AI tool to run `python3 ../../toolkit/tools/build-report.py`. To see changes as soon as you save a file, run `python3 ../../toolkit/tools/serve-hub.py` (details in `../../skills/build-report/SKILL.md`).
 
-## Decisions, ranking and the outcome loop
+## Other properties
 
-Three groups of information help the hub answer "why" and "what was the result". All are optional, but the report reminds you when they are missing:
-
-| Item | Property | Meaning |
-|---|---|---|
-| Decision | `owner`, `decided_on`, `state` | Who is responsible, the date of the decision, and whether it is `proposed` or `accepted`. An `accepted` decision with no `owner` gets a reminder |
-| Opportunity | `rank`, `impact`, `confidence`, `rank_reason` | The rank with its reason: impact (`high`/`medium`/`low`), how sure the evidence is, and one or two sentences of explanation |
-| Metric | `target`, `result`, `measured_on`, `verdict` | The threshold, the measured result, the date measured, and the verdict: `pending`, `met`, `missed`, `inconclusive` |
-
-After launch, fill `result` and `verdict` in the metric file, then open the **Learning** page in Stages: the Outcomes table links each metric to the hypothesis and opportunity behind it, and a `missed` metric marks the opportunity "revisit". The text part (what was learned, which opportunities to reopen) you write in `work/learning.md`.
+Optional properties on an insight: `owner`, `decided_on` and `state` for a decision, and any measured numbers (`target`, `result`, `measured_on`, `verdict`) you want to keep. The report shows them in the properties table of the card.
 
 ## What the report checks by itself
 
 The report does not only display, it also cross-checks the parts against each other:
 
-- **Gates:** for the checks the data can answer (1b, 2a, 2c, 2d, 3b, 3c, 4a, 4b), the "Automatic check" column on the Gates page shows whether the current data meets them. The status you set stays yours; if you set `passed` and the data does not support it, the report shows a warning.
-- **Findings:** an unhandled level 4 blocks handoff, an unhandled level 3 needs a decision, and the affected decision is flagged too.
-- **Project log:** the codes mentioned in the Items column must exist, and each decision should have at least one line in the log. Codes become links.
+- **Gates:** for the checks the data can answer (1b, 2a, 2d, 4b), the "Automatic check" column on the Gates page shows whether the current data meets them. The status you set stays yours.
+- **Severity:** an unresolved severity 4 blocks handoff, an unresolved severity 3 needs a decision.
+- **Sources and links:** an insight with no source, or with no link to another insight, is flagged.
+- **Project log:** the codes mentioned in the Items column must exist. Codes become links.
 
 ## Gates
 
@@ -195,11 +186,11 @@ The four gates and the checks 1a to 4d are in [`gates.md`](../standards/gates.md
 |---|---|
 | Editing an automatic table by hand | The next update overwrites it. Edit the item file, then ask the AI to update again |
 | Copying an item into a stage page or a working file | Link to the item file, do not copy the content |
-| Two items share one code | Change one item to a new code, and rename its file too |
+| Two insights share one code | Change one to a new code, and rename its file too |
 | A code in a file does not match the file name | Change it to match |
 | A link points at a file that does not exist | Create the missing item file, or fix the code |
-| A relationship written at both ends | Keep it at the `serves` / `tests` / `follows` end, delete the other |
-| A decision with `tests: []` | Link it to a hypothesis, or cut it. Record it in the verdict in `alignment.md` |
+| A link written at both ends | Keep it at one end, delete the other |
+| An insight with `links: []` | Link it to the insight it supports or depends on, or cut it. Record it in the verdict in `alignment.md` |
 | `[[ ]]` links cannot be clicked on GitHub | As designed: only Obsidian turns them into links. Use the `index.html` report to share |
 
 ## Notes

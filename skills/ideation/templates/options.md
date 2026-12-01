@@ -15,7 +15,7 @@ supports: []
 *Purpose: look at several really different directions before choosing, and record why the others were parked. The final decision is the project owner's; each decision is recorded on its own.*
 
 ## Problem and criteria
-The opportunity (O#) these directions serve, and 3 to 5 criteria to compare on. Criteria come from the outcome, the principles (P#) and the constraints, not from personal taste.
+The user need (insight I#) these directions serve, and 3 to 5 criteria to compare on. Criteria come from the outcome, the principles (P#) and the constraints, not from personal taste.
 
 | Criterion | Why it matters | Source (O# / P# / M#) |
 |---|---|---|

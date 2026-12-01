@@ -17,7 +17,8 @@ import re
 import sys
 
 STAGES = ["Setup", "Discover", "Define", "Develop", "Deliver", "Learn"]
-EXAMPLES = ("travel-app", "food-deliver-app", "food-deliver-app-public")  # listed under "Examples and template"
+EXAMPLES = ("travel-app", "food-deliver-app-public")  # listed under "Examples and template"
+PRIVATE = {"food-deliver-app"}  # local-only original; the public copy gets the card
 
 
 PROJECTS = "project"  # the folder under the workspace root that holds every project
@@ -277,7 +278,7 @@ def main():
     if not ws or not os.path.isdir(ws):
         sys.exit("Workspace not found. Run inside the workspace, or pass --workspace <path>.")
     base = os.path.join(ws, PROJECTS)
-    dirs = sorted(d for d in os.listdir(base) if not d.startswith((".", "_")) and is_case(os.path.join(base, d))) if os.path.isdir(base) else []
+    dirs = sorted(d for d in os.listdir(base) if not d.startswith((".", "_")) and d not in PRIVATE and is_case(os.path.join(base, d))) if os.path.isdir(base) else []
     dirs = [d for d in dirs if d not in EXAMPLES] + [d for d in EXAMPLES if d in dirs]
     cards = [case_card(ws, d) for d in dirs]
     out = a.out or os.path.join(ws, "index.html")

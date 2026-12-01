@@ -14,7 +14,7 @@ Test the prototype with real people, record what they did, and turn it into find
 | Working files | `work/test-plan.md` (steps 1 to 3), `work/findings.md` (steps 5 to 8). Copy `../../skills/user-testing/templates/usability-test-script.md` into `work/` for the script |
 | Sources | `work/sources/anonymised/T01.md`, `T02.md`... (one file per session, quotes with IDs: T01-01, T01-02...) |
 | Original data | `work/sources/_raw-private/` (recordings, raw notes: the AI does not read it) |
-| Final output | `work/findings.md`, the evidence items `insights/evidence/E*.md` (one per session or one per round), the finding items `insights/findings/F*.md` |
+| Final output | `work/findings.md`, and one insight `insights/I<n>.md` per usability problem and per test round (link each problem to the round it was found in) |
 | Related | `../../skills/prototype/SKILL.md` is the step before; `standards/severity-levels.md` (the 0 to 4 scale); `../../skills/user-testing/templates/test-report.md` for the shape of the report; `../../skills/handoff/SKILL.md` is the step after |
 | Examples | `../../skills/user-testing/examples/`: the Travel Buddy sample, to see the shape. Do not copy its content |
 
@@ -48,7 +48,7 @@ Two rules: the AI returns only its own section, and the AI draft is always kept 
 ## Step 1: Plan the test
 
 **Who:** YOU
-**Input:** `work/options.md` or the prototype's `## Scope`, `insights/hypotheses/`, `insights/metrics/`
+**Input:** `work/options.md` or the prototype's `## Scope`, the insights in `insights/` that hold a belief or a target
 **Output:** `work/test-plan.md`
 
 Fill in: the hypothesis (H#) and **what result would change your mind**; 3 to 5 tasks, each a situation in the user's words, not a list of clicks; who you need (criteria) and how many (3 to 5 people show the big problems); what you measure with today's baseline and a target (task success without help, time, errors, satisfaction); consent. Mark each number you have not confirmed as `assumed`.
@@ -113,7 +113,7 @@ Check every "no" and "with help" against the recording or your raw notes, and ev
 ## Step 7: Propose findings
 
 **Who:** AI proposes, then YOU decide
-**Input:** `## Observations (verified)`, `work/test-plan.md`, `standards/severity-levels.md`, `standards/principle-checks.md`, the decisions in `insights/decisions/`
+**Input:** `## Observations (verified)`, `work/test-plan.md`, `standards/severity-levels.md`, `standards/principle-checks.md`, the insights in `insights/`
 **Output:** A proposal table in the chat. **No file is created yet**
 
 **Instruction:**
@@ -127,7 +127,7 @@ Check every "no" and "with help" against the recording or your raw notes, and ev
 **Input:** The proposal table, the verified observations
 **Output:** `## Results against the baseline`, `## Findings` in `work/findings.md`, and the items in `insights/`
 
-Rate each finding yourself on the 0 to 4 scale, ideally with a second person, and write the reason for levels 3 and 4. Drop findings you cannot trace to a quote. Compare the results with the baseline and target from step 1 (met or not). Create the evidence with `new-item.py E` (`--tests H1`, participants, `--status run`) and each approved finding with `new-item.py F` (`--found-in E1 --affects D2 --severity 3`). (`../../skills/add-insights/SKILL.md` describes the same propose-approve-create routine for research documents; here the source is your verified observations.) The resolution stays `open` until you decide: fix, accept as a trade-off with the reason, or defer. Write what will change because of the test.
+Rate each finding yourself on the 0 to 4 scale, ideally with a second person, and write the reason for levels 3 and 4. Drop findings you cannot trace to a quote. Compare the results with the baseline and target from step 1 (met or not). Create one insight for the test round with `new-item.py` (say the number of participants and whether they are real in Sources and Limitations) and one insight per approved finding (`--links I19 --severity 3 --source "..."`, linked to the round it was found in). (`../../skills/add-insights/SKILL.md` describes the same propose-approve-create routine for research documents; here the source is your verified observations.) The resolution stays `open` until you decide: fix, accept as a trade-off with the reason, or defer. Write what will change because of the test.
 
 **Gate C:** Is every finding rated by you, with its quote? Does every level 3 or 4 have a decision (fix, accept, defer) and a reason? Did the results answer the hypothesis, or did you write what the test cannot tell?
 **Failure sign:** Severity copied from the AI; "users struggled" from three sessions; a level 4 left `open` with no plan.

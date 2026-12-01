@@ -8,10 +8,10 @@ takeaways:
   - "Tasks do not use interface labels, so they do not lead the way."
   - "Thresholds: 80% or more is good; below 60% is a redesign priority."
 supports:
-  - "[[E2]]"
-  - "[[M1]]"
-  - "[[M2]]"
-  - "[[M3]]"
+  - "[[I20]]"
+  - "[[I35]]"
+  - "[[I36]]"
+  - "[[I37]]"
 source: "original-docs/12_Unmoderated_Usability_Test_Plan.md"
 ---
 # Test plan

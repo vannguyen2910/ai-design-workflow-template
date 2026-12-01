@@ -23,4 +23,4 @@ You are about to launch and need to agree on risk and measurement.
 |  |  |  |  |  |
 
 ## Ask the AI tool
-> Draft a staged rollout plan for <release>, linking the metrics in insights/metrics and clear rollback conditions. Propose first.
+> Draft a staged rollout plan for <release>, linking the metrics written in the insights in insights/ and clear rollback conditions. Propose first.

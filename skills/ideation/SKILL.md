@@ -12,9 +12,9 @@ Explore several really different solution directions for the opportunity you cho
 | | |
 |---|---|
 | Working file | `work/options.md` (copy it from `../../skills/ideation/templates/options.md` if it is not there yet). Each step fills one section |
-| Sources | `work/problem-brief.md` (the chosen problem and opportunities), `insights/opportunities/`, `insights/hypotheses/`, `standards/principle-checks.md`, `context/` |
+| Sources | `work/problem-brief.md` (the chosen problem), the insights in `insights/`, `standards/principle-checks.md`, `context/` |
 | Original data | `work/sources/_raw-private/` (the AI does not read it) |
-| Final output | `work/options.md`, and the files `insights/decisions/D*.md` (state `proposed` until you accept them) |
+| Final output | `work/options.md`, and one insight in `insights/` per chosen direction (say in it that it is proposed until you accept it) |
 | Related | `../../skills/ideation/templates/prioritization.md` if you also need to rank opportunities; `../../skills/framing/SKILL.md` is the step before this one |
 | Examples | `../../skills/ideation/examples/`: the Travel Buddy sample, to see the shape. Do not copy its content |
 
@@ -47,10 +47,10 @@ Two rules: the AI returns only its own section, and the AI draft is always kept 
 ## Step 1: Frame the problem and the criteria
 
 **Who:** YOU
-**Input:** `work/problem-brief.md`, `insights/opportunities/`, `standards/principle-checks.md`
+**Input:** `work/problem-brief.md`, the insights in `insights/`, `standards/principle-checks.md`
 **Output:** `## Problem and criteria`
 
-Pick **one** opportunity (O#) and restate it as a How-might-we question that contains no solution. Write 3 to 5 criteria to compare on. Criteria come from the outcome and metric, the principles (P#) and the real constraints (time, team, technology, data), not from taste. Give each a one-sentence meaning.
+Pick **one** user need (an insight, I#) and restate it as a How-might-we question that contains no solution. Write 3 to 5 criteria to compare on. Criteria come from the outcome and metric, the principles (P#) and the real constraints (time, team, technology, data), not from taste. Give each a one-sentence meaning.
 
 **Check:** Could someone who has not seen the brief tell what is being solved and how you will judge the options?
 **Failure sign:** A How-might-we that already says "an app that..."; criteria like "looks good".
@@ -104,7 +104,7 @@ Merge your ideas and the AI's. Group the ones that are really the same idea. Pic
 **Input:** `## Comparison (AI draft)`, `## Directions`
 **Output:** `## Recommendation`, `## Parked directions`, and the decision files
 
-Check at least three cells of the comparison against what you know. Change the ratings you disagree with. Write the direction you recommend and **why**, plus what must be true for it to work (these become hypotheses, `new-item.py H`). For each parked direction write why and when you would look again. Record the choice as a decision with `new-item.py D --title "..." --reason "..." --state proposed`. Marking it `accepted` is your call with the people who own it.
+Check at least three cells of the comparison against what you know. Change the ratings you disagree with. Write the direction you recommend and **why**, plus what must be true for it to work (these become insights, `new-item.py --title "..." --links ...`). For each parked direction write why and when you would look again. Record the choice as an insight with `new-item.py --title "..." --links ...`, and add a line with the reason to `insights/project-log.md`. Say it is proposed: accepting it is your call with the people who own it.
 
 **Gate B:** Can you defend the choice to someone who preferred another direction? Is every parked direction written down with a reason?
 **Failure sign:** The AI's cells copied without reading; no parked list; a decision created already `accepted`.

@@ -11,13 +11,13 @@ takeaways:
   - "Connect: a verification badge, a non-transactional exchange frame, messaging that only opens after the user takes the initiative, report or block always available (C1, C3, C4, C5)."
   - "Journal: automatic recording, private by default, shared only with chosen people, never sharing the exact GPS route (J1 to J4, A3)."
 supports:
-  - "[[D1]]"
-  - "[[D2]]"
-  - "[[D3]]"
-  - "[[D4]]"
-  - "[[D5]]"
-  - "[[D6]]"
-  - "[[D7]]"
+  - "[[I12]]"
+  - "[[I13]]"
+  - "[[I14]]"
+  - "[[I15]]"
+  - "[[I16]]"
+  - "[[I17]]"
+  - "[[I18]]"
 embed: true
 ---
 The five boards below are lo-fi wireframes, drawn before the high-fidelity prototype. The small annotation lines in the images (for example "Crowd signal") name the solution each screen belongs to, so you can trace from a screen back to the need behind it.

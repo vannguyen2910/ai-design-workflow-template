@@ -2,7 +2,7 @@
 
 Each skill is a folder with a `SKILL.md`, and, when it has them, `templates/` and `examples/`. `SKILL.md` is a **step card**: it defines an AI-assisted procedure as a file, so the AI tool can read it and the procedure is stored with the project. Each card is one workflow made of ordered steps, and each step says who does it (the AI or you), which files to read and where to write.
 
-This folder is the source for the other skills. These five are synced copies, so edit them in the `winnie-skills` repo (`plugins/product-workspace/skills/`), then run its `scripts/sync-to-toolkit.sh`: `stakeholder-map`, `pestel-analysis`, `survey`, `user-voice-synthesis`, `interview`. The scripts they use live in `../tools/`.
+This folder is the source for the other skills. These six are synced copies, so edit them in the `winnie-skills` repo (`plugins/product-workspace/skills/`), then run its `scripts/sync-to-toolkit.sh`: `stakeholder-map`, `pestel-analysis`, `survey`, `user-voice-synthesis`, `interview`, `research-report`. The scripts they use live in `../tools/`.
 
 ## Skills
 
@@ -14,6 +14,7 @@ This folder is the source for the other skills. These five are synced copies, so
 | [`stakeholder-map`](stakeholder-map/SKILL.md) | Discover | When you start a project, or a decision keeps stalling | Draft |
 | [`survey`](survey/SKILL.md) | Discover | When you have survey responses to summarise | Draft |
 | [`interview`](interview/SKILL.md) | Discover | When you plan interviews or need to summarise anonymised interview notes | Draft |
+| [`research-report`](research-report/SKILL.md) | Discover | When you have checked interview summaries and want the six-part synthesis report | Draft |
 | [`framing`](framing/SKILL.md) | Define | When you have checked evidence and need to choose the problem, the opportunities and the hypotheses | Draft |
 | [`ideation`](ideation/SKILL.md) | Develop | When you have a chosen opportunity and need to explore and compare solution directions | Draft |
 | [`prototype`](prototype/SKILL.md) | Develop | When you have a chosen direction and want a clickable prototype built with your design system | Draft |
@@ -58,6 +59,7 @@ Make a folder with your skill's name. Put a `SKILL.md` in it that starts with a 
 | Skill | Templates (in `<skill>/templates/`) |
 |---|---|
 | `interview` | `research-plan.md`, `interview-guide.md`, `interview-synthesis.md` |
+| `research-report` | `research-report.md` (the six-part report) |
 | `competitor-analysis` | `competitor-analysis.md` |
 | `pestel-analysis` | `pestel-analysis.md` |
 | `stakeholder-map` | `stakeholder-map.md` |

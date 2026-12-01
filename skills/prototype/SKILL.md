@@ -142,7 +142,7 @@ When it is right, say **"Lưu lại"** (the AI saves a checkpoint).
 
 **Who:** YOU · **Output:** `## Known gaps`, and decisions
 
-Fix the breaks that matter, or write them down. Write what the prototype does **not** do (states not built, content faked, screens missing), so nobody tests or hands off something that looks finished but is not. Record choices as decisions: `new-item.py D --title "..." --reason "..." --state proposed`. Add the prototype to the report with `../../skills/add-media/SKILL.md`.
+Fix the breaks that matter, or write them down. Write what the prototype does **not** do (states not built, content faked, screens missing), so nobody tests or hands off something that looks finished but is not. Record choices as insights: `new-item.py --title "..." --links ...`, with the reason in `insights/project-log.md`. Add the prototype to the report with `../../skills/add-media/SKILL.md`.
 
 **Check E:** Can a tester finish the flow? Is every gap written down?
 

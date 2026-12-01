@@ -9,8 +9,8 @@ takeaways:
   - "The missing 'find a specific person and invite them' pattern breaks both Connect and journal sharing."
   - "It must be run again with real people before the results are used to decide."
 supports:
-  - "[[E1]]"
-  - "[[M2]]"
-  - "[[M3]]"
+  - "[[I19]]"
+  - "[[I36]]"
+  - "[[I37]]"
 source: "original-docs/13_Simulated_Usability_Findings.md"
 ---

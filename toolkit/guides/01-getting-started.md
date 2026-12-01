@@ -261,7 +261,7 @@ A session with the AI looks like this:
 
 The hub is where you answer the question: "Which user need is this decision based on?"
 
-- **Each design decision is its own file.** For example decision `D2` lives at `insights/decisions/D2.md`.
+- **Each insight is its own file.** For example insight `I2` lives at `insights/I2.md`.
 - **You write each fact in one place only.** Decision `D2` says which hypothesis it tests; the hub works out the reverse direction.
 - **After each update,** run `python3 ../../toolkit/tools/build-report.py` (or ask the AI tool to) so the report rebuilds the summary tables and warnings.
 
@@ -290,9 +290,9 @@ Open the **whole folder**, not single files: the links between pages only work w
 | Add your own folder (notes, images, recordings) | Create a new folder at the same level as `work/`, for example `notes/` |
 | Remove a file you do not use | Delete it. If a page in `stages/` uses that file, remove it from the From work column in the Pages table in `stages/README.md`. If it is an item, run `python3 ../../toolkit/tools/build-report.py` again |
 | Add a stage page | Add a row to the Pages table in `stages/README.md`: set an Id, pick the file in the From work column and the item tables you want to show. No new file needed |
-| Add an item (need, hypothesis, decision...) | Run `python3 ../../toolkit/tools/new-item.py` in the project folder: the command asks one question at a time, picks the next code and links the relationships for you |
+| Add an insight | Run `python3 ../../toolkit/tools/new-item.py` in the project folder: the command asks one question at a time, picks the next code and links it to the insights you name |
 | Add a document (competitor analysis, persona, flow, prototype...) | Copy a template from `skills/<skill>/templates/` into `work/`, or create a folder and drop images, PDFs, HTML into it. See `work/README.md` |
-| Add a decision or a test | Run `python3 ../../toolkit/tools/new-item.py D` (or `E`): the command picks the new code and links the relationships for you |
+| Record a decision or a test result | Add it as an insight with `new-item.py`, then add a line to `insights/project-log.md` for a decision |
 | Use your company's design system | Write your `context/design-system-notes.md` and use `skills/prototype/starter/` as the model |
 | Write the files in Vietnamese | You can. Only keep file names and folder names in English |
 

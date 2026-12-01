@@ -8,6 +8,6 @@ takeaways:
   - "Seven second-level items: Onboarding, Dashboard, Discover, Plan/Trip, Connect, Journal/Memories, Profile & Settings."
   - "This structure is a hypothesis before the sort; the label of the Explore tab may change based on the results."
 supports:
-  - "[[D1]]"
+  - "[[I12]]"
 ---
 Drop more images into this folder (for example the results of a real card sort) and they show up by themselves on the document page.

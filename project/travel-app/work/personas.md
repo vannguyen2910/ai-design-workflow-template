@@ -9,8 +9,8 @@ takeaways:
   - "Marco (Connector): wants to meet locals but needs verified identity and no money."
   - "Ji-yeon (Documenter): takes many photos but has no system; wants it automatic and private."
 supports:
-  - "[[O1]]"
-  - "[[O3]]"
-  - "[[O4]]"
+  - "[[I1]]"
+  - "[[I3]]"
+  - "[[I4]]"
 source: "original-docs/06_User_Personas.md"
 ---

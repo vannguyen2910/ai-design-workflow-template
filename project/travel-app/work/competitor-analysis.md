@@ -9,11 +9,11 @@ takeaways:
   - "TripAdvisor and Google Maps own discovery but have no connection or journal; Polarsteps does the journal well but has no discovery."
   - "AI chat tools are both a competitor and an opportunity: the itineraries they produce have nowhere to go."
 supports:
-  - "[[O1]]"
-  - "[[O2]]"
-  - "[[O4]]"
-  - "[[D3]]"
-  - "[[D5]]"
+  - "[[I1]]"
+  - "[[I2]]"
+  - "[[I4]]"
+  - "[[I14]]"
+  - "[[I16]]"
 media:
   - "sources/anonymised/03_Competitor_Research_SWOT.md"
 ---
