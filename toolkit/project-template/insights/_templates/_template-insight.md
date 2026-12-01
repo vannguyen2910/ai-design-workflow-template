@@ -4,6 +4,7 @@ title: "One sentence: what we learned"
 area: ""            # a topic, free text (plan, explore, journal...)
 severity: ""        # 0 to 4 (see standards/severity-levels.md); leave empty if not rated yet
 resolution: "open"  # open, fixed, accepted or deferred: matters when severity is 3 or 4
+strength: ""        # strong, medium or weak: how well the sources back it (see the research-report skill)
 links:              # the insights this one supports, contradicts or depends on
   - "[[I1]]"
 principles: []      # design principles it relates to, for example ["P1"]

@@ -11,7 +11,7 @@ This folder holds the **insights**: everything the project has learned, decided 
 | **Implication** | What it means for the design or the decision, and what to do next |
 | **Links** | The other insights it supports, contradicts or depends on |
 
-At the top of each file: `title`, `area` (a topic), `severity`, `resolution` (open, fixed, accepted or deferred: it matters when severity is 3 or 4), `links`, `principles` and `aliases` (old codes, so older notes still find the insight).
+At the top of each file: `title`, `area` (a topic), `severity`, `resolution` (open, fixed, accepted or deferred: it matters when severity is 3 or 4), `strength` (strong, medium or weak: how well the sources back it), `links`, `principles` and `aliases` (old codes, so older notes still find the insight).
 
 ## Add an insight
 

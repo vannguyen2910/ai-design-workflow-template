@@ -58,7 +58,7 @@ Make a folder with your skill's name. Put a `SKILL.md` in it that starts with a 
 
 | Skill | Templates (in `<skill>/templates/`) |
 |---|---|
-| `interview` | `research-plan.md`, `interview-guide.md`, `interview-synthesis.md` |
+| `interview` | `research-plan.md`, `interview-guide.md` |
 | `research-report` | `research-report.md` (the six-part report) |
 | `competitor-analysis` | `competitor-analysis.md` |
 | `pestel-analysis` | `pestel-analysis.md` |

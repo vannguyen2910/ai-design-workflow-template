@@ -71,7 +71,7 @@ PROP_LABEL = {"type": "Type", "rank": "Rank", "evidence": "Evidence source", "se
               "target": "Target", "measured_on": "Measured on", "verdict": "Verdict", "solutions": "Solution codes",
               "severity": "Severity", "found_in": "Found in", "affects": "Affects decision",
               "principle": "Principle violated", "resolution": "Resolution",
-              "links": "Links", "principles": "Principles", "aliases": "Old codes"}
+              "links": "Links", "principles": "Principles", "aliases": "Old codes", "strength": "Strength"}
 VALUE_LABEL = {"status": {"assumed": "Assumed", "planned": "Planned", "run": "Run"},
                "participants_type": {"simulated": "Simulated", "real": "Real users"},
                "state": STATE_LABEL,

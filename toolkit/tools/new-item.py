@@ -92,6 +92,7 @@ def main():
     ap.add_argument("--area", default="", help="topic (optional), for example: onboarding")
     ap.add_argument("--severity", type=int, choices=range(0, 5), help="0 to 4 (see standards/severity-levels.md); leave out if not rated yet")
     ap.add_argument("--resolution", default="open", choices=["open", "fixed", "accepted", "deferred"], help="matters when severity is 3 or 4")
+    ap.add_argument("--strength", choices=["strong", "medium", "weak"], help="how well the sources back it (optional)")
     ap.add_argument("--links", help="codes of related insights, separated by commas, for example I1,I6")
     ap.add_argument("--principles", help="design principles it relates to, for example P1,P8")
     ap.add_argument("--source", help="where it comes from, one line (written under Sources)")
@@ -139,6 +140,8 @@ def main():
     if a.area:
         fm.append("area: %s" % yaml_str(a.area))
     fm += ["severity: %s" % (sev if sev is not None else '""'), "resolution: %s" % yaml_str(a.resolution)]
+    if a.strength:
+        fm.append("strength: %s" % yaml_str(a.strength.capitalize()))
     fm += ["links:"] + ['  - "[[%s]]"' % i for i in links] if links else ["links: []"]
     fm += ["principles:"] + ['  - "%s"' % i for i in princ] if princ else []
     fm += ["aliases: []", "---"]
