@@ -67,8 +67,9 @@ Also read `../../rules/product-rules.md` when you test an assumption, prepare a 
 
 1. `AGENTS.md`
 2. `context/*.md` (all of them, unless the card says otherwise)
-3. The card of the step that is running, in `../../skills/`
-4. Exactly the input files the card lists, nothing more
+3. `standards/business-principles.md` and `standards/service-principles.md`, in every session: check any proposal, scope, screen, flow or message against them
+4. The card of the step that is running, in `../../skills/`
+5. Exactly the input files the card lists, nothing more besides the files above
 
 Do not read the whole folder "to get more context": unrelated files make the result worse.
 

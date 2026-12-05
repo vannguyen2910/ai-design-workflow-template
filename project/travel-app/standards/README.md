@@ -9,5 +9,7 @@ Every `.md` file in this folder shows up by itself in the **Standards** section 
 | `gates.md` | The four gates and checks 1a to 4d |
 | `principle-checks.md` | Nielsen's 10 usability heuristics, used for Heuristic Evaluation |
 | `severity-levels.md` | The severity scale for usability problems, from 0 to 4 |
+| `business-principles.md` | What the product builds, charges for and refuses |
+| `service-principles.md` | What the service promises travellers and locals |
 
 The decision log (`project-log.md`) lives in `insights/`, next to the decisions. This `README.md` does not show in the report.
