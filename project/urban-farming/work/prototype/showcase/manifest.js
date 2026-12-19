@@ -1,5 +1,5 @@
 // The one list the showcase page and check.js both read. Add a prototype with tools/new-prototype.js.
-// A screen file is prototypes/<id>/screens/<file>; the flow is prototypes/<id>/flow.md.
+// A screen file is e2e-high-level-flow/<id>/screens/<file>; the flow is e2e-high-level-flow/<id>/flow.md.
 const TEMPLATES = [
   { name: 'page', use: 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar.' },
   { name: 'summary', use: 'Facts about the order and one next step.' },
@@ -7,9 +7,9 @@ const TEMPLATES = [
   { name: 'browse', use: 'A list the person scans, searches and filters.' },
 ];
 const PROTOTYPES = [
-  { id: 'urban-farm', title: 'Urban Farm', start: 'onboarding.html',
+  { id: 'urban-farm', title: 'Urban Farm', start: 'home.html',
     source: 'Flow 2 "Order and collect my box", in docs/user-flow.md, and the 17 screens of the original Urban farm checkout prototype',
-    question: 'Can a new buyer go from the first launch to a placed order, and find that order again in the account, without asking anyone for help?',
+    question: 'Can a buyer go from the For you screen to a placed order, and find that order again in the account, without asking anyone for help?',
     viewer: 'Course students, who learn the method and build their own prototype.',
     screens: [
       { file: 'onboarding.html', title: 'Welcome', template: 'summary', does: 'Reads why the app exists, taps Get started or skips' },

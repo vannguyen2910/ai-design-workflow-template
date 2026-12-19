@@ -19,7 +19,7 @@ Run the server in the `Prototype` folder:
 python3 -m http.server 4341
 ```
 
-Then start at http://localhost:4341/prototypes/urban-farm/screens/cart.html
+Then start at http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html
 
 ## Expected behaviour
 
@@ -29,4 +29,4 @@ Then start at http://localhost:4341/prototypes/urban-farm/screens/cart.html
 ## Not built
 
 Other screens (home, product, search, account, order history) are only in the older
-bundled prototype in `archive/`. See `KNOWN-GAPS.md`.
+bundled prototype in `archive/`. See `docs/KNOWN-GAPS.md`.

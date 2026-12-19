@@ -9,7 +9,7 @@ Why: everyone should be able to finish an order, with keyboard or screen reader 
 ## Don't
 - Don't use colour as the only signal.
 - Don't remove focus outlines.
-- Don't rely on dark mode: it does not work yet (see `KNOWN-GAPS.md`).
+- Don't rely on dark mode: it does not work yet (see `docs/KNOWN-GAPS.md`).
 
 ## Check
 - Tab through the screen with the keyboard.

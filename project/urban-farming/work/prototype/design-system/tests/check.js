@@ -3,8 +3,8 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', '..');
 const tokens = new Set(fs.readFileSync(path.join(root, 'design-system/tokens/tokens.css'), 'utf8').match(/--[\w-]+(?=\s*:)/g));
 const list = (dir, ext) => fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith(ext)).map(f => `${dir}/${f}`);
-// every prototype keeps its screens in prototypes/<name>/screens
-const listScreens = () => fs.readdirSync(path.join(root, 'prototypes')).filter(n => fs.existsSync(path.join(root, 'prototypes', n, 'screens'))).flatMap(n => list(`prototypes/${n}/screens`, '.html'));
+// every prototype keeps its screens in e2e-high-level-flow/<name>/screens
+const listScreens = () => fs.readdirSync(path.join(root, 'e2e-high-level-flow')).filter(n => fs.existsSync(path.join(root, 'e2e-high-level-flow', n, 'screens'))).flatMap(n => list(`e2e-high-level-flow/${n}/screens`, '.html'));
 const files = ['design-system/components/components.css', ...list('design-system/components', '.js'), 'design-system/docs/design-system.html', ...list('templates', '.js'), ...listScreens(), 'showcase/showcase.js', 'showcase/showcase.css'];
 let bad = 0;
 for (const f of files) fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
@@ -43,10 +43,10 @@ else {
   const names = TEMPLATES.map(t => t.name).sort().join(), onDisk = list('templates', '.js').map(f => path.basename(f, '.js')).sort().join();
   if (names !== onDisk) fail('showcase/manifest.js', `TEMPLATES (${names}) differ from templates/*.js (${onDisk})`);
   const called = { Summary: 'summary', Form: 'form', Browse: 'browse' };
-  const folders = fs.readdirSync(path.join(root, 'prototypes')).filter(n => fs.existsSync(path.join(root, 'prototypes', n, 'screens')));
-  for (const n of folders) if (!PROTOTYPES.some(p => p.id === n)) fail(`prototypes/${n}`, 'not in showcase/manifest.js');
+  const folders = fs.readdirSync(path.join(root, 'e2e-high-level-flow')).filter(n => fs.existsSync(path.join(root, 'e2e-high-level-flow', n, 'screens')));
+  for (const n of folders) if (!PROTOTYPES.some(p => p.id === n)) fail(`e2e-high-level-flow/${n}`, 'not in showcase/manifest.js');
   for (const p of PROTOTYPES) {
-    const dir = `prototypes/${p.id}`;
+    const dir = `e2e-high-level-flow/${p.id}`;
     if (!folders.includes(p.id)) { fail(dir, 'in manifest but no folder'); continue; }
     const onDiskScreens = list(`${dir}/screens`, '.html').map(f => path.basename(f));
     for (const f of onDiskScreens) if (!p.screens.some(s => s.file === f)) fail(`${dir}/screens/${f}`, 'not in showcase/manifest.js');
@@ -66,7 +66,7 @@ else {
 const USE_CASE = /\b(farms?|bags?|delivery|checkout|harvest|subscriptions?)\b/i;
 const generic = ['design-system/components/base.js', ...list('design-system/components', '.js'), 'design-system/docs/design-system.html', ...list('templates', '.js'), ...list('patterns', '.md')];
 for (const f of new Set(generic)) fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
-  if (/Example:|data-data=|UrbanFarmingDesignSystem|prototypes\/|\.\.\/\.\.|method: .delivery./.test(line)) return;
+  if (/Example:|data-data=|UrbanFarmingDesignSystem|e2e-high-level-flow\/|\.\.\/\.\.|method: .delivery./.test(line)) return;
   const m = line.replace(/Urban ?Farm(ing)?/gi, '').match(USE_CASE);
   if (m) { bad++; console.log(`${f}:${i + 1}: use-case word "${m[0]}"`); }
 });

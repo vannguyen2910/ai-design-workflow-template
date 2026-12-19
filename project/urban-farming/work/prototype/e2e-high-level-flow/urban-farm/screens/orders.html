@@ -7,5 +7,5 @@
 <script>
 page({ title: 'Order history', back: 'account.html' }, () => h(Browse, { heading: 'Order history', empty: 'No orders yet. Your placed orders will show up here.',
   filters: orders().length ? null : Btn('Browse Explore', { href: 'explore.html' }) },
-  orders().map(o => h(React.Fragment, { key: o.id }, LinkCard('order-detail.html?o=' + o.id, Head('Order ' + o.id, `${when(o)} · ${euro(total(o))}`))))));
+  orders().map(o => h(React.Fragment, { key: o.id }, LinkCard('order-detail.html?o=' + o.id, h('div', { className: 'pick' }, Head('Order ' + o.id, when(o)), h('strong', null, euro(total(o)))))))));
 </script>

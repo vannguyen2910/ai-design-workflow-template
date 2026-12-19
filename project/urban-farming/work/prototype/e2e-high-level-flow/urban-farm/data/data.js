@@ -1,4 +1,4 @@
-// The one order every screen reads (prototypes/urban-farm/patterns/order-state.md).
+// The one order every screen reads (e2e-high-level-flow/urban-farm/patterns/order-state.md).
 const FEE = 3.9, TODAY = '2026-07-18'; // shortcut: fixed demo date, use the real date when slots are real
 const NEW = () => ({
   items: [{ name: 'Golden Potatoes', qty: 1, price: 20, img: 'img1', bag: 'My bag' }, { name: 'Rainbow Chard', qty: 2, price: 2.5, img: 'img2', bag: 'My bag' }],

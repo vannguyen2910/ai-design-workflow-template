@@ -1,6 +1,6 @@
 // Showcase page. Device and Section live here, not in design-system/components/: they are for showing screens, not for building them.
-const screenUrl = (p, s) => `../prototypes/${p.id}/screens/${s.file}`;
-const flowUrl = p => `../prototypes/${p.id}/flow.md`;
+const screenUrl = (p, s) => `../e2e-high-level-flow/${p.id}/screens/${s.file}`;
+const flowUrl = p => `../e2e-high-level-flow/${p.id}/flow.md`;
 const allScreens = () => PROTOTYPES.flatMap(p => p.screens.map(s => ({ p, s })));
 const usedBy = t => t.name === 'page' ? allScreens() : allScreens().filter(({ s }) => s.template === t.name);
 
@@ -33,9 +33,9 @@ const PrototypeCard = p => {
     h('h2', null, p.title), h('p', null, h('strong', null, 'Question: '), p.question), h('p', null, h('strong', null, 'Viewer: '), p.viewer),
     h('p', null, h('strong', null, 'Built from: '), p.source),
     first ? h(Device, { src: screenUrl(p, first), title: p.title + ' prototype' }) : h('p', null, 'No screens yet.'),
-    h('div', { className: 'links' }, first ? Link('Open full screen', screenUrl(p, first)) : null, Link('Read the flow', flowUrl(p)), Link('Known gaps', '../KNOWN-GAPS.md')));
+    h('div', { className: 'links' }, first ? Link('Open full screen', screenUrl(p, first)) : null, Link('Read the flow', flowUrl(p)), Link('Known gaps', '../docs/KNOWN-GAPS.md')));
 };
-const Prototypes = () => h(Section, { id: 'prototypes', title: 'Prototypes', lede: 'Each prototype answers one question and is built from a user flow.' }, PROTOTYPES.map(PrototypeCard));
+const Prototypes = () => h(Section, { id: 'prototypes', title: 'E2E high level flow', lede: 'Each prototype answers one question and is built from a user flow.' }, PROTOTYPES.map(PrototypeCard));
 
 const CopyKit = () => h(Section, { id: 'copy-kit', title: 'Copy this kit', lede: 'To build your own prototype, copy these into your project, then make a prototype from your user flow.' },
   h('ul', null, KIT.map(k => h('li', { key: k.path }, h('code', null, k.path), ' ' + k.what))),
@@ -49,7 +49,7 @@ const CopyKit = () => h(Section, { id: 'copy-kit', title: 'Copy this kit', lede:
 // Two pages: kit.html (what you copy) and prototypes.html (what was built from a user flow).
 const PAGES = {
   kit: { nav: [['one-view', 'Design System'], ['templates', 'Templates'], ['screens', 'Screens'], ['copy-kit', 'Copy this kit']], parts: [OneView, Templates, Screens, CopyKit] },
-  prototypes: { nav: [['prototypes', 'Prototypes']], parts: [Prototypes] },
+  prototypes: { nav: [['prototypes', 'E2E high level flow']], parts: [Prototypes] },
 }[PAGE];
 const Showcase = () => h('div', { className: 'shell' },
   h('nav', { className: 'side', 'aria-label': 'Sections' }, h('strong', null, 'Urban Farm'), h('div', null, PAGES.nav.map(([id, text]) => h('a', { key: id, href: '#' + id }, text)))),

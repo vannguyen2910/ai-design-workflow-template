@@ -12,7 +12,7 @@ Why: effort spent outside the tested flow answers no research question.
 - What they do with it: learn how it was built and make their own prototype the same way.
 
 ## Don't
-- Don't build anything under "Not built" in `KNOWN-GAPS.md` unless the person asks.
+- Don't build anything under "Not built" in `docs/KNOWN-GAPS.md` unless the person asks.
 
 ## Check
 - The screen is part of the flow, or the person asked for it.

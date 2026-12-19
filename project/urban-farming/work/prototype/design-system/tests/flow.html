@@ -4,8 +4,8 @@
 <title>running</title>
 <body>
 <!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/flow.html. Tab title is PASS or FAIL n.
-     Opens the real screens in a frame and checks the checkout rules (prototypes/urban-farm/patterns). -->
-<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
+     Opens the real screens in a frame and checks the checkout rules (e2e-high-level-flow/urban-farm/patterns). -->
+<script src="../../templates/page.js" data-data="../../e2e-high-level-flow/urban-farm/data/data.js"></script>
 <script>
 const results = [];
 const ok = (c, m) => { if (!c) throw new Error(m); };
@@ -19,7 +19,7 @@ const open = async (file, seed = {}, placed) => {
   sessionStorage.setItem('urban-farm:order', JSON.stringify({ ...NEW(), ...seed }));
   if (placed) sessionStorage.setItem('urban-farm:placed', JSON.stringify({ ...NEW(), ...placed, id: 'UF-1001' }));
   const t = Date.now();
-  frame.src = `../../prototypes/urban-farm/screens/${file}?t=${t}`;
+  frame.src = `../../e2e-high-level-flow/urban-farm/screens/${file}?t=${t}`;
   // location.search proves the new document replaced the previous test's screen
   await until(() => frame.contentWindow.location.search === '?t=' + t && frame.contentDocument.querySelector('main h1, main p'), file);
   return frame.contentDocument;
@@ -47,7 +47,7 @@ addEventListener('load', async () => {
     for (const f of ['checkout.html', 'delivery.html', 'payment.html']) {
       sessionStorage.clear();
       sessionStorage.setItem('urban-farm:order', JSON.stringify({ ...NEW(), items: [] }));
-      frame.src = `../../prototypes/urban-farm/screens/${f}?t=${Date.now()}`;
+      frame.src = `../../e2e-high-level-flow/urban-farm/screens/${f}?t=${Date.now()}`;
       await until(() => frame.contentWindow.location.pathname.endsWith('/cart.html'), f + ' did not return to cart.html');
     }
   });
@@ -87,7 +87,7 @@ addEventListener('load', async () => {
   // Review Focus 1: the link students already have must keep working.
   await test('old cart link redirects', async () => {
     const t = await (await fetch('../../screens/cart.html')).text();
-    ok(t.includes('prototypes/urban-farm/screens/cart.html'), 'no redirect to the new path');
+    ok(t.includes('e2e-high-level-flow/urban-farm/screens/cart.html'), 'no redirect to the new path');
   });
   const failed = results.filter(r => r.startsWith('FAIL')).length;
   document.title = failed ? 'FAIL ' + failed : 'PASS';

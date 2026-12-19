@@ -23,8 +23,9 @@ page({ title: p ? p.name : 'Product', back: 'explore.html' }, () => {
     addItem(order, p, { bag: target, qty, unit }); save(); setBag(target); setFresh(''); setDone('Added to ' + target + '.');
   };
   const f = FARMS[p.farm];
-  return h(Form, { heading: p.name, button: 'Add to bag', onSubmit: submit },
-    Card(h(Photo, { src: ROOT + 'assets/images/' + p.img + '.jpeg', alt: p.name, ratio: '4:3' }), Head(p.sub, p.farm), KV('Price', euro(unitPrice(p, unit)) + (unit === 'piece' ? ' per piece' : ' per kg')),
+  return h(Form, { heading: p.name, button: 'Add to bag', onSubmit: submit, plain: false,
+    hero: h('div', { className: 'bleed' }, h(Photo, { src: ROOT + 'assets/images/' + p.img + '.jpeg', alt: p.name, ratio: '1:1' })) },
+    Card(Head(p.sub, p.farm), KV('Price', euro(unitPrice(p, unit)) + (unit === 'piece' ? ' per piece' : ' per kg')),
       p.badge ? Tag({ text: p.badge }) : null),
     Card(Head('Unit'), h(Radio, { name: 'unit', value: 'kg', checked: unit === 'kg', onChange: setUnit, text: 'Per kg' }), h(Radio, { name: 'unit', value: 'piece', checked: unit === 'piece', onChange: setUnit, text: 'Per piece' })),
     Card(Head('Quantity'), h(Stepper, { label: p.name, value: qty, onChange: setQty })),
@@ -35,9 +36,9 @@ page({ title: p ? p.name : 'Product', back: 'explore.html' }, () => {
       bag !== '__new' && err ? Notice({ severity: 'error', text: err }) : null,
       done ? Notice({ severity: 'success', text: done }) : null),
     Card(Head('About this product'), h('p', null, `${p.name} is grown by ${p.farm} and picked the day before you collect it.`)),
-    Card(Head('Harvested from'), Head(p.farm), h('p', null, f.hours), h('p', null, f.address)),
-    Head('You might also like'),
-    ...PRODUCTS.filter(x => x.name !== p.name && x.farm === p.farm).slice(0, 2).map(x => LinkCard('product.html?p=' + encodeURIComponent(x.name), Head(x.name, x.sub + ' · ' + euro(x.price)))));
+    h('div', { className: 'sect2' }, Head('Harvested from'), h('div', { className: 'hscroll' }, h(InfoTile, { image: ROOT + 'assets/images/' + p.img + '.jpeg', title: p.farm, rows: [['clock', f.hours], ['pin', f.address]] }))),
+    h('div', { className: 'sect2' }, Head('You might also like'), h('div', { className: 'hscroll' },
+      ...PRODUCTS.filter(x => x.name !== p.name && x.farm === p.farm).slice(0, 2).map(x => h(TileCard, { key: x.name, item: x, detail: x.sub, href: 'product.html?p=' + encodeURIComponent(x.name) })))));
 });
 const notFound = () => h(Summary, { heading: 'Product not found', action: Btn('Back to Explore', { href: 'explore.html' }) }, Card(h('p', null, 'This product is not in the list.')));
 </script>

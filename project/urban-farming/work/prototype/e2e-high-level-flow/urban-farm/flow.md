@@ -1,7 +1,7 @@
 # Checkout flow
 
 ## Question
-Can a new buyer go from the first launch to a placed order, and find that order again in the account, without asking anyone for help?
+Can a buyer go from the For you screen to a placed order, and find that order again in the account, without asking anyone for help?
 
 ## Viewer
 Course students. They learn the method and build their own prototype the same way.

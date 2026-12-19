@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design System · Urban Farm</title>
 <body>
-<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
+<script src="../../templates/page.js" data-data="../../e2e-high-level-flow/urban-farm/data/data.js"></script>
 <script>
 // Design System: the documentation page for tokens, components, templates and patterns.
 // A web page, not an app screen: page.js only loads the files (except for the ?preview=browse frame).
@@ -147,9 +147,9 @@ const Pattern = ({ name }) => {
 };
 
 const TEMPLATES = [
-  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'prototypes/urban-farm/screens/cart.html'],
-  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'prototypes/urban-farm/screens/cart.html'],
-  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'prototypes/urban-farm/screens/delivery.html'],
+  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
+  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
+  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/delivery.html'],
   ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
 ];
 

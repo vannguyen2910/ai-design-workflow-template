@@ -1,6 +1,6 @@
 ---
 type: "prototype"
-title: "Prototypes"
+title: "E2E high level flow"
 stage: "Develop"
 status: "draft"
 summary: "The prototypes, each built from a user flow: its question, its source and the running prototype."

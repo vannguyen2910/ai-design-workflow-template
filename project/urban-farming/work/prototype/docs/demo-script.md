@@ -10,7 +10,7 @@ Mở một terminal trong thư mục `work/prototype/`:
 python3 -m http.server 4341
 ```
 
-Mở sẵn các tab: `http://localhost:4341/showcase/kit.html` (bộ kit: One View, template, màn, cách copy), `http://localhost:4341/showcase/prototypes.html` (prototype dựng từ user flow), `http://localhost:4341/design-system/docs/design-system.html`, `http://localhost:4341/prototypes/urban-farm/screens/cart.html`, và `http://localhost:4341/design-system/tests/flow.html`. Đặt cửa sổ ở độ rộng điện thoại (390px) khi đi qua các màn.
+Mở sẵn các tab: `http://localhost:4341/showcase/kit.html` (bộ kit: One View, template, màn, cách copy), `http://localhost:4341/showcase/prototypes.html` (prototype dựng từ user flow), `http://localhost:4341/design-system/docs/design-system.html`, `http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html`, và `http://localhost:4341/design-system/tests/flow.html`. Đặt cửa sổ ở độ rộng điện thoại (390px) khi đi qua các màn.
 
 Trước giờ học, tự đi qua bản lưu trữ ở bước 1 một lần và chọn hai chỗ lệch giữa các màn để chỉ ra; kịch bản này chưa liệt kê chúng vì chưa ai đi hết bản đó.
 

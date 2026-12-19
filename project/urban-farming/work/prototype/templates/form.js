@@ -2,7 +2,7 @@
 // Areas: one h1, cards of inputs, one submit button.
 // Not for: only reading information (use summary).
 // Required: heading, button, onSubmit, at least one input as a child.
-// Example: prototypes/urban-farm/screens/payment.html
+// Example: e2e-high-level-flow/urban-farm/screens/payment.html
 // Plain white page, like the design: groups instead of cards, no visible h1 (the first group heading names the screen).
 const Form = ({ heading, button, onSubmit, plain = true, hero, children }) => {
   React.useEffect(() => { document.body.classList.toggle('plain', plain); }, [plain]);

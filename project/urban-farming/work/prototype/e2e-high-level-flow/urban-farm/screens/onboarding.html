@@ -5,7 +5,8 @@
 <body>
 <script src="../../../templates/page.js"></script>
 <script>
-page({ title: 'Welcome' }, () => h(Summary, { heading: 'A curated bag, every week', action: Btn('Get started', { href: 'signup.html' }) },
+page({ title: 'Welcome' }, () => h(Summary, { heading: 'A curated bag, every week', quiet: true, action: Btn('Get started', { href: 'signup.html' }) },
+  h(HeroCard, { image: ROOT + 'assets/images/img1.jpeg', alt: 'A bag of fresh produce', title: 'A curated bag, every week', text: 'Carrots · Beetroots · Kale · Lettuce · Apples' }),
   Card(Head('Fresh from urban farms near you', 'Picked within a day of your pick up')),
   Card(Head('Support your local growers', 'Every bag pays the farm that grew it')),
   Card(Head('Pause any time', 'Skip a week or stop when you like')),

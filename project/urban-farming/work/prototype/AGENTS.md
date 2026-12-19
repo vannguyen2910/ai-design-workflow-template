@@ -16,5 +16,5 @@
 | Add or change a control | `rules/components.md`, `rules/accessibility.md` |
 | Add or change a screen | `rules/layout.md`, `rules/components.md`, `rules/states.md`, `rules/data-and-content.md`, `rules/accessibility.md` |
 | Write text or show a value | `rules/data-and-content.md` |
-| Start a prototype | `README.md` (Add a prototype), then that prototype's `flow.md` |
+| Start a prototype | `docs/README.md` (Add a prototype), then that prototype's `flow.md` |
 | Finish | `rules/done.md` |
