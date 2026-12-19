@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/flow.html. Tab title is PASS or FAIL n.
+     Opens the real screens in a frame and checks the checkout rules (patterns/payment-and-place-order.md, order-state.md). -->
+<script src="../../templates/page.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:390px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 40; i++) { if (fn()) return; await wait(100); } throw new Error('timeout: ' + what); };
+// Seeds sessionStorage (shared with the frame), then opens a screen and waits until it has drawn.
+const open = async (file, seed = {}, placed) => {
+  sessionStorage.clear();
+  sessionStorage.setItem('order', JSON.stringify({ ...NEW(), ...seed }));
+  if (placed) sessionStorage.setItem('placed', JSON.stringify({ ...NEW(), ...placed, id: 'UF-1001' }));
+  const t = Date.now();
+  frame.src = `../../screens/${file}?t=${t}`;
+  // location.search proves the new document replaced the previous test's screen
+  await until(() => frame.contentWindow.location.search === '?t=' + t && frame.contentDocument.querySelector('main h1, main p'), file);
+  return frame.contentDocument;
+};
+const text = d => d.querySelector('main').textContent;
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+
+addEventListener('load', async () => {
+  // Rule: delivery adds the fee, and every total includes it (sample order: €25,00 + €3,90).
+  await test('fee is added to the total', async () => {
+    const d = await open('checkout.html', { method: 'delivery', address: 'Test 1' });
+    ok(text(d).includes('€3,90'), 'no fee line');
+    ok(text(d).includes('€28,90'), 'total is not €28,90: ' + text(d));
+  });
+  // Rule: card fields are checked before an order is placed.
+  await test('blank card places no order', async () => {
+    const d = await open('payment.html');
+    d.querySelector('form').requestSubmit();
+    await until(() => text(d).includes('Enter a card number of 13 to 19 digits.'), 'card error');
+    ok(!sessionStorage.getItem('placed'), 'an order was placed');
+    ok(d.activeElement && d.activeElement.id === 'number', 'focus is not on the card number');
+  });
+  // Rule: an empty cart cannot reach checkout.
+  await test('empty cart returns to Your Cart', async () => {
+    for (const f of ['checkout.html', 'delivery.html', 'payment.html']) {
+      sessionStorage.clear();
+      sessionStorage.setItem('order', JSON.stringify({ ...NEW(), items: [] }));
+      frame.src = `../../screens/${f}?t=${Date.now()}`;
+      await until(() => frame.contentWindow.location.pathname.endsWith('/cart.html'), f + ' did not return to cart.html');
+    }
+  });
+  // Rule: one date, the one the buyer picked, on every screen.
+  await test('the picked date shows on Check Out and Order placed', async () => {
+    const d = await open('checkout.html', { date: '2026-07-22' });
+    ok(text(d).includes('22 July 2026'), 'Check Out: ' + text(d));
+    const p = await open('placed.html', {}, { date: '2026-07-22' });
+    ok(text(p).includes('22 July 2026'), 'Order placed: ' + text(p));
+  });
+  // Decision 19 Dec 2026: card, PayPal and bank only.
+  await test('no cash option', async () => {
+    const d = await open('payment.html', { method: 'pickup' });
+    ok(!/cash/i.test(text(d)), 'cash is offered');
+    ok(d.querySelectorAll('input[type=radio]').length === 3, 'expected 3 payment options');
+  });
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

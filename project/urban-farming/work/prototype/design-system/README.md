@@ -14,7 +14,7 @@ Open `docs/design-system.html` to see everything. Run the checks before you fini
 node design-system/tests/check.js
 ```
 
-and open http://localhost:4341/design-system/tests/test.html (the tab title says `PASS`).
+and open http://localhost:4341/design-system/tests/test.html (components) and http://localhost:4341/design-system/tests/flow.html (the checkout rules). The tab title says `PASS`.
 
 ## Tokens (`tokens/tokens.css`)
 

@@ -4,7 +4,7 @@ Why: an unreported gap looks like working software.
 
 ## Do
 - Run `node design-system/tests/check.js`.
-- Open `design-system/tests/test.html` through the local server.
+- Open `design-system/tests/test.html` and `design-system/tests/flow.html` through the local server.
 - Walk the flow you changed.
 - Add anything unbuilt or unchecked to `KNOWN-GAPS.md`, and say what you did not check.
 
@@ -12,4 +12,4 @@ Why: an unreported gap looks like working software.
 - Don't report done while a check fails.
 
 ## Check
-- `check.js` is silent and the test tab title is `PASS`.
+- `check.js` is silent and both test tab titles are `PASS`.

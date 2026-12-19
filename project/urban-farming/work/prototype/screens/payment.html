@@ -29,7 +29,7 @@ page({ title: 'Payment method', back: 'checkout.html' }, () => {
   };
   const field = (id, label, secret) => h(Field, { id, label, secret, value: v[id], error: err[id], onChange: x => setV(old => ({ ...old, [id]: x })) });
   return h(Form, { heading: 'Payment', button: 'Pay ' + euro(total(order)), onSubmit: submit },
-    Card(Head('Payment method', 'Choose how you pay'), ...Object.entries(PAY).filter(([k]) => k !== 'cash' || order.method === 'pickup')
+    Card(Head('Payment method', 'Choose how you pay'), ...Object.entries(PAY)
       .map(([value, text]) => h(Radio, { key: value, name: 'pay', value, text, checked: pay === value, onChange: choose }))),
     pay === 'card' ? Card(Head('Pay by card', 'Test values only: 4242 4242 4242 4242'), field('number', 'Card number'), field('expiry', 'Expiry (MM/YY)'), field('cvv', 'CVV', true)) : null);
 });

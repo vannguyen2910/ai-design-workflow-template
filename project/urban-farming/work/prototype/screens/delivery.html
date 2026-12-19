@@ -22,7 +22,6 @@ page({ title: 'Delivery type', back: 'checkout.html' }, () => {
     if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
     for (const k of ['method', 'stall', 'address', 'note', 'time']) order[k] = v[k];
     order.date = date;
-    if (order.method === 'delivery' && order.pay === 'cash') order.pay = 'card';
     save(); location.href = 'checkout.html';
   };
   const radio = (key, value, text, sub) => h(Radio, { key: value, name: key, value, text, sub, checked: v[key] === value, onChange: set(key) });

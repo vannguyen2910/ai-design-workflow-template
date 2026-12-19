@@ -5,7 +5,7 @@ const NEW = () => ({
   method: 'pickup', stall: 'Kreuzberg Market', address: '', note: '', date: '2026-07-20', time: '09:00', pay: 'card'
 });
 const STALLS = { 'Kreuzberg Market': 'Grimmstr. 10, 10967 Berlin', 'Hermannplatz Market': 'Hermannplatz 1, 10967 Berlin', 'Tempelhof Field Stall': 'Oderstr. 4, 12049 Berlin' };
-const PAY = { card: 'Pay by card (Visa, Mastercard)',paypal: 'PayPal', bank: 'Bank account', cash: 'Cash at pick up' };
+const PAY = { card: 'Pay by card (Visa, Mastercard)', paypal: 'PayPal', bank: 'Bank account' };
 const load = k => JSON.parse(sessionStorage.getItem(k) || 'null');
 const order = load('order') || NEW();
 const save = () => sessionStorage.setItem('order', JSON.stringify(order));

@@ -97,15 +97,15 @@ Lines 1 to 4 get tests in Task 4; line 5 is checked in Task 5.
 - Consumes: `order`, `total()`, `fee()`, `when()` from `data/order.js` through `sessionStorage` key `order`.
 - Produces: `flow.html`, whose tab title is `PASS` or `FAIL`, like `test.html`.
 
-- [ ] **Step 1: Write the failing tests** in `flow.html`:
+- [x] **Step 1: Write the failing tests** in `flow.html`:
   - `fee`: set `method: 'delivery'`, load `checkout.html`; the page shows `€3,90` and `€28,90` for the sample order (€25,00 + €3,90).
   - `card`: load `payment.html`, submit with an empty card number; the text `Enter a card number of 13 to 19 digits.` shows and `sessionStorage.placed` is unset.
   - `empty`: set `items: []`, load `checkout.html`; the frame ends on `cart.html`.
   - `date`: set `date: '2026-07-22'`; `checkout.html` and `placed.html` show `22 July 2026`.
   - `no cash`: load `payment.html` with `method: 'pickup'`; no option labelled `Cash at pick up`.
-- [ ] **Step 2: Run `flow.html`.** Expected: `FAIL` on `no cash` only (the other four rules are already in the code).
-- [ ] **Step 3: Remove cash** from `PAY` and the two screens; update the payment pattern.
-- [ ] **Step 4: Run `flow.html` and `test.html`.** Expected: both `PASS`; `check.js` exit 0.
+- [x] **Step 2: Run `flow.html`.** Expected: `FAIL` on `no cash` only (the other four rules are already in the code).
+- [x] **Step 3: Remove cash** from `PAY` and the two screens; update the payment pattern.
+- [x] **Step 4: Run `flow.html` and `test.html`.** Expected: both `PASS`; `check.js` exit 0.
 
 ### Task 5: One View and keyboard check
 
