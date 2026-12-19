@@ -1,0 +1,76 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="400" height="400" fill="white"/>
+
+  <!-- Ground -->
+  <ellipse cx="200" cy="368" rx="160" ry="22" fill="#C8DDD4" opacity="0.3"/>
+
+  <!-- Farmer (centre) -->
+  <rect x="172" y="270" width="52" height="64" rx="12" fill="#4A7C6F"/>
+  <rect x="180" y="270" width="28" height="10" rx="4" fill="#3D6B5F"/>
+  <circle cx="198" cy="246" r="26" fill="#D4956A"/>
+  <ellipse cx="198" cy="226" rx="26" ry="10" fill="#A07820"/>
+  <ellipse cx="191" cy="246" rx="3.5" ry="4" fill="#3B2A1A"/>
+  <ellipse cx="205" cy="246" rx="3.5" ry="4" fill="#3B2A1A"/>
+  <path d="M192 256 Q198 262 204 256" stroke="#3B2A1A" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Arms open/welcoming -->
+  <path d="M172 284 Q148 272 130 262" stroke="#D4956A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M224 284 Q248 272 268 262" stroke="#D4956A" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Returning customer left -->
+  <circle cx="96" cy="280" r="18" fill="#F5C9A0"/>
+  <ellipse cx="96" cy="265" rx="18" ry="8" fill="#3B2A1A"/>
+  <ellipse cx="90" cy="280" rx="2.5" ry="3" fill="#3B2A1A"/>
+  <ellipse cx="102" cy="280" rx="2.5" ry="3" fill="#3B2A1A"/>
+  <path d="M91 288 Q96 292 101 288" stroke="#3B2A1A" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="80" y="298" width="32" height="30" rx="7" fill="#7BAEC2"/>
+  <!-- Repeat badge -->
+  <circle cx="96" cy="248" r="12" fill="#4A7C6F"/>
+  <path d="M92 248 A6 6 0 1 1 102 252" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <polygon points="103,249 107,255 100,256" fill="white"/>
+
+  <!-- Returning customer right -->
+  <circle cx="302" cy="280" r="18" fill="#F5C9A0"/>
+  <ellipse cx="302" cy="265" rx="18" ry="8" fill="#5C4A2A"/>
+  <ellipse cx="296" cy="280" rx="2.5" ry="3" fill="#3B2A1A"/>
+  <ellipse cx="308" cy="280" rx="2.5" ry="3" fill="#3B2A1A"/>
+  <path d="M297 288 Q302 292 307 288" stroke="#3B2A1A" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="286" y="298" width="32" height="30" rx="7" fill="#C8A870"/>
+  <!-- Repeat badge -->
+  <circle cx="302" cy="248" r="12" fill="#4A7C6F"/>
+  <path d="M298 248 A6 6 0 1 1 308 252" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <polygon points="309,249 313,255 306,256" fill="white"/>
+
+  <!-- Newsletter envelope (top left) -->
+  <rect x="54" y="104" width="90" height="66" rx="10" fill="white" stroke="#4A7C6F" stroke-width="2"/>
+  <path d="M54 114 L99 144 L144 114" stroke="#4A7C6F" stroke-width="2" fill="none"/>
+  <rect x="66" y="150" width="66" height="8" rx="4" fill="#C8DDD4"/>
+  <rect x="72" y="162" width="54" height="6" rx="3" fill="#C8DDD4"/>
+  <text x="99" y="98" font-family="Georgia,serif" font-size="10" fill="#4A7C6F" text-anchor="middle">Weekly harvest</text>
+
+  <!-- Arrow: newsletter → new reach (Awareness loop) -->
+  <path d="M144 136 Q200 80 260 136" stroke="#4A7C6F" stroke-width="2" stroke-dasharray="6 4" fill="none" opacity="0.5"/>
+  <polygon points="258,133 265,142 253,143" fill="#4A7C6F" opacity="0.5"/>
+  <text x="200" y="76" font-family="Georgia,serif" font-size="9" fill="#4A7C6F" text-anchor="middle" opacity="0.7">loops back to awareness</text>
+
+  <!-- Subscription badge (top right) -->
+  <rect x="258" y="104" width="90" height="66" rx="10" fill="#E8F2EE" stroke="#4A7C6F" stroke-width="2"/>
+  <text x="303" y="128" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">Weekly</text>
+  <text x="303" y="141" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">subscription</text>
+  <circle cx="303" cy="158" r="8" fill="#4A7C6F"/>
+  <path d="M298 158 L302 162 L309 154" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Floating hearts from returning customers -->
+  <path d="M112 234 C112 231 116 229 119 232 C122 229 126 231 126 234 C126 238 119 243 119 243 C119 243 112 238 112 234Z" fill="#E87070" opacity="0.8"/>
+  <path d="M270 234 C270 231 274 229 277 232 C280 229 284 231 284 234 C284 238 277 243 277 243 C277 243 270 238 270 234Z" fill="#E87070" opacity="0.8"/>
+
+  <!-- Revenue stable indicator -->
+  <rect x="148" y="162" width="104" height="38" rx="8" fill="#E8F2EE" stroke="#4A7C6F" stroke-width="1.5"/>
+  <text x="200" y="180" font-family="Georgia,serif" font-size="9" fill="#2C5F52" text-anchor="middle">Stable revenue</text>
+  <!-- Mini bar chart -->
+  <rect x="162" y="188" width="10" height="8" rx="2" fill="#4A7C6F" opacity="0.5"/>
+  <rect x="176" y="184" width="10" height="12" rx="2" fill="#4A7C6F" opacity="0.6"/>
+  <rect x="190" y="180" width="10" height="16" rx="2" fill="#4A7C6F" opacity="0.7"/>
+  <rect x="204" y="177" width="10" height="19" rx="2" fill="#4A7C6F" opacity="0.85"/>
+  <rect x="218" y="174" width="10" height="22" rx="2" fill="#4A7C6F"/>
+</svg>

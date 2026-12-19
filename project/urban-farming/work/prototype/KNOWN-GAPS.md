@@ -1,0 +1,37 @@
+# Known gaps
+
+## Not built
+- Browsing, bags, sign up, account and order history (see `archive/`).
+- Editing quantity or removing items in the cart.
+- Payment failure, PayPal and bank confirmation, offline.
+- Delivery area, time slots, opening hours, weight limit.
+
+## Library limits
+- `HorizontalItem`, `HorizontalCard`, `CardSlider` and `ActionBottomBar` are patched in the local copy only (`design-system/library/patch-library.js`). Figma and the library's source do not have the change.
+- The heart on `BuyBar` is a picture, not a button.
+- `NavBar` does not show the cart count on screen; the library places its badge off screen. The link name has it.
+
+## Component defects, not fixed
+- Dark mode: the page stays light (Figma's dark `background-neutral` is see-through), and the search, stepper icons, fields and bottom nav stay white.
+- `NavBar` tap areas are equal fifths and drift a few px from the drawn items.
+- Search: the caret starts over the magnifier icon.
+- With both `tab` and `bar`, a focused field can sit under the bar.
+- `Browse` treats `false` as content; pass an array.
+- A long header title may still be clipped by the library's top bar.
+- `HomeBar` asks for an avatar image that does not exist; Notice icons are faint in light mode.
+
+## Contrast
+- In light mode `--primary-main` and `--error-main` now use the dark shades (end of `tokens.css`). Figma still has the lighter colours.
+- Only the pairs listed on design-system.html are measured; success, warning and info text are not.
+
+## Placeholder
+- Items, order number and QR code are sample data.
+- "Today" is fixed at 18 July 2026.
+
+## Not checked
+- Screen reader use; full keyboard pass; One View compared side by side with Figma.
+- Two screen widths (the layout is fixed at 390px).
+- Not published.
+
+## Undecided
+- Every `[to confirm]` in `patterns/`.

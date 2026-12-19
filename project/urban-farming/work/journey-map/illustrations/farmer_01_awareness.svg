@@ -1,0 +1,70 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="400" height="400" fill="white"/>
+
+  <!-- Ground / field -->
+  <ellipse cx="200" cy="340" rx="140" ry="30" fill="#C8DDD4" opacity="0.4"/>
+
+  <!-- Crop rows in background -->
+  <rect x="60" y="290" width="280" height="55" rx="4" fill="#A8C9BB" opacity="0.25"/>
+  <line x1="80" y1="295" x2="80" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="110" y1="293" x2="110" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="140" y1="295" x2="140" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="170" y1="292" x2="170" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="200" y1="294" x2="200" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="230" y1="293" x2="230" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="260" y1="295" x2="260" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="290" y1="292" x2="290" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="320" y1="295" x2="320" y2="340" stroke="#6AAF7E" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Farmer body -->
+  <rect x="158" y="228" width="52" height="68" rx="12" fill="#4A7C6F"/>
+  <!-- Apron strap -->
+  <rect x="168" y="228" width="22" height="10" rx="4" fill="#3D6B5F"/>
+  <!-- Head -->
+  <circle cx="184" cy="204" r="28" fill="#D4956A"/>
+  <!-- Hat -->
+  <ellipse cx="184" cy="180" rx="32" ry="8" fill="#8B6914"/>
+  <rect x="164" y="172" width="40" height="14" rx="4" fill="#A07820"/>
+  <!-- Eyes -->
+  <ellipse cx="175" cy="204" rx="3.5" ry="4" fill="#3B2A1A"/>
+  <ellipse cx="193" cy="204" rx="3.5" ry="4" fill="#3B2A1A"/>
+  <!-- Smile -->
+  <path d="M177 214 Q184 220 191 214" stroke="#3B2A1A" stroke-width="2" stroke-linecap="round"/>
+  <!-- Arm holding phone up -->
+  <path d="M210 240 Q228 228 232 216" stroke="#D4956A" stroke-width="9" stroke-linecap="round"/>
+  <!-- Phone -->
+  <rect x="226" y="196" width="30" height="48" rx="6" fill="#2C2C2C"/>
+  <rect x="229" y="200" width="24" height="36" rx="3" fill="#7FB5A4"/>
+  <!-- Camera icon on screen -->
+  <circle cx="241" cy="214" r="7" stroke="white" stroke-width="2" fill="none"/>
+  <circle cx="241" cy="214" r="3" fill="white" opacity="0.6"/>
+  <!-- Upload arrow floating -->
+  <circle cx="290" cy="200" r="18" fill="#E8F2EE"/>
+  <path d="M290 208 L290 195" stroke="#4A7C6F" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M284 200 L290 194 L296 200" stroke="#4A7C6F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Other arm with basket -->
+  <path d="M158 244 Q138 250 128 262" stroke="#D4956A" stroke-width="9" stroke-linecap="round"/>
+  <!-- Basket -->
+  <path d="M112 260 Q110 280 130 282 Q148 284 150 262 Z" fill="#C8A870"/>
+  <path d="M112 262 L150 262" stroke="#8B6914" stroke-width="2"/>
+  <path d="M118 260 Q131 250 144 260" stroke="#8B6914" stroke-width="2" fill="none"/>
+  <!-- Veggies in basket -->
+  <circle cx="124" cy="270" r="5" fill="#E87070"/>
+  <path d="M128 262 Q132 256 136 262" stroke="#6AAF7E" stroke-width="2" fill="none"/>
+  <ellipse cx="136" cy="268" rx="6" ry="4" fill="#88C99A"/>
+
+  <!-- Social floating icons -->
+  <rect x="80" y="170" width="52" height="36" rx="8" fill="white" stroke="#C8DDD4" stroke-width="1.5"/>
+  <circle cx="96" cy="185" r="7" fill="#C8DDD4"/>
+  <rect x="108" y="178" width="18" height="4" rx="2" fill="#C8DDD4"/>
+  <rect x="108" y="185" width="12" height="4" rx="2" fill="#C8DDD4"/>
+
+  <!-- Heart -->
+  <path d="M318 148 C318 144 322 142 326 146 C330 142 334 144 334 148 C334 153 326 158 326 158 C326 158 318 153 318 148Z" fill="#E87070" opacity="0.85"/>
+
+  <!-- No reach indicator — dashed circle -->
+  <circle cx="200" cy="120" r="46" stroke="#4A7C6F" stroke-width="2" stroke-dasharray="6 4" fill="none" opacity="0.4"/>
+  <text x="200" y="115" font-family="Georgia,serif" font-size="11" fill="#4A7C6F" text-anchor="middle" opacity="0.7">limited</text>
+  <text x="200" y="130" font-family="Georgia,serif" font-size="11" fill="#4A7C6F" text-anchor="middle" opacity="0.7">reach</text>
+</svg>

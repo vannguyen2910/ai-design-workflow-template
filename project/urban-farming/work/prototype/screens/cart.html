@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart · Urban Farm</title>
+<body>
+<script src="../templates/page.js"></script>
+<script>
+page({ title: 'Your cart' }, () => order.items.length
+  ? h(Summary, { heading: 'Your Cart', action: Btn('Check out', { href: 'checkout.html' }) },
+      Card(Items(order), h(Line), KV('Subtotal', euro(subtotal(order)))))
+  : h(Summary, { heading: 'Your cart is empty', action: Btn('Restart demo', { onClick: () => { sessionStorage.clear(); location.reload(); } }) }));
+</script>

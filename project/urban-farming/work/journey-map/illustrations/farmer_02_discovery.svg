@@ -1,0 +1,68 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="400" height="400" fill="white"/>
+
+  <!-- Laptop / platform screen -->
+  <rect x="80" y="100" width="240" height="160" rx="10" fill="#2C2C2C"/>
+  <rect x="86" y="106" width="228" height="148" rx="6" fill="#E8F2EE"/>
+  <!-- Laptop hinge base -->
+  <rect x="60" y="258" width="280" height="14" rx="6" fill="#3C3C3C"/>
+  <ellipse cx="200" cy="258" rx="28" ry="5" fill="#555"/>
+
+  <!-- Platform UI on screen -->
+  <!-- Header bar -->
+  <rect x="86" y="106" width="228" height="24" rx="6" fill="#4A7C6F"/>
+  <circle cx="100" cy="118" r="5" fill="white" opacity="0.6"/>
+  <rect x="112" y="114" width="60" height="8" rx="4" fill="white" opacity="0.4"/>
+  <!-- Farm profile card being built -->
+  <rect x="96" y="138" width="96" height="106" rx="6" fill="white"/>
+  <rect x="96" y="138" width="96" height="36" rx="6" fill="#A8C9BB"/>
+  <!-- Leaf on card -->
+  <path d="M130 152 C130 146 140 140 148 144 C144 150 140 158 134 160 Z" fill="#4A7C6F" opacity="0.7"/>
+  <path d="M130 152 C132 156 134 158 134 160" stroke="#4A7C6F" stroke-width="1.5" opacity="0.7"/>
+  <rect x="102" y="180" width="60" height="6" rx="3" fill="#C8DDD4"/>
+  <rect x="102" y="190" width="48" height="5" rx="2.5" fill="#C8DDD4"/>
+  <rect x="102" y="200" width="52" height="5" rx="2.5" fill="#C8DDD4"/>
+  <rect x="102" y="210" width="40" height="5" rx="2.5" fill="#C8DDD4"/>
+  <!-- Harvest date badge -->
+  <rect x="104" y="222" width="80" height="16" rx="8" fill="#4A7C6F" opacity="0.15"/>
+  <rect x="116" y="226" width="56" height="6" rx="3" fill="#4A7C6F" opacity="0.5"/>
+
+  <!-- Right panel: upload + location picker -->
+  <rect x="200" y="138" width="106" height="50" rx="6" fill="white"/>
+  <circle cx="214" cy="158" r="10" stroke="#4A7C6F" stroke-width="2" fill="#E8F2EE"/>
+  <path d="M214 163 L214 154" stroke="#4A7C6F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M210 157 L214 153 L218 157" stroke="#4A7C6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="230" y="150" width="68" height="6" rx="3" fill="#C8DDD4"/>
+  <rect x="230" y="160" width="52" height="5" rx="2.5" fill="#C8DDD4"/>
+
+  <rect x="200" y="196" width="106" height="50" rx="6" fill="white"/>
+  <!-- Pin icon -->
+  <circle cx="218" cy="214" r="8" fill="#4A7C6F"/>
+  <path d="M218 222 L218 228" stroke="#4A7C6F" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="218" cy="214" r="3" fill="white"/>
+  <rect x="232" y="208" width="66" height="6" rx="3" fill="#C8DDD4"/>
+  <rect x="232" y="218" width="50" height="5" rx="2.5" fill="#C8DDD4"/>
+
+  <!-- Farmer sitting at laptop -->
+  <!-- Body -->
+  <rect x="156" y="300" width="46" height="50" rx="10" fill="#4A7C6F"/>
+  <rect x="164" y="300" width="28" height="8" rx="4" fill="#3D6B5F"/>
+  <!-- Head -->
+  <circle cx="178" cy="278" r="24" fill="#D4956A"/>
+  <!-- Hat -->
+  <ellipse cx="178" cy="258" rx="26" ry="7" fill="#8B6914"/>
+  <rect x="158" y="252" width="40" height="12" rx="4" fill="#A07820"/>
+  <!-- Eyes -->
+  <ellipse cx="170" cy="278" rx="3" ry="3.5" fill="#3B2A1A"/>
+  <ellipse cx="186" cy="278" rx="3" ry="3.5" fill="#3B2A1A"/>
+  <!-- Focused expression -->
+  <path d="M172 287 Q178 291 184 287" stroke="#3B2A1A" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Arms on laptop -->
+  <path d="M156 316 Q136 318 112 320" stroke="#D4956A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M202 316 Q222 318 248 320" stroke="#D4956A" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Progress checkmarks -->
+  <circle cx="320" cy="310" r="16" fill="#4A7C6F"/>
+  <path d="M312 310 L318 316 L328 303" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="337" font-family="Georgia,serif" font-size="10" fill="#4A7C6F" text-anchor="middle">profile live</text>
+</svg>

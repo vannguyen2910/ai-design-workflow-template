@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<script src="../../templates/page.js"></script>
+<script>
+const results = [];
+// Renders el into a fresh 390px box, runs assert(root), records PASS or FAIL.
+function check(name, el, assert) {
+  const box = document.body.appendChild(document.createElement('div'));
+  box.style.width = 'var(--content-width)';
+  try {
+    const root = ReactDOM.createRoot(box);
+    ReactDOM.flushSync(() => root.render(el()));
+    assert(box);
+    results.push('PASS ' + name);
+    root.unmount(); box.remove();
+  } catch (e) { results.push('FAIL ' + name + ': ' + e.message); box.remove(); }
+}
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const $ = (b, s) => { const n = b.querySelector(s); ok(n, 'missing ' + s); return n; };
+const big = n => { const r = n.getBoundingClientRect(); ok(r.width >= 44 && r.height >= 44, `target ${Math.round(r.width)}x${Math.round(r.height)}`); };
+const SAMPLES = /Lady Blue Carrot|A new carrot|Harvest day at Kerwe|VOLUNTEER|Label|sublabel|Elgin|Buy with Subscription|This is an|For you.*For you/;
+const own = (b, ...texts) => { texts.forEach(t => ok(b.textContent.includes(t), 'no text ' + t)); ok(!SAMPLES.test(b.textContent), 'sample text: ' + b.textContent.match(SAMPLES)); };
+
+addEventListener('load', () => {
+  let got;
+  const set = v => got = v;
+  // Task 2
+  check('Checkbox', () => h(Checkbox, { id: 'c', checked: false, onChange: set, text: 'Gift wrap' }), b => { const i = $(b, 'input[type=checkbox]'); i.click(); ok(got === true, 'onChange ' + got); big(i); own(b, 'Gift wrap'); });
+  check('Toggle', () => h(Toggle, { pressed: false, onChange: set, text: 'Weekly' }), b => { const n = $(b, 'button'); ok(n.getAttribute('aria-pressed') === 'false', 'aria-pressed'); n.click(); ok(got === true, 'onChange ' + got); big(n); own(b, 'Weekly'); });
+  check('SearchField', () => h(SearchField, { id: 's', label: 'Search vegetables', value: '', onChange: set }), b => { const i = $(b, 'input[type=search]'); ok(i.getAttribute('aria-label') === 'Search vegetables', 'name'); big(i); own(b, 'Search vegetables'); });
+  check('Stepper at min', () => h(Stepper, { label: 'Chard', value: 1, onChange: set }), b => { const m = $(b, '[aria-label="Decrease Chard"]'), p = $(b, '[aria-label="Increase Chard"]'); ok(m.disabled, 'minus enabled'); p.click(); ok(got === 2, 'onChange ' + got); big(m); big(p); });
+  check('Stepper at max', () => h(Stepper, { label: 'Chard', value: 99, onChange: set }), b => ok($(b, '[aria-label="Increase Chard"]').disabled, 'plus enabled'));
+  // Task 3
+  check('NavBar', () => h(NavBar, { active: 2, hrefs: ['#a', '#b', '#c', '#d', '#e'], cartCount: 2 }), b => { const a = b.querySelectorAll('nav a'); ok(a.length === 5, a.length + ' links'); ok([...a].map(x => x.getAttribute('aria-current')).join() === ',page,,,', 'aria-current'); a.forEach(big); ok([...a].every(x => x.getAttribute('aria-label')), 'unnamed link'); });
+  check('FabBtn', () => h(FabBtn, { label: 'Add to cart', onClick: set }), b => big($(b, 'button[aria-label="Add to cart"]')));
+  check('HomeBar', () => h(HomeBar, { address: 'Oderstr. 4', href: '#x' }), b => { own(b, 'Oderstr. 4'); big($(b, 'a')); });
+  // Task 4
+  check('Tag', () => h(Tag, { text: 'Seasonal', color: 'success' }), b => own(b, 'Seasonal'));
+  check('Notice error', () => h(Notice, { severity: 'error', text: 'Payment failed.' }), b => { $(b, '[role=alert]'); own(b, 'Payment failed.'); });
+  check('Notice info', () => h(Notice, { severity: 'info', text: 'Saved.' }), b => { $(b, '[role=status]'); own(b, 'Saved.'); });
+  check('Meta long name', () => h(Meta, { title: 'Organic heirloom purple sprouting broccoli from Tempelhof', sub: '€4,50' }), b => { own(b, 'Tempelhof', '€4,50'); ok(b.scrollWidth <= 390, 'overflows ' + b.scrollWidth); });
+  check('Photo broken src', () => h(Photo, { src: 'nope.jpg', alt: 'Rainbow chard' }), b => ok($(b, '[role=img][aria-label="Rainbow chard"]').getBoundingClientRect().height > 0, 'collapsed'));
+  check('EventCard', () => h(EventCard, { title: 'Seed swap', details: 'Sat 25 July', price: '€5,00', tag: 'WORKSHOP', onJoin: set }), b => { own(b, 'Seed swap', 'Sat 25 July', '€5,00', 'WORKSHOP'); const n = $(b, 'button[aria-label="Join Seed swap"]'); got = null; n.click(); ok(got, 'onJoin'); big(n); });
+  // Task 5
+  check('Browse', () => h(Browse, { heading: 'Explore', empty: 'Nothing found' }, h('p', null, 'result')), b => { ok(b.querySelectorAll('h1').length === 1, 'h1'); ok(!b.textContent.includes('Nothing found'), 'empty shown'); });
+  check('Browse empty', () => h(Browse, { heading: 'Explore', empty: 'Nothing found' }, []), b => ok(b.textContent.includes('Nothing found'), 'no empty'));
+  // Review fixes
+  const long = 'Organic heirloom purple sprouting broccoli and rainbow chard from Tempelhof';
+  const fits = b => { const edge = b.getBoundingClientRect().right + 1; ok([...b.querySelectorAll('*')].every(n => n.getBoundingClientRect().right <= edge), 'text spills out'); };
+  check('Btn long text', () => Btn(long, { onClick: set }), fits);
+  check('Tag long text', () => h(Tag, { text: long }), fits);
+  check('HomeBar long text', () => h(HomeBar, { address: long, href: '#' }), fits);
+  check('Field error is described', () => h(Field, { id: 'e', label: 'Date', value: '', error: 'Enter a date.', onChange: set }), b => ok($(b, 'input').getAttribute('aria-describedby') === 'e-error' && $(b, '#e-error').textContent === 'Enter a date.', 'not linked'));
+  check('Browse empty can clear', () => h(Browse, { heading: 'Explore', empty: 'Nothing found', onClear: () => got = 'cleared' }, []), b => { got = null; $(b, 'button[aria-label="Clear search"]').click(); ok(got === 'cleared', 'onClear'); });
+  check('Buttons do not submit', () => h(React.Fragment, null, Btn('A', { onClick: set }), h(FabBtn, { label: 'B', onClick: set })), b => b.querySelectorAll('button').forEach(n => ok(n.type === 'button', n.getAttribute('aria-label') + ' submits')));
+  check('Form button submits', () => Btn('Send'), b => ok($(b, 'button').type === 'submit', 'not submit'));
+  // Patched library components
+  const veg = { name: 'Rainbow Chard', qty: 2, price: 2.5, img: 'img2' };
+  const noSample = b => ok(!/Content goes here|Neighborhood|Title|Metadata|10,00|Groceries of the week/.test(b.textContent), 'sample text: ' + b.textContent);
+  check('ItemRow', () => h(ItemRow, { item: veg, detail: 'Bunch of 5', onQty: set }), b => { own(b, 'Rainbow Chard', 'Bunch of 5', '€5,00'); noSample(b); got = null; $(b, '[aria-label="Increase Rainbow Chard"]').click(); ok(got === 3, 'onQty ' + got); $(b, '[role=img][aria-label="Rainbow Chard"]'); fits(b); });
+  check('ProductCard', () => h(ProductCard, { item: veg, detail: 'Bunch of 5', description: 'Grown in Tempelhof', href: '#p' }), b => { own(b, 'Rainbow Chard', 'Bunch of 5', 'Grown in Tempelhof', '€2,50'); noSample(b); big($(b, 'a[aria-label="Rainbow Chard, €2,50"]')); fits(b); });
+  check('Shelf', () => h(Shelf, { heading: 'This week' }, h('p', { key: 1 }, 'one'), h('p', { key: 2 }, 'two')), b => { own(b, 'This week', 'one', 'two'); noSample(b); $(b, 'section[aria-label="This week"]'); ok(b.querySelectorAll('p').length === 2, 'items'); });
+  check('BuyBar', () => h(BuyBar, { text: 'Add bag', onClick: () => got = (got || 0) + 1 }), b => { own(b, 'Add bag'); noSample(b); ok(!b.textContent.includes('extra'), 'extra line shown'); got = 0; const n = $(b, 'button'); n.click(); ok(got === 1, 'fired ' + got); big(n); });
+  check('BuyBar with extra', () => h(BuyBar, { text: 'Add bag', extra: '+ €2,00', onClick: set }), b => own(b, '+ €2,00', 'extra'));
+  const apart = b => { const r = [...b.querySelectorAll('span')].filter(n => !n.children.length && n.textContent.trim() && !n.closest('.photo, .sr')).map(n => [n.textContent, n.getBoundingClientRect()]);
+    r.forEach(([t, x], i) => r.slice(i + 1).forEach(([u, y]) => ok(Math.min(x.right, y.right) - Math.max(x.left, y.left) <= 1 || Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) <= 1, `"${t}" overlaps "${u}"`))); };
+  check('ItemRow no overlap', () => h(ItemRow, { item: veg, detail: 'Bunch of 5', onQty: set }), apart);
+  check('ProductCard no overlap', () => h(ProductCard, { item: veg, detail: 'Bunch of 5', description: 'Grown in Tempelhof', href: '#p' }), apart);
+  // Contrast: WCAG AA 4.5:1 for the pairs the components use
+  const lum = c => { const e = document.body.appendChild(document.createElement('i')); e.style.color = `var(${c})`; const v = getComputedStyle(e).color.match(/\d+/g).slice(0, 3).map(n => n / 255).map(n => n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4); e.remove(); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  [['--error-main', '--background-paper'], ['--error-main', '--background-neutral'], ['--primary-main', '--background-paper'], ['--white-main', '--primary-main']].forEach(([f, b]) =>
+    check(`contrast ${f} on ${b}`, () => h('i'), () => { const [x, y] = [lum(f), lum(b)].sort((p, q) => q - p), r = (x + 0.05) / (y + 0.05); ok(r >= 4.5, r.toFixed(2)); }));
+  // Templates: areas present and in order
+  const order = (b, ...nodes) => nodes.forEach((n, i) => i && ok(nodes[i - 1].compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING, 'wrong order at area ' + (i + 1)));
+  check('Summary areas', () => h(Summary, { heading: 'Your Cart', action: Btn('Check out', { href: '#next' }) }, h('p', { id: 'fact' }, 'fact')), b => { ok(b.querySelectorAll('h1').length === 1 && $(b, 'h1').textContent === 'Your Cart', 'h1'); order(b, $(b, 'h1'), $(b, '#fact'), $(b, 'a[href="#next"]')); });
+  check('Form areas', () => h(Form, { heading: 'Payment', button: 'Pay', onSubmit: set }, h('input', { id: 'in' })), b => { ok(b.querySelectorAll('h1').length === 1, 'h1'); order(b, $(b, 'h1'), $(b, '#in'), $(b, 'button[type=submit]')); ok($(b, 'form').noValidate, 'browser validation would hide our errors'); });
+  check('Form submits once', () => h(Form, { heading: 'Payment', button: 'Pay', onSubmit: e => { e.preventDefault(); got = (got || 0) + 1; } }, h('input', null)), b => { got = 0; $(b, 'button[type=submit]').click(); ok(got === 1, 'submitted ' + got); });
+  // Task 3: page() with a tab keeps the last content clear of the bar
+  const root = document.body.appendChild(document.getElementById('root'));
+  ReactDOM.flushSync(() => {});
+  try { page({ title: 'T', tab: 1 }, () => h('p', null, 'last')); } catch (e) { results.push('FAIL page: ' + e.message); }
+  const photo = document.body.appendChild(document.createElement('div'));
+  ReactDOM.createRoot(photo).render(h(Photo, { src: 'missing.jpg', alt: 'Broken chard' }));
+  setTimeout(() => {
+    results.push((photo.textContent.includes('Broken chard') ? 'PASS' : 'FAIL') + ' Photo broken src shows name');
+    photo.remove();
+    try { const nav = $(root, 'nav'), main = $(root, 'main'); ok(getComputedStyle(nav.parentNode).position === 'sticky' && main.getBoundingClientRect().bottom <= nav.getBoundingClientRect().top + 1, 'bar covers content'); results.push('PASS page tab bar'); }
+    catch (e) { results.push('FAIL page tab bar: ' + e.message); }
+    root.remove();
+    const failed = results.filter(r => r.startsWith('FAIL')).length;
+    document.title = failed ? 'FAIL ' + failed : 'PASS';
+    document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+  }, 1000);
+});
+</script>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One View · Urban Farm</title>
+<body>
+<script src="../../templates/page.js"></script>
+<script>
+// One View: the documentation page for tokens, components, templates and patterns.
+// A web page, not an app screen: page.js only loads the files (except for the ?preview=browse frame).
+const none = () => {};
+const Live = ({ init, show }) => { const [v, set] = React.useState(init); return show(v, set); };
+const live = (init, show) => h(Live, { init, show });
+const LONG = 'Organic heirloom purple sprouting broccoli from Tempelhof';
+const [potato, chard] = NEW().items;
+
+// name, use, avoid, code, states: [label, element][], a11y, issues
+const doc = (name, use, avoid, code, states, a11y, issues = []) => ({ name, use, avoid, code, states, a11y, issues });
+const radio = (id, o) => h(Radio, { name: id, value: id, text: 'Pick up at market stall', checked: false, onChange: none, ...o });
+
+const COMPONENTS = {
+  'Layout and text': [
+    doc('Card', 'Group content that belongs together.', 'Do not put a card inside a card.', "Card(Head('Summary'), KV('Total', euro(total(order))))",
+      [['Default', Card(Head('Summary', '2 items'))]], 'No role of its own; start it with a Head.'),
+    doc('Head', 'Title a section inside a card.', 'Not the page title: that is the one h1 from a template.', "Head('Delivery method', 'How you get your bag')",
+      [['Title only', Head('Date and time')], ['With subheading', Head('Delivery method', 'How you get your bag')]], 'Drawn as text, not as a heading element.', ['Screen readers cannot jump between these titles.']),
+    doc('KV and Line', 'Facts, prices and totals, with a divider before the total.', 'Not for long sentences.', "KV('Subtotal', euro(subtotal(order))), h(Line)",
+      [['Default', h(React.Fragment, null, KV('Subtotal', euro(25)), h(Line), KV('Total', euro(28.9)))]], 'Label and value are read in order.'),
+  ],
+  Actions: [
+    doc('Btn', 'The one main action of a screen.', 'Not two on one screen.', "Btn('Continue to payment', { href: 'payment.html' })\nBtn('Restart demo', { onClick })",
+      [['Default', Btn('Check out', { onClick: none })], ['Long text', Btn(LONG, { onClick: none })]], 'A link when it has href, a button when it has onClick, a submit button inside a form when it has neither.', ['No disabled or loading state.']),
+    doc('FabBtn', 'Add something from a list.', 'Not for the main action of a form.', "h(FabBtn, { label: 'Add to cart', onClick })",
+      [['Default', h(FabBtn, { label: 'Add to cart', onClick: none })]], 'label is the accessible name; there is no visible text.', ['The icon is always a plus.']),
+    doc('BuyBar', 'Buy from a product screen, pinned to the bottom.', 'Not on order steps.', "page({ bar: h(BuyBar, { text: 'Add bag', extra: '+ €2,00', onClick }) }, Screen)",
+      [['Without extra', h(BuyBar, { text: 'Add bag', onClick: none })], ['With extra price', h(BuyBar, { text: 'Add bag', extra: '+ €2,00', onClick: none })]],
+      'One button covers the bar; its name includes the extra price.', ['Text wraps on a phone.', 'The heart is a picture, not a button.', 'Needs patch-library.js.']),
+  ],
+  Inputs: [
+    doc('Field', 'Short text the person types.', 'Not for a choice from a known list.', "h(Field, { id: 'address', label: 'Delivery address', value, onChange: setValue, error })",
+      [['Empty', h(Field, { id: 'f1', label: 'Delivery address', value: '', onChange: none })], ['Filled', h(Field, { id: 'f2', label: 'Delivery address', value: 'Oderstr. 4', onChange: none })],
+       ['Error', h(Field, { id: 'f3', label: 'Delivery address', value: '', error: 'Enter a delivery address.', onChange: none })], ['Try it', live('', (v, set) => h(Field, { id: 'f4', label: 'Notes', value: v, onChange: set }))]],
+      'The error is linked to the input and announced.', ['No disabled state.']),
+    doc('SearchField', 'Find items in a list.', 'Not for entering order details.', "h(SearchField, { id: 'q', label: 'Search vegetables', value, onChange: setValue })",
+      [['Try it', live('', (v, set) => h(SearchField, { id: 'q', label: 'Search vegetables', value: v, onChange: set }))]], 'label is the accessible name and the placeholder.', ['The cursor starts over the icon.', 'The label disappears once text is typed.']),
+    doc('Radio', 'Choose exactly one of a few options.', 'Not for on or off: use Checkbox.', "h(Radio, { name: 'method', value: 'pickup', text, sub, checked, onChange })",
+      [['Not selected', radio('r1')], ['Selected, with sublabel', radio('r2', { checked: true, sub: 'Free' })]], 'A native radio: arrow keys move within the group.', ['No disabled state.']),
+    doc('Checkbox', 'Turn one thing on or off, or pick several.', 'Not for one-of-many: use Radio.', "h(Checkbox, { id: 'gift', text: 'Gift wrap', checked, onChange: setChecked })",
+      [['Try it', live(true, (v, set) => h(Checkbox, { id: 'c1', text: 'Leave at the door', sub: 'No signature needed', checked: v, onChange: set }))], ['Disabled', h(Checkbox, { id: 'c2', text: 'Not available', checked: false, disabled: true, onChange: none })]], 'A native checkbox: Space toggles it.'),
+    doc('Toggle', 'Filter a list.', 'Not for saving a setting.', "h(Toggle, { pressed, onChange: setPressed, text: 'Weekly' })",
+      [['Off', h(Toggle, { pressed: false, onChange: none, text: 'Weekly' })], ['On', h(Toggle, { pressed: true, onChange: none, text: 'Weekly' })], ['Try it', live(false, (v, set) => h(Toggle, { pressed: v, onChange: set, text: 'Seasonal' }))]], 'A button with aria-pressed.'),
+    doc('Stepper', 'Change a quantity.', 'Not for removing an item.', "h(Stepper, { label: item.name, value: item.qty, min: 1, max: 99, onChange })",
+      [['At minimum', h(Stepper, { label: 'Chard', value: 1, onChange: none })], ['At maximum', h(Stepper, { label: 'Chard', value: 99, onChange: none })], ['Try it', live(2, (v, set) => h(Stepper, { label: 'Potatoes', value: v, onChange: set }))]], 'Buttons are named "Increase X" and "Decrease X"; the value is announced.'),
+  ],
+  Feedback: [
+    doc('Notice', 'A message about the whole screen.', 'Field errors go under the field.', "h(Notice, { severity: 'error', text: 'Payment failed. Try again.' })",
+      ['info', 'success', 'warning', 'error'].map(s => [s, h(Notice, { severity: s, text: 'This is a ' + s + ' message.' })]), 'Errors use role alert, the rest role status.', ['Icons are faint in light mode.']),
+    doc('Tag', 'A short status or category.', 'Not clickable: use Toggle.', "h(Tag, { text: 'Seasonal', color: 'success' })",
+      [['Default', h(Tag, { text: 'New' })], ['Success', h(Tag, { text: 'Seasonal', color: 'success' })], ['Long text', h(Tag, { text: LONG })]], 'Read as plain text; never rely on its colour alone.'),
+  ],
+  'Content and products': [
+    doc('Meta', 'A name with one line of detail.', 'Not for prices in a total: use KV.', "h(Meta, { title: item.name, sub: euro(item.price) })",
+      [['Default', h(Meta, { title: chard.name, sub: euro(chard.price) })], ['Long text', h(Meta, { title: LONG, sub: euro(4.5) })]], 'Plain text.'),
+    doc('Photo', 'Show a product picture.', 'Not for icons.', "h(Photo, { src, alt: item.name, ratio: '4:3' })",
+      [['Loaded', h(Photo, { src: ROOT + 'assets/images/img1.jpeg', alt: potato.name, ratio: '4:3' })], ['Broken source', h(Photo, { src: 'missing.jpg', alt: potato.name, ratio: '4:3' })]], 'alt is required; it shows as text if the picture fails.'),
+    doc('Items and Totals', 'List an order and its total.', 'Do not type prices: they come from data/order.js.', 'Card(...Items(order), h(Line), ...Totals(order))',
+      [['Pick up', h(React.Fragment, null, Items(NEW()), h(Line), Totals(NEW()))], ['Delivery, with fee', h(React.Fragment, null, Totals({ ...NEW(), method: 'delivery' }))]], 'Pictures are decorative; names and prices are text.'),
+    doc('ItemRow', 'A cart line that can change quantity.', 'Read-only orders use Items.', "h(ItemRow, { item, detail: 'Bunch of 5', onQty })",
+      [['With quantity', live(2, (v, set) => h(ItemRow, { item: { ...chard, qty: v }, detail: 'Bunch of 5', onQty: set }))], ['Read only', h(ItemRow, { item: potato })]], 'The quantity buttons carry the item name.', ['Needs patch-library.js.']),
+    doc('ProductCard', 'A product that opens its own screen.', 'Not for items already in the cart.', "h(ProductCard, { item, detail, description, href })",
+      [['Default', h(ProductCard, { item: potato, detail: 'Bag of 1 kg', description: 'Grown in Tempelhof', href: '#productcard' })]], 'The whole card is one link, named with product and price.', ['Needs patch-library.js.']),
+    doc('Shelf', 'A sideways row of related things.', 'Not for things the person must see all of.', "h(Shelf, { heading: 'This week' }, ...cards)",
+      [['Default', h(Shelf, { heading: 'This week' }, h(Meta, { title: potato.name, sub: euro(potato.price) }), h(Meta, { title: chard.name, sub: euro(chard.price) }))]], 'A labelled section that can be focused and scrolled with arrow keys.', ['The title is very large.', 'Needs patch-library.js.']),
+    doc('EventCard', 'An activity the person can join.', 'Not for products.', "h(EventCard, { title, details, price, tag, onJoin })",
+      [['With tag', h(EventCard, { title: 'Seed swap', details: 'Saturday 25 July', price: 'Free', tag: 'WORKSHOP', onJoin: none })]], 'The button is named "Join" plus the title.', ['The picture is a placeholder; it takes no image yet.']),
+    doc('MapImg', 'Show where the market stalls are.', 'Not the only way to give an address.', 'h(MapImg)', [['Default', h('p', { className: 'muted' }, 'Seen in the Form template preview below: the library loads its image only from screens/assets.')]], 'Always list the addresses as text too.'),
+  ],
+  Navigation: [
+    doc('SubTopBar', 'Header of a step screen.', 'Never write it yourself: page() adds it.', "page({ title: 'Check out', back: 'cart.html' }, Screen)",
+      [['Default', h(DS.SubTopBar, { text1: 'Check out' })]], 'Back is a 44 px link added by page().', ['A long title may be clipped.', 'The three dots do nothing.']),
+    doc('HomeBar', 'Header of the home screen, with the address.', 'Not on step screens.', "page({ home: { address, href } }, Screen)",
+      [['Default', h(HomeBar, { address: 'Oderstr. 4, 12049 Berlin', href: '#homebar' })]], 'One link named "Delivery address: …".', ['The avatar image is missing.']),
+    doc('NavBar', 'Move between top-level screens.', 'Not during an order: use back.', "page({ tab: 2, hrefs }, Screen)",
+      [['Second tab current', h(NavBar, { active: 2, hrefs: Array(5).fill('#navbar'), cartCount: 2 })]], 'A nav landmark; the current link has aria-current.', ['Tap areas drift a few pixels from the icons.', 'The cart count is not visible.']),
+  ],
+};
+
+// ---- Tokens, read from tokens.css so the tables cannot go stale
+const tokenNames = () => [...new Set([...document.styleSheets].filter(s => s.href?.endsWith('/tokens.css'))
+  .flatMap(s => [...s.cssRules]).filter(r => r.selectorText === ':root').flatMap(r => [...r.style]).filter(n => n.startsWith('--')))];
+const TOKENS = [
+  ['Colour', /^--(primary|secondary|info|success|warning|error|grey|text|background)-(?!.*-(size|line|weight)$)/, 'Brand, status, text and background. Use text and background tokens so dark mode can work.', v => ({ background: v })],
+  ['Spacing', /^--space-/, 'Gaps and padding.', v => ({ width: v, background: 'var(--primary-main)' })],
+  ['Radius', /^--rounded-/, 'Corner rounding.', v => ({ borderRadius: v, background: 'var(--primary-main)' })],
+  ['Type', /^--(text-.*-size|font-weight-)/, 'Font sizes and weights.', (v, n) => n.includes('weight') ? { fontWeight: v } : { fontSize: v }],
+  ['Shadow', /^--shadow-/, 'Depth for cards, menus and dialogs.', v => ({ boxShadow: v })],
+  ['Prototype', /^--(focus-ring|target-min|content-width|thumb-size|line-h1|z-bar|duration)/, 'Added for this prototype; not in Figma.', null],
+];
+const table = (head, rows) => h('div', { className: 'scroll' }, h('table', null,
+  h('thead', null, h('tr', null, head.map(c => h('th', { key: c, scope: 'col' }, c)))),
+  h('tbody', null, rows.map((r, i) => h('tr', { key: i }, r.map((c, j) => h('td', { key: j }, c)))))));
+const tokenTables = () => {
+  const names = tokenNames(), css = getComputedStyle(document.documentElement);
+  return TOKENS.map(([title, re, purpose, sample]) => {
+    const found = names.filter(n => re.test(n));
+    return h('article', { key: title, id: 'token-' + title.toLowerCase() }, h('h1', null, title), h('p', null, purpose),
+      h('details', { open: true }, h('summary', null, found.length + ' tokens'),
+        table(['Sample', 'Token', 'Value'], found.map(n => {
+          const v = css.getPropertyValue(n).trim().replace(/^calc\(\s*([\d.]+) \* 1px\s*\)$/, '$1' + 'px');
+          return [sample ? h('span', { className: 'sample', style: sample(`var(${n})`, n) }, title === 'Type' ? 'Aa' : '') : '', h('code', null, n), v];
+        }))));
+  });
+};
+
+// ---- Contrast, measured from the live token values
+const colorOf = token => { const s = document.body.appendChild(document.createElement('span')); s.style.color = `var(${token})`; const c = getComputedStyle(s).color.match(/[\d.]+/g).map(Number); s.remove(); return c; };
+const over = (top, under) => top.slice(0, 3).map((c, i) => c * (top[3] ?? 1) + under[i] * (1 - (top[3] ?? 1)));
+const light = c => c.map(v => v / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+const PAIRS = [['--text-primary', '--background-paper'], ['--text-secondary', '--background-paper'], ['--text-primary', '--background-neutral'], ['--text-secondary', '--background-neutral'],
+  ['--error-main', '--background-paper'], ['--primary-main', '--background-paper'], ['--white-main', '--primary-main'], ['--primary-darker', '--background-paper']];
+const contrast = () => table(['Text', 'On', 'Ratio', 'AA, normal text'], PAIRS.map(([f, b]) => {
+  const bg = over(colorOf(b), colorOf('--white-main')), [x, y] = [light(over(colorOf(f), bg)), light(bg)].sort((p, q) => q - p), r = (x + 0.05) / (y + 0.05);
+  return [h('code', null, f), h('code', null, b), r.toFixed(2) + ' : 1', r >= 4.5 ? 'Pass' : r >= 3 ? 'Large text only' : 'Fail'];
+}));
+
+// ---- Patterns, read from patterns/*.md
+const PATTERNS = ['order-state', 'delivery-choice', 'payment-and-place-order', 'cart-editing', 'browse-and-search', 'feedback', 'navigation'];
+const inline = t => t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => p.startsWith('**') ? h('strong', { key: i }, p.slice(2, -2)) : p.startsWith('`') ? h('code', { key: i }, p.slice(1, -1)) : p);
+const markdown = text => text.trim().split(/\n\s*\n|\n(?=#)/).map((block, i) => {
+  const lines = block.split('\n');
+  if (lines[0].startsWith('#')) return h(React.Fragment, { key: i }, h(lines[0].startsWith('## ') ? 'h2' : 'h1', null, lines[0].replace(/^#+ /, '')), markdown(lines.slice(1).join('\n')));
+  if (lines[0].startsWith('|')) { const [head, , ...rows] = lines.map(l => l.split('|').slice(1, -1).map(c => c.trim())); return h(React.Fragment, { key: i }, table(head, rows.map(r => r.map(inline)))); }
+  if (lines[0].startsWith('- ')) return h('ul', { key: i }, lines.map((l, j) => h('li', { key: j }, inline(l.slice(2)))));
+  return lines[0] ? lines.map((l, j) => h('p', { key: i + '-' + j }, inline(l))) : null;
+});
+const Pattern = ({ name }) => {
+  const [text, setText] = React.useState('');
+  React.useEffect(() => { fetch(`${ROOT}patterns/${name}.md`).then(r => r.ok ? r.text() : Promise.reject()).then(setText, () => setText(`Could not load patterns/${name}.md. Open this page through the local server.`)); }, []);
+  return h('article', { id: name, className: 'prose' }, markdown(text));
+};
+
+const TEMPLATES = [
+  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'screens/cart.html'],
+  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'screens/delivery.html'],
+  ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
+];
+
+// ---- The page
+const id = t => t.toLowerCase().replace(/\W+/g, '-');
+const component = c => h('article', { key: c.name, id: id(c.name) },
+  h('div', { className: 'item title' }, h('h1', null, c.name), h(Tag, { text: c.issues.length ? 'Has known issues' : 'Ready', color: c.issues.length ? 'warning' : 'success' })),
+  h('p', null, h('strong', null, 'Use for: '), c.use), h('p', null, h('strong', null, 'Avoid: '), c.avoid),
+  h('div', { className: 'grid' }, c.states.map(([label, el]) => h('figure', { key: label }, h('figcaption', null, label), Card(el)))),
+  h('pre', null, h('code', null, c.code)),
+  h('p', null, h('strong', null, 'Accessibility: '), c.a11y),
+  c.issues.length ? h(React.Fragment, null, h('p', null, h('strong', null, 'Known issues')), h('ul', null, c.issues.map(i => h('li', { key: i }, i)))) : null);
+
+const NAV = [
+  ['Start', [['Overview', 'overview']]],
+  ['Foundations', [...TOKENS.map(([t]) => [t, 'token-' + t.toLowerCase()]), ['Contrast', 'contrast']]],
+  ...Object.entries(COMPONENTS).map(([g, list]) => [g, list.map(c => [c.name, id(c.name)])]),
+  ['Templates', TEMPLATES.map(([t]) => [t, 'template-' + t])],
+  ['Patterns', PATTERNS.map(p => [p.replace(/-/g, ' '), p])],
+];
+
+// One page per sidebar link, chosen by the #address.
+const PAGES = NAV.flatMap(([, links]) => links.map(([, to]) => to));
+const current = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+
+const overview = () => h('article', { id: 'overview' }, h('h1', null, 'Urban Farm design system'),
+  h('p', null, 'Everything needed to build a screen: tokens, components, templates and patterns. Components are shown at phone width, the size the app uses.'),
+  h('ul', null, ['Colours, spacing, radius and type only from tokens.css.', 'Components only from the library, used through design-system/components.', 'Every screen uses page() with a template.',
+    'Money, delivery, date and payment only from data/order.js.', 'WCAG 2.1 AA: one h1, visible labels, errors next to the field, 44 px targets.'].map(r => h('li', { key: r }, r))),
+  h('p', null, 'Check before you finish: node design-system/tests/check.js, then open tests/test.html. Dark mode does not work yet.'));
+
+const Docs = () => {
+  const [dark, setDark] = React.useState(false);
+  const [at, setAt] = React.useState(current);
+  const [measured, setMeasured] = React.useState(null);
+  const theme = on => { document.documentElement.dataset.theme = on ? 'dark' : 'light'; setDark(on); };
+  React.useEffect(() => setMeasured({ tokens: tokenTables(), contrast: contrast() }), [dark]);
+  React.useEffect(() => {
+    const go = () => { setAt(current()); scrollTo(0, 0); };
+    addEventListener('hashchange', go);
+    return () => removeEventListener('hashchange', go);
+  }, []);
+  const show = () => {
+    if (at.startsWith('token-')) return measured?.tokens[TOKENS.findIndex(([t]) => 'token-' + t.toLowerCase() === at)];
+    if (at === 'contrast') return h('article', { id: at }, h('h1', null, 'Contrast'), h('p', null, 'Measured from the current token values.'), measured?.contrast);
+    const found = Object.values(COMPONENTS).flat().find(c => id(c.name) === at);
+    if (found) return component(found);
+    const template = TEMPLATES.find(([t]) => 'template-' + t === at);
+    if (template) { const [name, use, code, src] = template; return h('article', { key: at, id: at }, h('h1', null, name + '.js'), h('p', null, use), h('pre', null, h('code', null, code)), h('iframe', { src, title: name + ' template preview' })); }
+    return PATTERNS.includes(at) ? h(Pattern, { key: at, name: at }) : overview();
+  };
+  return h(React.Fragment, null,
+    h('nav', { className: 'side', 'aria-label': 'Sections' }, h('strong', null, 'Urban Farm'), h(Toggle, { pressed: dark, onChange: theme, text: 'Dark mode' }),
+      NAV.map(([g, links]) => h('div', { key: g }, h('strong', null, g),
+        links.map(([text, to]) => h('a', { key: to, href: '#' + to, 'aria-current': at === to ? 'page' : undefined }, text))))),
+    h('main', null, show()));
+};
+
+if (new URLSearchParams(location.search).get('preview') === 'browse') {
+  page({ title: 'Explore', tab: 2 }, () => {
+    const [q, setQ] = React.useState('');
+    const found = NEW().items.filter(i => i.name.toLowerCase().includes(q.toLowerCase()));
+    return h(Browse, { heading: 'Explore', empty: 'Nothing found.', onClear: () => setQ(''), search: h(SearchField, { id: 'q', label: 'Search vegetables', value: q, onChange: setQ }) },
+      found.map(i => h(ProductCard, { key: i.name, item: i, href: '#' })));
+  });
+} else {
+  document.body.className = 'docs';
+  // wait for tokens.css before reading values from it
+  addEventListener('load', () => ReactDOM.createRoot(document.getElementById('root')).render(h(Docs)));
+}
+</script>

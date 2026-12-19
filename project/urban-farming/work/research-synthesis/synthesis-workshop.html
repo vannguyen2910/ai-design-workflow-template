@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Synthesis Workshop — Urban Farming</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --soil: #2C1F14;
+    --bark: #4A3728;
+    --moss: #3D5A3E;
+    --sage: #7A9E7E;
+    --straw: #E8D5A3;
+    --cream: #FAF6EE;
+    --parchment: #F2EBD9;
+    --yellow-note: #FFF3B0;
+    --blue-note: #C8E6F5;
+    --green-note: #C8E8C8;
+    --coral: #E8705A;
+    --timer-orange: #D4622A;
+    --border: #D4C4A8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--soil);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    .phase-card { break-inside: avoid; }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--soil);
+    color: var(--cream);
+    padding: 28px 40px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-left .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+  .header-left h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .header-left h1 em {
+    font-style: italic;
+    color: var(--straw);
+  }
+  .header-right {
+    text-align: right;
+  }
+  .header-right .total-time {
+    font-size: 11px;
+    color: var(--sage);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header-right .clock {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--straw);
+    line-height: 1;
+  }
+
+  /* ── TIMELINE BAR ── */
+  .timeline-bar {
+    background: var(--bark);
+    display: flex;
+    height: 40px;
+    overflow: hidden;
+  }
+  .tl-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    border-right: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.2s;
+  }
+  .tl-seg:last-child { border-right: none; }
+  .tl-pre  { width: 0%;   background: #3a2a1e; color: transparent; } /* hidden — pre-work */
+  .tl-p1   { width: 41.7%; background: #4A3728; }
+  .tl-p2   { width: 33.3%; background: #3D5A3E; }
+  .tl-p3   { width: 25%;   background: #5B7A5C; }
+
+  /* ── LAYOUT ── */
+  .main { padding: 28px 40px; display: flex; flex-direction: column; gap: 24px; }
+
+  /* ── PRE-WORK BANNER ── */
+  .prework-banner {
+    background: var(--parchment);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--coral);
+    border-radius: 6px;
+    padding: 18px 22px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+  }
+  .prework-banner .pw-label {
+    min-width: 130px;
+  }
+  .prework-banner .pw-label .badge {
+    background: var(--coral);
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .prework-banner .pw-label p {
+    font-size: 11px;
+    color: var(--bark);
+    line-height: 1.4;
+  }
+  .prework-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    flex: 1;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 220px;
+  }
+  .check-item input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: var(--moss);
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+  }
+  .check-item label { font-size: 12px; cursor: pointer; line-height: 1.4; }
+  .color-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot-yellow { background: #F5C518; }
+  .dot-blue   { background: #5BA4D4; }
+
+  /* ── PHASE CARDS ── */
+  .phases-row {
+    display: grid;
+    grid-template-columns: 5fr 4fr 3fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .phase-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+  }
+  .phase-header {
+    padding: 14px 18px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .phase-1 .phase-header { background: var(--bark); color: var(--cream); }
+  .phase-2 .phase-header { background: var(--moss); color: var(--cream); }
+  .phase-3 .phase-header { background: #5B7A5C; color: var(--cream); }
+
+  .phase-header .ph-num {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+  .phase-header .ph-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 2px;
+  }
+  .phase-header .ph-time {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    opacity: 0.9;
+    white-space: nowrap;
+  }
+  .phase-header .ph-time span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.65;
+  }
+
+  .phase-body {
+    background: white;
+    padding: 16px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .instruction {
+    font-size: 12px;
+    color: var(--bark);
+    line-height: 1.5;
+    border-left: 3px solid var(--border);
+    padding-left: 10px;
+  }
+  .instruction strong { color: var(--soil); }
+
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--bark);
+  }
+  .step-list li .step-num {
+    width: 20px; height: 20px;
+    min-width: 20px;
+    background: var(--parchment);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--bark);
+    margin-top: 1px;
+  }
+  .phase-1 .step-list li .step-num { background: #EAE0D5; }
+  .phase-2 .step-list li .step-num { background: #D4E8D4; }
+  .phase-3 .step-list li .step-num { background: #D4E4D8; }
+
+  /* ── STICKY ZONE ── */
+  .sticky-zone-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .sticky-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .sticky {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    padding: 6px;
+    font-size: 9px;
+    color: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.1);
+  }
+  .sticky::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 2px 2px 0 0;
+  }
+  .sticky-y { background: var(--yellow-note); }
+  .sticky-b { background: var(--blue-note); }
+  .sticky-y.filled, .sticky-b.filled { color: rgba(0,0,0,0.7); font-size: 8px; }
+
+  .source-legend {
+    display: flex;
+    gap: 14px;
+    font-size: 10px;
+    color: var(--bark);
+    align-items: center;
+  }
+  .source-legend .leg-item {
+    display: flex; align-items: center; gap: 5px;
+  }
+  .leg-swatch {
+    width: 16px; height: 12px;
+    border-radius: 1px;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+  }
+
+  .cluster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+  .cluster-box {
+    border: 1.5px dashed var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cluster-box .cl-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 2px;
+  }
+  .cluster-box .cl-line {
+    height: 10px;
+    background: var(--parchment);
+    border-radius: 2px;
+  }
+
+  /* ── INSIGHT CARDS ── */
+  .insight-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .insight-card {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: var(--parchment);
+  }
+  .insight-card .ic-formula {
+    font-size: 9px;
+    color: var(--moss);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .insight-card .ic-formula span {
+    color: var(--coral);
+  }
+  .insight-card .ic-line {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0;
+    border-radius: 1px;
+  }
+  .insight-card .ic-fill {
+    height: 10px;
+    background: white;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    margin-top: 4px;
+  }
+
+  .tip-box {
+    background: #F0F7F0;
+    border: 1px solid #BDD8BD;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--moss);
+    line-height: 1.4;
+  }
+  .tip-box strong { display: block; margin-bottom: 3px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── PERSONA SECTION ── */
+  .persona-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .persona-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .persona-card .pc-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .persona-card.p1 .pc-header { background: #EAE0D5; }
+  .persona-card.p2 .pc-header { background: #D4E8D4; }
+  .pc-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .p1 .pc-avatar { background: #C8A882; }
+  .p2 .pc-avatar { background: #82A882; }
+  .pc-title {
+    flex: 1;
+  }
+  .pc-title .pt-type {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--bark);
+    opacity: 0.7;
+    margin-bottom: 2px;
+  }
+  .pc-title .pt-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--soil);
+    border-bottom: 1.5px dashed var(--border);
+    padding-bottom: 2px;
+    min-width: 120px;
+    line-height: 1.3;
+  }
+
+  .pc-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: white;
+  }
+  .pc-field label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .pc-field .field-line {
+    height: 11px;
+    background: var(--parchment);
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    margin-bottom: 3px;
+  }
+  .pc-field .field-line.short { width: 60%; }
+
+  .quote-box {
+    background: var(--yellow-note);
+    border-left: 3px solid #D4B800;
+    padding: 8px 10px;
+    border-radius: 0 4px 4px 0;
+    font-size: 11px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    color: var(--bark);
+    min-height: 36px;
+  }
+
+  /* ── FOOTER ── */
+  .footer-strip {
+    background: var(--parchment);
+    border-top: 1.5px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-strip .fs-left {
+    font-size: 10px;
+    color: var(--bark);
+    opacity: 0.6;
+  }
+  .footer-strip .fs-right {
+    font-size: 10px;
+    color: var(--bark);
+    display: flex; gap: 20px;
+  }
+  .fs-right .outcome {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .outcome-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .od1 { background: var(--bark); }
+  .od2 { background: var(--moss); }
+  .od3 { background: var(--coral); }
+
+  /* ── PRINT BUTTON ── */
+  .no-print {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--moss);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .no-print:hover { background: #2C4A2D; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div class="header-left">
+    <div class="eyebrow">SRH Fernhochschule · MPR1UX · Urban Farming Research</div>
+    <h1>Research <em>Synthesis</em><br>Workshop</h1>
+  </div>
+  <div class="header-right">
+    <div class="total-time">Total duration</div>
+    <div class="clock">60<span>min</span></div>
+  </div>
+</div>
+
+<!-- ── TIMELINE BAR ── -->
+<div class="timeline-bar">
+  <div class="tl-seg tl-p1">Phase 1 · Dump &amp; Cluster · 25 min</div>
+  <div class="tl-seg tl-p2">Phase 2 · Insights · 20 min</div>
+  <div class="tl-seg tl-p3">Phase 3 · Personas · 15 min</div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <!-- PRE-WORK BANNER -->
+  <div class="prework-banner">
+    <div class="pw-label">
+      <span class="badge">Pre-work</span>
+      <p>Before the session<br><strong>~20 min / person</strong></p>
+    </div>
+    <div class="prework-checklist">
+      <div class="check-item">
+        <input type="checkbox" id="c1">
+        <label for="c1">Read through all interview notes &amp; transcripts</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c2">
+        <label for="c2">Review survey results summary</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c3">
+        <label for="c3">Write observations on stickies — <span class="color-dot dot-yellow"></span><strong>Yellow</strong> = interview, <span class="color-dot dot-blue"></span><strong>Blue</strong> = survey</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c4">
+        <label for="c4">One observation per sticky. Quotes, behaviours, surprises, tensions.</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c5">
+        <label for="c5">Aim for 8–12 stickies per person</label>
+      </div>
+      <div class="check-item">
+        <input type="checkbox" id="c6">
+        <label for="c6">Bring a printout or laptop with raw data open for reference</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASES ROW -->
+  <div class="phases-row">
+
+    <!-- PHASE 1 -->
+    <div class="phase-card phase-1">
+      <div class="phase-header">
+        <div>
+          <div class="ph-num">Phase 01</div>
+          <div class="ph-title">Dump &amp;<br>Cluster</div>
+        </div>
+        <div class="ph-time">25 <span>min</span></div>
+      </div>
+      <div class="phase-body">
+
+        <div class="instruction">
+          Everyone puts their stickies up <strong>simultaneously</strong> — no discussion yet. Then silently move similar notes together.
+        </div>
+
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span><strong>Post all stickies</strong> on the wall (5 min). Silence. Just put them up.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span><strong>Silent clustering</strong> (10 min). Move related notes together. No explaining yet — just grouping.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span><strong>Quick debrief</strong> (10 min). Walk through each cluster. If two people disagree on placement, duplicate the sticky — don't debate.</span>
+          </li>
+        </ul>
+
+        <div>
+          <div class="sticky-zone-label">Sticky legend</div>
+          <div class="source-legend">
+            <div class="leg-item"><div class="leg-swatch" style="background:#FFF3B0;border:1px solid #ddd;"></div> Interview observation</div>
+            <div class="leg-item"><div class="leg-swatch" style="background:#C8E6F5;border:1px solid #ddd;"></div> Survey data point</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sticky-zone-label">Example sticky notes</div>
+          <div class="sticky-grid">
+            <div class="sticky sticky-y filled">"I don't know what to do with extra tomatoes" — P2</div>
+            <div class="sticky sticky-b filled">67% sell direct only. No digital tools.</div>
+            <div class="sticky sticky-y filled">Trusts word of mouth over apps</div>
+            <div class="sticky sticky-b filled">Surplus happens mostly in summer months</div>
+            <div class="sticky sticky-y"></div>
+            <div class="sticky sticky-y"></div>
+            <div class="sticky sticky-b"></div>
+            <div class="sticky sticky-y"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sticky-zone-label">Suggested cluster areas</div>
+          <div class="cluster-grid">
+            <div class="cluster-box">
+              <div class="cl-label">Motivations &amp; Goals</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:70%"></div>
+            </div>
+            <div class="cluster-box">
+              <div class="cl-label">Distribution Pain</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:80%"></div>
+            </div>
+            <div class="cluster-box">
+              <div class="cl-label">Trust &amp; Digital Tools</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:60%"></div>
+            </div>
+            <div class="cluster-box">
+              <div class="cl-label">Surplus &amp; Waste</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:75%"></div>
+            </div>
+            <div class="cluster-box">
+              <div class="cl-label">Scaling &amp; Space</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:55%"></div>
+            </div>
+            <div class="cluster-box">
+              <div class="cl-label">Outliers / Surprises</div>
+              <div class="cl-line"></div><div class="cl-line" style="width:40%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase-card phase-2">
+      <div class="phase-header">
+        <div>
+          <div class="ph-num">Phase 02</div>
+          <div class="ph-title">Name Clusters<br>&amp; Write Insights</div>
+        </div>
+        <div class="ph-time">20 <span>min</span></div>
+      </div>
+      <div class="phase-body">
+
+        <div class="instruction">
+          For each cluster: give it a name, then write one <strong>insight statement</strong>. Aim for <strong>4–6 insights</strong> total.
+        </div>
+
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>Name each cluster with a verb phrase (8 min)</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>Write insight statements using the formula below (12 min)</span>
+          </li>
+        </ul>
+
+        <div class="insight-grid">
+          <div class="insight-card">
+            <div class="ic-formula">Formula: <span>[User]</span> needs X because Y, but Z gets in the way.</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+          <div class="insight-card">
+            <div class="ic-formula">Insight 1</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+          <div class="insight-card">
+            <div class="ic-formula">Insight 2</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+          <div class="insight-card">
+            <div class="ic-formula">Insight 3</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+          <div class="insight-card">
+            <div class="ic-formula">Insight 4</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+          <div class="insight-card">
+            <div class="ic-formula">Insight 5</div>
+            <div class="ic-fill"></div>
+            <div class="ic-fill" style="margin-top:3px;"></div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <strong>💡 Tip</strong>
+          Where survey + interview data <em>align</em> → strong validated signal.<br>
+          Where they <em>diverge</em> → worth flagging as a tension to explore.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase-card phase-3">
+      <div class="phase-header">
+        <div>
+          <div class="ph-num">Phase 03</div>
+          <div class="ph-title">Sketch<br>Personas</div>
+        </div>
+        <div class="ph-time">15 <span>min</span></div>
+      </div>
+      <div class="phase-body">
+
+        <div class="instruction">
+          Based on clusters, agree on <strong>2 farmer types</strong>. Fill one frame per persona collaboratively — bare-bones only.
+        </div>
+
+        <ul class="step-list">
+          <li>
+            <span class="step-num">1</span>
+            <span>Agree on which 2 archetypes emerged (3 min)</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>Fill persona frames below together (12 min)</span>
+          </li>
+        </ul>
+
+        <div class="tip-box">
+          <strong>🌱 Remember</strong>
+          With 3 interviews, personas are <em>hypotheses</em>, not conclusions. Use language like "likely" and "tends to" — be honest about sample size.
+        </div>
+
+        <div class="tip-box" style="background:#FFF8E8; border-color:#E8D878; color:#5A4A10;">
+          <strong>→ After this workshop</strong>
+          Journey Map comes next — map the <em>as-is</em> experience for Persona 1 in a follow-up session.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PERSONA SECTION -->
+  <div style="margin-top: 4px;">
+    <div style="font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage); font-weight:600; margin-bottom:12px;">Phase 03 — Persona Sketch Templates</div>
+    <div class="persona-section">
+
+      <!-- PERSONA 1 -->
+      <div class="persona-card p1">
+        <div class="pc-header">
+          <div class="pc-avatar">🌿</div>
+          <div class="pc-title">
+            <div class="pt-type">Persona Type · Hobbyist / Community</div>
+            <div class="pt-name">&nbsp;</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-field">
+            <label>Who are they? (role, context, motivation)</label>
+            <div class="field-line"></div>
+            <div class="field-line short"></div>
+          </div>
+          <div class="pc-field">
+            <label>What they currently do (key behaviours)</label>
+            <div class="field-line"></div>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>Top 2 frustrations</label>
+            <div class="field-line"></div>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>What they want most (goal)</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>Relationship to H2 / H3</label>
+            <div class="field-line short"></div>
+          </div>
+          <div class="pc-field">
+            <label>Key quote from the data</label>
+            <div class="quote-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERSONA 2 -->
+      <div class="persona-card p2">
+        <div class="pc-header">
+          <div class="pc-avatar">🌾</div>
+          <div class="pc-title">
+            <div class="pt-type">Persona Type · Part-time / Commercial</div>
+            <div class="pt-name">&nbsp;</div>
+          </div>
+        </div>
+        <div class="pc-body">
+          <div class="pc-field">
+            <label>Who are they? (role, context, motivation)</label>
+            <div class="field-line"></div>
+            <div class="field-line short"></div>
+          </div>
+          <div class="pc-field">
+            <label>What they currently do (key behaviours)</label>
+            <div class="field-line"></div>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>Top 2 frustrations</label>
+            <div class="field-line"></div>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>What they want most (goal)</label>
+            <div class="field-line"></div>
+          </div>
+          <div class="pc-field">
+            <label>Relationship to H2 / H3</label>
+            <div class="field-line short"></div>
+          </div>
+          <div class="pc-field">
+            <label>Key quote from the data</label>
+            <div class="quote-box"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer-strip">
+  <div class="fs-left">SRH Fernhochschule · MPR1UX · Urban Farming Research · May 2026</div>
+  <div class="fs-right">
+    <div class="outcome"><div class="outcome-dot od1"></div> Output: Affinity wall</div>
+    <div class="outcome"><div class="outcome-dot od2"></div> Output: 4–6 Insight statements</div>
+    <div class="outcome"><div class="outcome-dot od3"></div> Output: 2 Persona sketches</div>
+  </div>
+</div>
+
+<!-- PRINT BUTTON -->
+<button class="no-print" onclick="window.print()">
+  🖨 Print / Save as PDF
+</button>
+
+</body>
+</html>

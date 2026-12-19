@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery type · Urban Farm</title>
+<body>
+<script src="../templates/page.js"></script>
+<script>
+needItems();
+const toText = iso => iso.split('-').reverse().join('/');
+const toISO = t => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(t); if (!m) return ''; const iso = `${m[3]}-${m[2]}-${m[1]}`; return new Date(iso).toJSON()?.startsWith(iso) ? iso : ''; };
+page({ title: 'Delivery type', back: 'checkout.html' }, () => {
+  const [v, setV] = React.useState({ ...order, date: toText(order.date) });
+  const [err, setErr] = React.useState({});
+  const set = k => value => setV(old => ({ ...old, [k]: value }));
+  const submit = e => {
+    e.preventDefault();
+    const date = toISO(v.date), bad = {};
+    if (v.method === 'delivery' && !v.address.trim()) bad.address = 'Enter a delivery address.';
+    if (!date || date < TODAY) bad.date = 'Enter a date from 18/07/2026 as DD/MM/YYYY.';
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.time)) bad.time = 'Enter a time as HH:MM.';
+    setErr(bad);
+    if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
+    for (const k of ['method', 'stall', 'address', 'note', 'time']) order[k] = v[k];
+    order.date = date;
+    if (order.method === 'delivery' && order.pay === 'cash') order.pay = 'card';
+    save(); location.href = 'checkout.html';
+  };
+  const radio = (key, value, text, sub) => h(Radio, { key: value, name: key, value, text, sub, checked: v[key] === value, onChange: set(key) });
+  const field = (id, label) => h(Field, { id, label, value: v[id], onChange: set(id), error: err[id] });
+  return h(Form, { heading: 'Delivery type', button: 'Complete', onSubmit: submit },
+    Card(Head('Delivery method', 'How you get your bag'),
+      radio('method', 'pickup', 'Pick up at market stall', 'Free'),
+      radio('method', 'delivery', 'Delivery', '€3,90 · Delivered to your door')),
+    v.method === 'delivery'
+      ? Card(Head('Delivery address', 'Where should we bring your bag?'), field('address', 'Delivery address'), field('note', 'Notes for the courier (optional)'))
+      : Card(Head('Pick up locations', 'Nearby market stalls'), ...Object.entries(STALLS).map(([n, a]) => radio('stall', n, n, a)), h(MapImg)),
+    Card(Head('Date and time'), field('date', 'Date (DD/MM/YYYY)'), field('time', 'Time (HH:MM)')));
+});
+</script>

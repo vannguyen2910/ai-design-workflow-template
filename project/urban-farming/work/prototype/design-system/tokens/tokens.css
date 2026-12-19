@@ -1,0 +1,912 @@
+/* ==========================================================================
+   Urban Farm — design tokens
+   Source: Figma file "Urban Farm" (l3ljRyLrj9ZwnzqeLGrfzZ), page 🛠 SETUPS
+   Extracted from local Variables + Text/Effect/Paint styles on 2026-09-25.
+
+   CONTRACT
+   • Names mirror Figma: "primary/8%" → --primary-8, "spacing-1,5" → --spacing-1-5,
+     "button/[small]--px" → --button-small-px, "lighter <-> darker/info" → --lighter-darker-info.
+   • FLOAT tokens (spacing, radius, component sizing) stay UNITLESS, exactly as the
+     component library expects: use calc(var(--spacing-2) * 1px).
+   • For hand-written CSS / inline styles use the px-ready aliases in section 7
+     (--space-*, --rounded-*, --text-*-size …).
+   • Light mode = :root default. Dark = [data-theme="dark"] or .dark.
+
+   DEVIATIONS FROM FIGMA (fix in Figma to re-sync)
+   • --spacing-1-75: Figma = 12 (duplicate of spacing-1,5). Set to 14 here.
+   ========================================================================== */
+
+:root {
+  /* 1. CORE COLOURS — [Core] Colors (128) */
+
+  /* primary */
+  --primary-lighter: #c8fad6;
+  --primary-light: #5be49b;
+  --primary-main: #00a76f;
+  --primary-dark: #007867;
+  --primary-darker: #004b50;
+  --primary-contrast-text: var(--white-main);
+  --primary-8: rgba(0,167,111,0.08);
+  --primary-12: rgba(0,167,111,0.12);
+  --primary-16: rgba(0,167,111,0.16);
+  --primary-20: rgba(0,167,111,0.2);
+  --primary-24: rgba(0,167,111,0.24);
+  --primary-32: rgba(0,167,111,0.32);
+  --primary-48: rgba(0,167,111,0.48);
+
+  /* secondary */
+  --secondary-lighter: #efd6ff;
+  --secondary-light: #c684ff;
+  --secondary-main: #8e33ff;
+  --secondary-dark: #5119b7;
+  --secondary-darker: #27097a;
+  --secondary-contrast-text: var(--white-main);
+  --secondary-8: rgba(142,51,255,0.08);
+  --secondary-12: rgba(142,51,255,0.12);
+  --secondary-16: rgba(142,51,255,0.16);
+  --secondary-20: rgba(142,51,255,0.2);
+  --secondary-24: rgba(142,51,255,0.24);
+  --secondary-32: rgba(142,51,255,0.32);
+  --secondary-48: rgba(142,51,255,0.48);
+
+  /* info */
+  --info-lighter: #cafdf5;
+  --info-light: #61f3f3;
+  --info-main: #00b8d9;
+  --info-dark: #006c9c;
+  --info-darker: #003768;
+  --info-contrast-text: var(--white-main);
+  --info-8: rgba(0,184,217,0.08);
+  --info-12: rgba(0,184,217,0.12);
+  --info-16: rgba(0,184,217,0.16);
+  --info-20: rgba(0,184,217,0.2);
+  --info-24: rgba(0,184,217,0.24);
+  --info-32: rgba(0,184,217,0.32);
+  --info-48: rgba(0,184,217,0.48);
+
+  /* success */
+  --success-lighter: #d3fcd2;
+  --success-light: #77ed8b;
+  --success-main: #22c55e;
+  --success-dark: #118d57;
+  --success-darker: #065e49;
+  --success-contrast-text: var(--white-main);
+  --success-8: rgba(34,197,94,0.08);
+  --success-12: rgba(34,197,94,0.12);
+  --success-16: rgba(34,197,94,0.16);
+  --success-20: rgba(34,197,94,0.2);
+  --success-24: rgba(34,197,94,0.24);
+  --success-32: rgba(34,197,94,0.32);
+  --success-48: rgba(34,197,94,0.48);
+
+  /* warning */
+  --warning-lighter: #fff5cc;
+  --warning-light: #ffd666;
+  --warning-main: #ffab00;
+  --warning-dark: #b76e00;
+  --warning-darker: #7a4100;
+  --warning-contrast-text: var(--grey-800);
+  --warning-8: rgba(255,171,0,0.08);
+  --warning-12: rgba(255,171,0,0.12);
+  --warning-16: rgba(255,171,0,0.16);
+  --warning-20: rgba(255,171,0,0.2);
+  --warning-24: rgba(255,171,0,0.24);
+  --warning-32: rgba(255,171,0,0.32);
+  --warning-48: rgba(255,171,0,0.48);
+
+  /* error */
+  --error-lighter: #ffe9d5;
+  --error-light: #ffac82;
+  --error-main: #ff5630;
+  --error-dark: #b71d18;
+  --error-darker: #7a0916;
+  --error-contrast-text: var(--white-main);
+  --error-8: rgba(255,86,48,0.08);
+  --error-12: rgba(255,86,48,0.12);
+  --error-16: rgba(255,86,48,0.16);
+  --error-20: rgba(255,86,48,0.2);
+  --error-24: rgba(255,86,48,0.24);
+  --error-32: rgba(255,86,48,0.32);
+  --error-48: rgba(255,86,48,0.48);
+
+  /* grey */
+  --grey-100: #f9fafb;
+  --grey-200: #f4f6f8;
+  --grey-300: #dfe3e8;
+  --grey-400: #c4cdd5;
+  --grey-500: #919eab;
+  --grey-600: #637381;
+  --grey-700: #454f5b;
+  --grey-800: #212b36;
+  --grey-900: #161c24;
+  --grey-8: rgba(145,158,171,0.08);
+  --grey-12: rgba(145,158,171,0.12);
+  --grey-16: rgba(145,158,171,0.16);
+  --grey-20: rgba(145,158,171,0.2);
+  --grey-24: rgba(145,158,171,0.24);
+  --grey-32: rgba(145,158,171,0.32);
+  --grey-48: rgba(145,158,171,0.48);
+  --grey-56: rgba(145,158,171,0.56);
+  --grey-64: rgba(145,158,171,0.64);
+  --grey-72: rgba(145,158,171,0.72);
+  --grey-80: rgba(145,158,171,0.8);
+
+  /* black */
+  --black-main: #000000;
+  --black-8: rgba(0,0,0,0.08);
+  --black-12: rgba(0,0,0,0.12);
+  --black-16: rgba(0,0,0,0.16);
+  --black-20: rgba(0,0,0,0.2);
+  --black-24: rgba(0,0,0,0.24);
+  --black-32: rgba(0,0,0,0.32);
+  --black-48: rgba(0,0,0,0.48);
+  --black-56: rgba(0,0,0,0.56);
+  --black-64: rgba(0,0,0,0.64);
+  --black-72: rgba(0,0,0,0.72);
+  --black-80: rgba(0,0,0,0.8);
+
+  /* white */
+  --white-main: #ffffff;
+  --white-8: rgba(255,255,255,0.08);
+  --white-12: rgba(255,255,255,0.12);
+  --white-16: rgba(255,255,255,0.16);
+  --white-20: rgba(255,255,255,0.2);
+  --white-24: rgba(255,255,255,0.24);
+  --white-32: rgba(255,255,255,0.32);
+  --white-48: rgba(255,255,255,0.48);
+  --white-56: rgba(255,255,255,0.56);
+  --white-64: rgba(255,255,255,0.64);
+  --white-72: rgba(255,255,255,0.72);
+  --white-80: rgba(255,255,255,0.8);
+
+  /* other */
+  --other-facebook: #1877f2;
+  --other-twitter: #00aaec;
+  --other-linkedin: #007ebb;
+  --other-instagram: #e02d69;
+  --other-skin: #fdbab9;
+  --other-mask: rgba(255,255,255,0);
+
+  /* 2. THEME COLOURS — [Themes] Light (61) */
+  --text-primary: var(--grey-800);
+  --text-secondary: var(--grey-600);
+  --text-disabled: var(--grey-500);
+  --action-active: var(--grey-600);
+  --action-hover: var(--grey-8);
+  --action-selected: var(--grey-16);
+  --action-focus: var(--grey-24);
+  --action-disabled: rgba(145,158,171,0.8);
+  --action-disabled-bg: var(--grey-20);
+  --background-default: var(--white-main);
+  --background-paper: var(--white-main);
+  --background-neutral: var(--grey-200);
+  --global-inherit-color: var(--white-main);
+  --global-inherit-bg: var(--grey-800);
+  --global-inherit-bg-hovered: var(--grey-700);
+  --global-default-color: var(--grey-800);
+  --global-default-bg: var(--grey-300);
+  --global-default-bg-hovered: var(--grey-400);
+  --components-divider: rgba(145,158,171,0.1);
+  --components-backdrop: rgba(22,28,36,0.8);
+  --components-paper-outlined: var(--grey-16);
+  --components-paper-bg-blur: rgba(255,255,255,0.9);
+  --components-button-outlined: var(--grey-32);
+  --components-tooltip-color: var(--white-main);
+  --components-tooltip-bg: var(--grey-800);
+  --components-textfield-filled: var(--grey-8);
+  --components-textfield-underline: var(--grey-32);
+  --components-textfield-outline: var(--grey-32);
+  --lighter-darker-primary: var(--primary-lighter);
+  --lighter-darker-secondary: var(--secondary-lighter);
+  --lighter-darker-info: var(--info-lighter);
+  --lighter-darker-success: var(--success-lighter);
+  --lighter-darker-warning: var(--warning-lighter);
+  --lighter-darker-error: var(--error-lighter);
+  --main-light-primary: var(--primary-main);
+  --main-light-secondary: var(--secondary-main);
+  --main-light-info: var(--info-main);
+  --main-light-success: var(--success-main);
+  --main-light-warning: var(--warning-main);
+  --main-light-error: var(--error-main);
+  --dark-light-primary: var(--primary-dark);
+  --dark-light-secondary: var(--secondary-dark);
+  --dark-light-info: var(--info-dark);
+  --dark-light-success: var(--success-dark);
+  --dark-light-warning: var(--warning-dark);
+  --dark-light-error: var(--error-dark);
+  --darker-lighter-primary: var(--primary-darker);
+  --darker-lighter-secondary: var(--secondary-darker);
+  --darker-lighter-info: var(--info-darker);
+  --darker-lighter-success: var(--success-darker);
+  --darker-lighter-warning: var(--warning-darker);
+  --darker-lighter-error: var(--error-darker);
+  --docs-layout-content-bg: var(--grey-100);
+  --docs-layout-header-bg: var(--white-main);
+  --docs-wrap-radius: var(--radius-2);
+  --docs-wrap-spacing: var(--spacing-5);
+  --docs-components-p: var(--spacing-5);
+  --docs-components-radius: var(--radius-3);
+  --docs-components-color: #7b61ff;
+  --docs-section-bg: var(--grey-900);
+  --docs-section-radius: var(--radius-5);
+
+  /* 3. SPACING — [Core] Spacing (27), unitless, 8px base */
+  --spacing-0-25: 2;
+  --spacing-0-5: 4;
+  --spacing-0-75: 6;
+  --spacing-1: 8;
+  --spacing-1-25: 10;
+  --spacing-1-5: 12;
+  --spacing-1-75: 14;  /* Figma: 12 — corrected */
+  --spacing-2: 16;
+  --spacing-2-5: 20;
+  --spacing-3: 24;
+  --spacing-4: 32;
+  --spacing-5: 40;
+  --spacing-6: 48;
+  --spacing-7: 56;
+  --spacing-8: 64;
+  --spacing-9: 72;
+  --spacing-10: 80;
+  --spacing-11: 88;
+  --spacing-12: 96;
+  --spacing-13: 104;
+  --spacing-14: 112;
+  --spacing-15: 120;
+  --spacing-16: 128;
+  --spacing-17: 136;
+  --spacing-18: 144;
+  --spacing-19: 152;
+  --spacing-20: 160;
+
+  /* 4. RADIUS — [Core] Radius (16), unitless */
+  --radius-0-5: 4;
+  --radius-0-75: 6;
+  --radius-1: 8;
+  --radius-1-25: 10;
+  --radius-1-5: 12;
+  --radius-1-75: 14;
+  --radius-2: 16;
+  --radius-3: 24;
+  --radius-4: 32;
+  --radius-5: 40;
+  --radius-6: 48;
+  --radius-7: 56;
+  --radius-8: 64;
+  --radius-9: 72;
+  --radius-10: 80;
+  --radius-50: 500;
+
+  /* 5. TYPOGRAPHY — text styles (Public Sans). _docs/* Barlow styles are Figma annotation only */
+  --font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* desktop/* */
+  --text-h1-size: 64px; --text-h1-line: 80px; --text-h1-weight: 800;
+  --text-h1: 800 64px/80px var(--font-family);
+  --text-h2-size: 48px; --text-h2-line: 64px; --text-h2-weight: 800;
+  --text-h2: 800 48px/64px var(--font-family);
+  --text-h3-size: 32px; --text-h3-line: 48px; --text-h3-weight: 700;
+  --text-h3: 700 32px/48px var(--font-family);
+  --text-h4-size: 24px; --text-h4-line: 36px; --text-h4-weight: 700;
+  --text-h4: 700 24px/36px var(--font-family);
+  --text-h5-size: 20px; --text-h5-line: 30px; --text-h5-weight: 700;
+  --text-h5: 700 20px/30px var(--font-family);
+  --text-h6-size: 18px; --text-h6-line: 28px; --text-h6-weight: 700;
+  --text-h6: 700 18px/28px var(--font-family);
+  --text-subtitle1-size: 16px; --text-subtitle1-line: 24px; --text-subtitle1-weight: 600;
+  --text-subtitle1: 600 16px/24px var(--font-family);
+  --text-subtitle2-size: 14px; --text-subtitle2-line: 22px; --text-subtitle2-weight: 600;
+  --text-subtitle2: 600 14px/22px var(--font-family);
+  --text-body1-size: 16px; --text-body1-line: 24px; --text-body1-weight: 400;
+  --text-body1: 400 16px/24px var(--font-family);
+  --text-body2-size: 14px; --text-body2-line: 22px; --text-body2-weight: 400;
+  --text-body2: 400 14px/22px var(--font-family);
+  --text-caption-size: 12px; --text-caption-line: 18px; --text-caption-weight: 400;
+  --text-caption: 400 12px/18px var(--font-family);
+  --text-overline-size: 12px; --text-overline-line: 18px; --text-overline-weight: 700;
+  --text-overline: 700 12px/18px var(--font-family);
+
+  /* mobile/* */
+  --text-mobile-h1-size: 40px; --text-mobile-h1-line: 50px; --text-mobile-h1-weight: 800;
+  --text-mobile-h1: 800 40px/50px var(--font-family);
+  --text-mobile-h2-size: 32px; --text-mobile-h2-line: 42px; --text-mobile-h2-weight: 800;
+  --text-mobile-h2: 800 32px/42px var(--font-family);
+  --text-mobile-h3-size: 24px; --text-mobile-h3-line: 36px; --text-mobile-h3-weight: 700;
+  --text-mobile-h3: 700 24px/36px var(--font-family);
+  --text-mobile-h4-size: 20px; --text-mobile-h4-line: 30px; --text-mobile-h4-weight: 700;
+  --text-mobile-h4: 700 20px/30px var(--font-family);
+  --text-mobile-h5-size: 18px; --text-mobile-h5-line: 27px; --text-mobile-h5-weight: 700;
+  --text-mobile-h5: 700 18px/27px var(--font-family);
+  --text-mobile-h6-size: 17px; --text-mobile-h6-line: 26px; --text-mobile-h6-weight: 700;
+  --text-mobile-h6: 700 17px/26px var(--font-family);
+
+  /* components/* */
+  --text-button-small-size: 13px; --text-button-small-line: 22px; --text-button-small-weight: 700;
+  --text-button-small: 700 13px/22px var(--font-family);
+  --text-button-medium-size: 14px; --text-button-medium-line: 24px; --text-button-medium-weight: 700;
+  --text-button-medium: 700 14px/24px var(--font-family);
+  --text-button-large-size: 15px; --text-button-large-line: 26px; --text-button-large-weight: 700;
+  --text-button-large: 700 15px/26px var(--font-family);
+  --text-label-text-size: 12px; --text-label-text-line: 20px; --text-label-text-weight: 700;
+  --text-label-text: 700 12px/20px var(--font-family);
+  --text-avatar-group-size: 12px; --text-avatar-group-line: 18px; --text-avatar-group-weight: 500;
+  --text-avatar-group: 500 12px/18px var(--font-family);
+  --text-carousel-text-size: 20px; --text-carousel-text-line: 36px; --text-carousel-text-weight: 400;
+  --text-carousel-text: 400 20px/36px var(--font-family);
+  --text-settings-label-size: 12px; --text-settings-label-line: 18px; --text-settings-label-weight: 600;
+  --text-settings-label: 600 12px/18px var(--font-family);
+  --text-chart-legend-size: 13px; --text-chart-legend-line: 22px; --text-chart-legend-weight: 500;
+  --text-chart-legend: 500 13px/22px var(--font-family);
+  --text-chip-label-size: 13px; --text-chip-label-line: 18px; --text-chip-label-weight: 500;
+  --text-chip-label: 500 13px/18px var(--font-family);
+  --text-table-head-size: 14px; --text-table-head-line: 24px; --text-table-head-weight: 600;
+  --text-table-head: 600 14px/24px var(--font-family);
+  --text-input-label-size: 12px; --text-input-label-line: 12px; --text-input-label-weight: 600;
+  --text-input-label: 600 12px/12px var(--font-family);
+  --text-nav-subheader-size: 11px; --text-nav-subheader-line: 18px; --text-nav-subheader-weight: 700;
+  --text-nav-subheader: 700 11px/18px var(--font-family);
+  --text-nav-item-default-size: 14px; --text-nav-item-default-line: 22px; --text-nav-item-default-weight: 500;
+  --text-nav-item-default: 500 14px/22px var(--font-family);
+  --text-nav-item-active-size: 14px; --text-nav-item-active-line: 22px; --text-nav-item-active-weight: 600;
+  --text-nav-item-active: 600 14px/22px var(--font-family);
+  --text-nav-item-mini-default-size: 10px; --text-nav-item-mini-default-line: 16px; --text-nav-item-mini-default-weight: 500;
+  --text-nav-item-mini-default: 500 10px/16px var(--font-family);
+  --text-nav-item-mini-active-size: 10px; --text-nav-item-mini-active-line: 16px; --text-nav-item-mini-active-weight: 600;
+  --text-nav-item-mini-active: 600 10px/16px var(--font-family);
+
+  /* 6. EFFECTS — effect styles (23) + gradient paint styles (12) */
+  --shadow-z1: 0px 1px 2px 0px var(--grey-16);
+  --shadow-z4: 0px 4px 8px 0px var(--grey-16);
+  --shadow-z8: 0px 8px 16px 0px var(--grey-16);
+  --shadow-z12: 0px 12px 24px -4px var(--grey-16);
+  --shadow-z16: 0px 16px 32px -4px var(--grey-16);
+  --shadow-z20: 0px 20px 40px -4px var(--grey-16);
+  --shadow-z24: 0px 24px 48px 0px var(--grey-16);
+  --shadow-card: 0px 0px 2px 0px var(--grey-20), 0px 12px 24px -4px var(--grey-12);
+  --shadow-dialog: -40px 40px 80px -8px var(--black-24);
+  --shadow-dropdown: 0px 0px 2px 0px var(--grey-24), -20px 20px 40px -4px var(--grey-24);
+  --shadow-drawer-left: 40px 40px 80px -8px var(--grey-24);
+  --shadow-drawer-right: -40px 40px 80px -8px var(--grey-24);
+  --shadow-primary: 0px 8px 16px 0px var(--primary-24);
+  --shadow-secondary: 0px 8px 16px 0px var(--secondary-24);
+  --shadow-info: 0px 8px 16px 0px var(--info-24);
+  --shadow-success: 0px 8px 16px 0px var(--success-24);
+  --shadow-warning: 0px 8px 16px 0px var(--warning-24);
+  --shadow-error: 0px 8px 16px 0px var(--error-24);
+  --shadow-none: none;
+  --shadow-setting-option: -24px 8px 24px -4px var(--grey-8);
+  --shadow-pricing-card: -40px 40px 80px 0px var(--grey-16);
+  --shadow-images: -80px 80px 80px 0px rgba(145,158,171,0.4);
+  --blur-paper: 40px;  /* background-blur radius; use backdrop-filter: blur(calc(var(--blur-paper) / 2)) to match Figma */
+  --gradient-primary-main: linear-gradient(to bottom right, var(--primary-light) 0%, var(--primary-main) 100%);
+  --gradient-primary-bold: linear-gradient(to bottom right, var(--primary-main) 0%, var(--primary-dark) 100%);
+  --gradient-secondary-main: linear-gradient(to bottom right, var(--secondary-light) 0%, var(--secondary-main) 100%);
+  --gradient-secondary-bold: linear-gradient(to bottom right, var(--secondary-main) 0%, var(--secondary-dark) 100%);
+  --gradient-info-main: linear-gradient(to bottom right, var(--info-light) 0%, var(--info-main) 100%);
+  --gradient-info-bold: linear-gradient(to bottom right, var(--info-main) 0%, var(--info-dark) 100%);
+  --gradient-success-main: linear-gradient(to bottom right, var(--success-light) 0%, var(--success-main) 100%);
+  --gradient-success-bold: linear-gradient(to bottom right, var(--success-main) 0%, var(--success-dark) 100%);
+  --gradient-warning-main: linear-gradient(to bottom right, var(--warning-light) 0%, var(--warning-main) 100%);
+  --gradient-warning-bold: linear-gradient(to bottom right, var(--warning-main) 0%, var(--warning-dark) 100%);
+  --gradient-error-main: linear-gradient(to bottom right, var(--error-light) 0%, var(--error-main) 100%);
+  --gradient-error-bold: linear-gradient(to bottom right, var(--error-main) 0%, var(--error-dark) 100%);
+
+  /* 7. PX-READY ALIASES — use these in inline styles / new CSS */
+  --space-0-25: calc(var(--spacing-0-25) * 1px);
+  --space-0-5: calc(var(--spacing-0-5) * 1px);
+  --space-0-75: calc(var(--spacing-0-75) * 1px);
+  --space-1: calc(var(--spacing-1) * 1px);
+  --space-1-25: calc(var(--spacing-1-25) * 1px);
+  --space-1-5: calc(var(--spacing-1-5) * 1px);
+  --space-1-75: calc(var(--spacing-1-75) * 1px);
+  --space-2: calc(var(--spacing-2) * 1px);
+  --space-2-5: calc(var(--spacing-2-5) * 1px);
+  --space-3: calc(var(--spacing-3) * 1px);
+  --space-4: calc(var(--spacing-4) * 1px);
+  --space-5: calc(var(--spacing-5) * 1px);
+  --space-6: calc(var(--spacing-6) * 1px);
+  --space-7: calc(var(--spacing-7) * 1px);
+  --space-8: calc(var(--spacing-8) * 1px);
+  --space-9: calc(var(--spacing-9) * 1px);
+  --space-10: calc(var(--spacing-10) * 1px);
+  --space-11: calc(var(--spacing-11) * 1px);
+  --space-12: calc(var(--spacing-12) * 1px);
+  --space-13: calc(var(--spacing-13) * 1px);
+  --space-14: calc(var(--spacing-14) * 1px);
+  --space-15: calc(var(--spacing-15) * 1px);
+  --space-16: calc(var(--spacing-16) * 1px);
+  --space-17: calc(var(--spacing-17) * 1px);
+  --space-18: calc(var(--spacing-18) * 1px);
+  --space-19: calc(var(--spacing-19) * 1px);
+  --space-20: calc(var(--spacing-20) * 1px);
+  --rounded-0-5: calc(var(--radius-0-5) * 1px);
+  --rounded-0-75: calc(var(--radius-0-75) * 1px);
+  --rounded-1: calc(var(--radius-1) * 1px);
+  --rounded-1-25: calc(var(--radius-1-25) * 1px);
+  --rounded-1-5: calc(var(--radius-1-5) * 1px);
+  --rounded-1-75: calc(var(--radius-1-75) * 1px);
+  --rounded-2: calc(var(--radius-2) * 1px);
+  --rounded-3: calc(var(--radius-3) * 1px);
+  --rounded-4: calc(var(--radius-4) * 1px);
+  --rounded-5: calc(var(--radius-5) * 1px);
+  --rounded-6: calc(var(--radius-6) * 1px);
+  --rounded-7: calc(var(--radius-7) * 1px);
+  --rounded-8: calc(var(--radius-8) * 1px);
+  --rounded-9: calc(var(--radius-9) * 1px);
+  --rounded-10: calc(var(--radius-10) * 1px);
+  --rounded-50: calc(var(--radius-50) * 1px);
+}
+
+/* 8. COMPONENT SIZING — [Core] Sizings (220), unitless */
+:root {
+
+  /* fab */
+  --fab-icon: 24;
+  --fab-radius: var(--radius-50);
+  --fab-spacing: var(--spacing-1);
+  --fab-min-width: 40;
+  --fab-circular-small-size: 40;
+  --fab-circular-medium-size: 48;
+  --fab-circular-large-size: 56;
+  --fab-extended-small-px: 8;
+  --fab-extended-small-height: 34;
+  --fab-extended-medium-px: 16;
+  --fab-extended-medium-height: 40;
+  --fab-extended-large-px: 16;
+  --fab-extended-large-height: 48;
+
+  /* tabs */
+  --tabs-item-px: 16;
+  --tabs-item-spacing: var(--spacing-1);
+  --tabs-item-min-width: 48;
+  --tabs-item-min-height: 48;
+  --tabs-list-spacing: var(--spacing-5);
+  --tabs-mobile-list-spacing: var(--spacing-3);
+
+  /* alert */
+  --alert-pl: 16;
+  --alert-pr: 8;
+  --alert-py: 6;
+  --alert-icon: 24;
+  --alert-radius: var(--radius-1);
+  --alert-spacing: var(--spacing-1-5);
+
+  /* radio */
+  --radio-p: 8;
+  --radio-small-icon: 24;
+  --radio-medium-icon: 32;
+
+  /* label */
+  --label-px: 6;
+
+  /* chip */
+  --chip-radius: var(--radius-1);
+  --chip-spacing: -2;
+  --chip-close-icon: 20;
+
+  /* label */
+  --label-icon: 16;
+  --label-radius: var(--radius-0-75);
+  --label-height: 24;
+
+  /* chip */
+  --chip-small-px: 3;
+  --chip-small-icon: 18;
+  --chip-small-height: 24;
+
+  /* label */
+  --label-spacing: var(--spacing-0-75);
+
+  /* chip */
+  --chip-small-spacing: 5;
+  --chip-medium-px: 4;
+  --chip-medium-icon: 24;
+  --chip-medium-height: 32;
+  --chip-medium-spacing: 8;
+
+  /* label */
+  --label-min-width: 24;
+
+  /* card */
+  --card-radius: var(--radius-2);
+  --card-content-p: var(--spacing-3);
+  --card-header-pl: var(--spacing-3);
+  --card-header-pr: var(--spacing-2);
+  --card-header-py: var(--spacing-3);
+  --card-header-spacing: var(--spacing-2);
+
+  /* rating */
+  --rating-spacing: var(--spacing-1);
+  --rating-small-icon: 20;
+  --rating-medium-icon: 24;
+  --rating-large-icon: 28;
+
+  /* button */
+  --button-radius: var(--radius-1);
+  --button-spacing: var(--spacing-1);
+  --button-min-width: 64;
+
+  /* dialog */
+  --dialog-radius: var(--radius-2);
+
+  /* button */
+  --button-small-px: 8;
+
+  /* dialog */
+  --dialog-header-pl: 24;
+  --dialog-content-px: var(--spacing-3);
+  --dialog-header-pr: 12;
+
+  /* button */
+  --button-small-icon: 18;
+
+  /* dialog */
+  --dialog-header-py: 24;
+
+  /* button */
+  --button-small-height: 40;
+  --button-medium-px: 12;
+
+  /* dialog */
+  --dialog-header-spacing: var(--spacing-2);
+  --dialog-action-px: var(--spacing-3);
+  --dialog-action-py: var(--spacing-3);
+
+  /* button */
+  --button-medium-icon: 20;
+
+  /* dialog */
+  --dialog-action-spacing: var(--spacing-1-5);
+
+  /* button */
+  --button-medium-height: 48;
+
+  /* switch */
+  --switch-small-spacing: 7;
+  --switch-medium-spacing: 9;
+
+  /* button */
+  --button-large-px: 16;
+  --button-large-icon: 24;
+  --button-large-height: 56;
+  --button-text-small-px: 4;
+
+  /* menu */
+  --menu-item-px: 8;
+
+  /* button */
+  --button-text-medium-px: 8;
+
+  /* menu */
+  --menu-item-py: 6;
+  --menu-item-spacing: var(--spacing-1);
+  --menu-list-p: 4;
+  --menu-list-spacing: var(--spacing-0-5);
+
+  /* avatar */
+  --avatar-rounded-radius: var(--radius-1-5);
+
+  /* button */
+  --button-text-large-px: 10;
+
+  /* avatar */
+  --avatar-group-small-spacing: -4;
+  --avatar-group-medium-spacing: -6;
+
+  /* badge */
+  --badge-dot-size: 10;
+
+  /* avatar */
+  --avatar-group-large-spacing: -10;
+
+  /* badge */
+  --badge-standard-px: 6;
+  --badge-standard-size: 32;
+  --badge-status-small-size: 8;
+  --badge-status-medium-size: 10;
+  --badge-status-large-size: 12;
+
+  /* tooltip */
+  --tooltip-py: 3;
+  --tooltip-px: 6;
+
+  /* textarea */
+  --textarea-min-height: 98;
+  --textarea-outlined-px: 14;
+  --textarea-outlined-py: 16;
+  --textarea-filled-spacing: var(--spacing-0-75);
+  --textarea-filled-px: 12;
+  --textarea-filled-py: 16;
+  --textarea-filled-has-value-py: 10;
+  --textarea-standard-spacing: var(--spacing-1);
+  --textarea-standard-pr: 12;
+  --textarea-standard-pt: 20;
+  --textarea-standard-has-value-pt: 3;
+
+  /* snackbar */
+  --snackbar-pl: 4;
+  --snackbar-pr: 8;
+  --snackbar-py: 4;
+  --snackbar-spacing: var(--spacing-1-5);
+
+  /* list item */
+  --list-item-px: 8;
+  --list-item-py: 8;
+  --list-item-spacing: var(--spacing-2);
+
+  /* checkbox */
+  --checkbox-p: 8;
+  --checkbox-small-icon: 24;
+  --checkbox-medium-icon: 32;
+
+  /* textfield */
+  --textfield-select-arrow-mr: 10;
+  --textfield-select-arrow-size: 20;
+  --textfield-start-adornment-mr: 8;
+  --textfield-small-height: 45;
+  --textfield-medium-height: 53;
+  --textfield-filled-pl: 12;
+  --textfield-filled-pr: 10;
+  --textfield-filled-radius: var(--radius-1);
+  --textfield-outlined-px: 14;
+  --textfield-outlined-radius: var(--radius-1);
+  --textfield-outlined-small-height: 40;
+  --textfield-outlined-medium-height: 54;
+
+  /* progress */
+  --progress-linear-radius: var(--radius-50);
+
+  /* textfield */
+  --textfield-standard-input-pb: 4;
+
+  /* progress */
+  --progress-linear-spacing: var(--spacing-1);
+
+  /* textfield */
+  --textfield-standard-small-height: 42;
+
+  /* progress */
+  --progress-linear-height: 4;
+  --progress-circular-size: 44;
+
+  /* textfield */
+  --textfield-standard-medium-height: 45;
+
+  /* pagination */
+  --pagination-circular-radius: var(--radius-50);
+
+  /* textfield */
+  --textfield-standard-input-small-pt: 1;
+
+  /* pagination */
+  --pagination-rounded-radius: var(--radius-1);
+  --pagination-small-size: 26;
+  --pagination-small-spacing: var(--spacing-2);
+  --pagination-medium-size: 32;
+  --pagination-medium-spacing: var(--spacing-0-75);
+  --pagination-large-size: 40;
+  --pagination-large-spacing: var(--spacing-0-75);
+
+  /* textfield */
+  --textfield-standard-input-medium-pt: 3;
+
+  /* icon button */
+  --icon-button-radius: var(--radius-50);
+  --icon-button-extra-small-icon: 18;
+  --icon-button-extra-small-size: 28;
+  --icon-button-small-icon: 24;
+  --icon-button-small-size: 40;
+  --icon-button-medium-icon: 32;
+  --icon-button-medium-size: 48;
+  --icon-button-large-icon: 40;
+  --icon-button-large-size: 56;
+
+  /* button group */
+  --button-group-radius: var(--radius-1);
+  --button-group-small-spacing: var(--spacing-1-5);
+  --button-group-medium-spacing: var(--spacing-2);
+  --button-group-large-spacing: var(--spacing-2-5);
+  --button-group-vertical-small-px: 12;
+  --button-group-vertical-medium-px: 16;
+  --button-group-vertical-large-px: 20;
+  --button-group-horizontal-small-px: 12;
+  --button-group-horizontal-medium-px: 16;
+  --button-group-horizontal-large-px: 20;
+
+  /* toggle button */
+  --toggle-button-radius: var(--radius-1);
+  --toggle-button-spacing: var(--spacing-1);
+  --toggle-button-standalone-small-p: var(--spacing-1);
+  --toggle-button-standalone-small-size: 36;
+  --toggle-button-standalone-small-icon: 20;
+  --toggle-button-standalone-medium-p: var(--spacing-1-5);
+  --toggle-button-standalone-medium-size: 48;
+  --toggle-button-standalone-medium-icon: 24;
+  --toggle-button-standalone-large-p: var(--spacing-2);
+  --toggle-button-standalone-large-size: 56;
+  --toggle-button-standalone-large-icon: 24;
+  --toggle-button-group-p: 4;
+  --toggle-button-group-spacing: var(--spacing-0-5);
+
+  /* form helper text */
+  --form-helper-text-pl: 12;
+  --form-helper-text-pt: 8;
+  --form-helper-text-icon: 16;
+  --form-helper-text-spacing: var(--spacing-0-5);
+
+  /* [layout]/nav */
+  --layout-nav-vertical-witdh: 280;
+  --layout-nav-vertical-spacing: var(--spacing-0-5);
+  --layout-nav-vertical-item-root-min-height: 44;
+  --layout-nav-vertical-item-sub-min-height: 36;
+  --layout-nav-vertical-item-with-caption-height: 48;
+  --layout-nav-horizontal-height: 64;
+  --layout-nav-horizontal-spacing: var(--spacing-0-75);
+  --layout-nav-horizontal-item-root-height: 32;
+  --layout-nav-horizontal-item-sub-height: 36;
+  --layout-nav-mini-px: var(--spacing-0-75);
+  --layout-nav-mini-width: 88;
+  --layout-nav-mini-spacing: var(--spacing-0-5);
+  --layout-nav-mini-item-root-height: 54;
+  --layout-nav-mini-item-sub-height: 36;
+
+  /* [layout]/header */
+  --layout-header-dashboard-height: 80;
+  --layout-header-dashboard-horizontal-height: 64;
+  --layout-header-main-height: 80;
+  --layout-header-mobile-dashboard-height: 64;
+  --layout-header-mobile-main-height: 64;
+
+  /* [layout]/container */
+  --layout-container-vertical-px: var(--spacing-5);
+  --layout-container-vertical-py: var(--spacing-11);
+  --layout-container-vertical-width: 1160;
+  --layout-container-horizontal-px: 144;
+  --layout-container-horizontal-pt: 168;
+  --layout-container-horizontal-pb: 80;
+  --layout-container-horizontal-width: 1440;
+  --layout-container-mini-px: var(--spacing-5);
+  --layout-container-mini-py: var(--spacing-11);
+  --layout-container-mini-width: 1352;
+  --layout-container-main-px: 144;
+  --layout-container-main-pt: var(--spacing-5);
+  --layout-container-mobile-px: var(--spacing-2);
+  --layout-container-main-pb: var(--spacing-10);
+  --layout-container-mobile-pt: var(--spacing-1);
+  --layout-container-mobile-pb: var(--spacing-5);
+  --layout-container-mobile-width: 343;
+}
+
+/* DARK MODE — [Themes] Dark */
+:root[data-theme="dark"], [data-theme="dark"], .dark {
+  --text-primary: var(--white-main);
+  --text-secondary: var(--grey-500);
+  --text-disabled: var(--grey-600);
+  --action-active: var(--grey-500);
+  --background-default: var(--grey-900);
+  --background-paper: var(--grey-800);
+  --background-neutral: var(--grey-12);
+  --global-inherit-color: var(--grey-800);
+  --global-inherit-bg: var(--white-main);
+  --global-inherit-bg-hovered: var(--grey-400);
+  --components-divider: rgba(145,158,171,0.2);
+  --components-paper-bg-blur: rgba(33,43,54,0.9);
+  --components-tooltip-bg: var(--grey-700);
+  --components-textfield-outline: var(--grey-20);
+  --lighter-darker-primary: var(--primary-darker);
+  --lighter-darker-secondary: var(--secondary-darker);
+  --lighter-darker-info: var(--info-darker);
+  --lighter-darker-success: var(--success-darker);
+  --lighter-darker-warning: var(--warning-darker);
+  --lighter-darker-error: var(--error-darker);
+  --main-light-primary: var(--primary-light);
+  --main-light-secondary: var(--secondary-light);
+  --main-light-info: var(--info-light);
+  --main-light-success: var(--success-light);
+  --main-light-warning: var(--warning-light);
+  --main-light-error: var(--error-light);
+  --dark-light-primary: var(--primary-light);
+  --dark-light-secondary: var(--secondary-light);
+  --dark-light-info: var(--info-light);
+  --dark-light-success: var(--success-light);
+  --dark-light-warning: var(--warning-light);
+  --dark-light-error: var(--error-light);
+  --darker-lighter-primary: var(--primary-lighter);
+  --darker-lighter-secondary: var(--secondary-lighter);
+  --darker-lighter-info: var(--info-lighter);
+  --darker-lighter-success: var(--success-lighter);
+  --darker-lighter-warning: var(--warning-lighter);
+  --darker-lighter-error: var(--error-lighter);
+  --docs-layout-content-bg: var(--grey-900);
+  --docs-layout-header-bg: var(--grey-8);
+}
+
+/* 9. LEGACY — not in the current Figma variables, but referenced by the prototype /
+   component library. Kept so nothing breaks; remove once the library is regenerated. */
+:root {
+  --gray-900: rgb(30,30,30);
+  --slate-100: rgb(243,243,243);
+  --slate-1000: rgb(36,36,36);
+  --white-1000: rgb(255,255,255);
+  --icon-default-default: var(--gray-900);
+  --icon-neutral-on-neutral: var(--slate-100);
+  --icon-button-small-p: 8;
+  --tab-icon: 24;
+  --docs-block-radius: 24;
+  --spacing-5xs: 0;
+  --spacing-sm: 8;
+  --spacing-md: 12;
+  --font-body: var(--font-family);
+  --font-display: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-alt: "Be Vietnam", "Public Sans", sans-serif;
+  --radius-xs: var(--rounded-0-5);
+  --radius-sm: var(--rounded-0-75);
+  --radius-md: var(--rounded-1);
+  --radius-lg: var(--rounded-1-5);
+  --radius-xl: var(--rounded-2);
+  --radius-round: var(--rounded-50);
+}
+:root[data-theme="dark"], [data-theme="dark"], .dark {
+  --icon-default-default: var(--white-1000);
+  --icon-neutral-on-neutral: var(--slate-1000);
+}
+
+/* TEXT STYLE CLASSES */
+.text-h1 { font: var(--text-h1); letter-spacing: 0; }
+.text-h2 { font: var(--text-h2); letter-spacing: 0; }
+.text-h3 { font: var(--text-h3); letter-spacing: 0; }
+.text-h4 { font: var(--text-h4); letter-spacing: 0; }
+.text-h5 { font: var(--text-h5); letter-spacing: 0; }
+.text-h6 { font: var(--text-h6); letter-spacing: 0; }
+.text-subtitle1 { font: var(--text-subtitle1); letter-spacing: 0; }
+.text-subtitle2 { font: var(--text-subtitle2); letter-spacing: 0; }
+.text-body1 { font: var(--text-body1); letter-spacing: 0; }
+.text-body2 { font: var(--text-body2); letter-spacing: 0; }
+.text-caption { font: var(--text-caption); letter-spacing: 0; }
+.text-overline { font: var(--text-overline); letter-spacing: 0; text-transform: uppercase; }
+.text-mobile-h1 { font: var(--text-mobile-h1); letter-spacing: 0; }
+.text-mobile-h2 { font: var(--text-mobile-h2); letter-spacing: 0; }
+.text-mobile-h3 { font: var(--text-mobile-h3); letter-spacing: 0; }
+.text-mobile-h4 { font: var(--text-mobile-h4); letter-spacing: 0; }
+.text-mobile-h5 { font: var(--text-mobile-h5); letter-spacing: 0; }
+.text-mobile-h6 { font: var(--text-mobile-h6); letter-spacing: 0; }
+.text-button-small { font: var(--text-button-small); letter-spacing: 0; }
+.text-button-medium { font: var(--text-button-medium); letter-spacing: 0; }
+.text-button-large { font: var(--text-button-large); letter-spacing: 0; }
+.text-label-text { font: var(--text-label-text); letter-spacing: 0; }
+.text-avatar-group { font: var(--text-avatar-group); letter-spacing: 0; }
+.text-carousel-text { font: var(--text-carousel-text); letter-spacing: 0; }
+.text-settings-label { font: var(--text-settings-label); letter-spacing: 0; }
+.text-chart-legend { font: var(--text-chart-legend); letter-spacing: 0; }
+.text-chip-label { font: var(--text-chip-label); letter-spacing: 0; }
+.text-table-head { font: var(--text-table-head); letter-spacing: 0; }
+.text-input-label { font: var(--text-input-label); letter-spacing: 0; }
+.text-nav-subheader { font: var(--text-nav-subheader); letter-spacing: 0; text-transform: uppercase; }
+.text-nav-item-default { font: var(--text-nav-item-default); letter-spacing: 0; }
+.text-nav-item-active { font: var(--text-nav-item-active); letter-spacing: 0; }
+.text-nav-item-mini-default { font: var(--text-nav-item-mini-default); letter-spacing: 0; }
+.text-nav-item-mini-active { font: var(--text-nav-item-mini-active); letter-spacing: 0; }
+
+/* 10. PROTOTYPE TOKENS — not in Figma yet. Add them there to re-sync. */
+:root {
+  --focus-ring-width: 3px;
+  --focus-ring-color: var(--primary-darker);
+  --target-min: 44px;
+  --content-width: 390px;
+  --thumb-size: 56px;
+  --line-h1: 48px;
+  --z-bar: 10;
+  --duration-short: 150ms;
+}
+
+/* Contrast fix, light mode: Figma's main green and red are below WCAG AA 4.5:1 for text.
+   Change them in Figma, then delete this block. */
+:root:not([data-theme="dark"]) {
+  --primary-main: var(--primary-dark);
+  --error-main: var(--error-dark);
+}

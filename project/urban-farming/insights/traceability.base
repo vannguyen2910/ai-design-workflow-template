@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.inFolder("insights")
+    - '!file.inFolder("insights/_templates")'
+    - type == "insight"
+views:
+  - type: table
+    name: "Insights"
+    order:
+      - file.name
+      - title
+      - area
+      - severity
+      - resolution
+      - links
+  - type: table
+    name: "Most serious first"
+    filters:
+      and:
+        - severity != ""
+    order:
+      - file.name
+      - title
+      - severity
+      - resolution
+      - links

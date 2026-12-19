@@ -1,0 +1,60 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="300" height="300" fill="white"/>
+
+  <!-- Kitchen counter -->
+  <rect x="40" y="210" width="220" height="50" rx="6" fill="#A8C9BB"/>
+  <rect x="40" y="206" width="220" height="12" rx="4" fill="#7BAEC2"/>
+
+  <!-- Cutting board -->
+  <rect x="80" y="188" width="80" height="24" rx="4" fill="#D4B896"/>
+  <!-- Chopped veggies on board -->
+  <circle cx="98" cy="200" r="5" fill="#E87070"/>
+  <circle cx="110" cy="198" r="4" fill="#E87070"/>
+  <rect x="118" y="196" width="6" height="8" rx="2" fill="#6AAF7E"/>
+  <rect x="128" y="197" width="6" height="7" rx="2" fill="#6AAF7E"/>
+  <ellipse cx="143" cy="200" rx="8" ry="5" fill="#F5D06A" opacity="0.8"/>
+  <!-- Knife -->
+  <rect x="86" y="183" width="3" height="20" rx="1" fill="#C0C0C0"/>
+  <rect x="84" y="183" width="7" height="6" rx="1" fill="#7A6A5A"/>
+
+  <!-- Pan on stove -->
+  <ellipse cx="195" cy="195" rx="32" ry="14" fill="#888"/>
+  <ellipse cx="195" cy="192" rx="30" ry="12" fill="#555"/>
+  <path d="M225 192 L242 188" stroke="#888" stroke-width="6" stroke-linecap="round"/>
+  <!-- Steam -->
+  <path d="M182 178 Q178 170 182 162" stroke="#C8DDD4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M194 175 Q190 166 194 158" stroke="#C8DDD4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M206 178 Q202 170 206 162" stroke="#C8DDD4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Person cooking -->
+  <circle cx="130" cy="148" r="22" fill="#F5C9A0"/>
+  <ellipse cx="130" cy="130" rx="22" ry="10" fill="#3B2A1A"/>
+  <ellipse cx="124" cy="148" rx="4" ry="4.5" fill="#3B2A1A"/>
+  <ellipse cx="136" cy="148" rx="4" ry="4.5" fill="#3B2A1A"/>
+  <path d="M125 158 Q130 163 135 158" stroke="#3B2A1A" stroke-width="2" stroke-linecap="round"/>
+  <!-- Body / apron -->
+  <rect x="112" y="170" width="36" height="36" rx="8" fill="#4A7C6F"/>
+  <rect x="120" y="170" width="20" height="8" rx="3" fill="#3D6B5F"/>
+  <!-- Arms -->
+  <path d="M112 180 Q96 185 90 195" stroke="#F5C9A0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M148 180 Q162 185 168 192" stroke="#F5C9A0" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Floating hearts / positive signals -->
+  <path d="M220 120 C220 116 224 114 228 118 C232 114 236 116 236 120 C236 124 228 130 228 130 C228 130 220 124 220 120Z" fill="#E87070" opacity="0.8"/>
+  <path d="M240 96 C240 93 243 92 246 95 C249 92 252 93 252 96 C252 99 246 103 246 103 C246 103 240 99 240 96Z" fill="#E87070" opacity="0.6"/>
+
+  <!-- Phone with share icon (top left) -->
+  <rect x="48" y="90" width="44" height="68" rx="7" fill="#2C2C2C"/>
+  <rect x="52" y="96" width="36" height="52" rx="4" fill="#7FB5A4"/>
+  <!-- Photo on phone screen -->
+  <rect x="54" y="98" width="32" height="24" rx="2" fill="#A8C9BB"/>
+  <circle cx="66" cy="108" r="6" fill="#6AAF7E"/>
+  <path d="M54 118 L62 112 L70 116 L78 108 L86 118 Z" fill="#4A7C6F" opacity="0.6"/>
+  <!-- Share arrow -->
+  <circle cx="70" cy="136" r="10" fill="#4A7C6F"/>
+  <path d="M66 136 L74 136 M71 133 L74 136 L71 139" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Circular arrow (habit loop) bottom right -->
+  <path d="M240 248 A22 22 0 1 1 262 260" stroke="#4A7C6F" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <polygon points="262,260 272,256 268,268" fill="#4A7C6F"/>
+</svg>
