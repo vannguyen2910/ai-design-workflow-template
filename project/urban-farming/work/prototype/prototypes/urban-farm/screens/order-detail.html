@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const o = orders().find(x => x.id === new URLSearchParams(location.search).get('o'));
+page({ title: 'Order', back: 'orders.html' }, () => !o
+  ? h(Summary, { heading: 'Order not found', action: Btn('Back to order history', { href: 'orders.html' }) }, Card(h('p', null, 'Order not found.')))
+  : h(Summary, { heading: 'Order ' + o.id, action: Btn('Back to order history', { href: 'orders.html' }) },
+      Card(ItemList(o), h(Line), ...SumList(o)),
+      Card(Head(o.method === 'delivery' ? 'Delivery date' : 'Pick up date'), h('p', null, when(o)), Head(o.method === 'delivery' ? 'Delivered to' : 'Pick up at'), h('p', null, place(o)), Head('Payment'), h('p', null, PAY[o.pay]), o.method === 'pickup' ? KV('Market stall', o.stall) : null)));
+</script>

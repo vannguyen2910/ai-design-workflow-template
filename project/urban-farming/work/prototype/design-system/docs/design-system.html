@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One View · Urban Farm</title>
+<title>Design System · Urban Farm</title>
 <body>
-<script src="../../templates/page.js"></script>
+<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
 <script>
-// One View: the documentation page for tokens, components, templates and patterns.
+// Design System: the documentation page for tokens, components, templates and patterns.
 // A web page, not an app screen: page.js only loads the files (except for the ?preview=browse frame).
 const none = () => {};
 const Live = ({ init, show }) => { const [v, set] = React.useState(init); return show(v, set); };
@@ -15,30 +15,30 @@ const [potato, chard] = NEW().items;
 
 // name, use, avoid, code, states: [label, element][], a11y, issues
 const doc = (name, use, avoid, code, states, a11y, issues = []) => ({ name, use, avoid, code, states, a11y, issues });
-const radio = (id, o) => h(Radio, { name: id, value: id, text: 'Pick up at market stall', checked: false, onChange: none, ...o });
+const radio = (id, o) => h(Radio, { name: id, value: id, text: 'Supporting text', checked: false, onChange: none, ...o });
 
 const COMPONENTS = {
   'Layout and text': [
     doc('Card', 'Group content that belongs together.', 'Do not put a card inside a card.', "Card(Head('Summary'), KV('Total', euro(total(order))))",
       [['Default', Card(Head('Summary', '2 items'))]], 'No role of its own; start it with a Head.'),
-    doc('Head', 'Title a section inside a card.', 'Not the page title: that is the one h1 from a template.', "Head('Delivery method', 'How you get your bag')",
-      [['Title only', Head('Date and time')], ['With subheading', Head('Delivery method', 'How you get your bag')]], 'Drawn as text, not as a heading element.', ['Screen readers cannot jump between these titles.']),
+    doc('Head', 'Title a section inside a card.', 'Not the page title: that is the one h1 from a template.', "Head('Section title', 'Supporting text')",
+      [['Title only', Head('Title only')], ['With subheading', Head('Section title', 'Supporting text')]], 'Drawn as text, not as a heading element.', ['Screen readers cannot jump between these titles.']),
     doc('KV and Line', 'Facts, prices and totals, with a divider before the total.', 'Not for long sentences.', "KV('Subtotal', euro(subtotal(order))), h(Line)",
       [['Default', h(React.Fragment, null, KV('Subtotal', euro(25)), h(Line), KV('Total', euro(28.9)))]], 'Label and value are read in order.'),
   ],
   Actions: [
     doc('Btn', 'The one main action of a screen.', 'Not two on one screen.', "Btn('Continue to payment', { href: 'payment.html' })\nBtn('Restart demo', { onClick })",
       [['Default', Btn('Check out', { onClick: none })], ['Long text', Btn(LONG, { onClick: none })]], 'A link when it has href, a button when it has onClick, a submit button inside a form when it has neither.', ['No disabled or loading state.']),
-    doc('FabBtn', 'Add something from a list.', 'Not for the main action of a form.', "h(FabBtn, { label: 'Add to cart', onClick })",
-      [['Default', h(FabBtn, { label: 'Add to cart', onClick: none })]], 'label is the accessible name; there is no visible text.', ['The icon is always a plus.']),
-    doc('BuyBar', 'Buy from a product screen, pinned to the bottom.', 'Not on order steps.', "page({ bar: h(BuyBar, { text: 'Add bag', extra: '+ €2,00', onClick }) }, Screen)",
-      [['Without extra', h(BuyBar, { text: 'Add bag', onClick: none })], ['With extra price', h(BuyBar, { text: 'Add bag', extra: '+ €2,00', onClick: none })]],
+    doc('FloatingBtn', 'Add something from a list.', 'Not for the main action of a form.', "h(FloatingBtn, { label: 'Add to cart', onClick })",
+      [['Default', h(FloatingBtn, { label: 'Add to cart', onClick: none })]], 'label is the accessible name; there is no visible text.', ['The icon is always a plus.']),
+    doc('ActionBar', 'Buy from a product screen, pinned to the bottom.', 'Not on order steps.', "page({ bar: h(ActionBar, { text: 'Primary action', extra: '+ 2,00', onClick }) }, Screen)",
+      [['Without extra', h(ActionBar, { text: 'Primary action', onClick: none })], ['With extra price', h(ActionBar, { text: 'Primary action', extra: '+ 2,00', onClick: none })]],
       'One button covers the bar; its name includes the extra price.', ['Text wraps on a phone.', 'The heart is a picture, not a button.', 'Needs patch-library.js.']),
   ],
   Inputs: [
-    doc('Field', 'Short text the person types.', 'Not for a choice from a known list.', "h(Field, { id: 'address', label: 'Delivery address', value, onChange: setValue, error })",
-      [['Empty', h(Field, { id: 'f1', label: 'Delivery address', value: '', onChange: none })], ['Filled', h(Field, { id: 'f2', label: 'Delivery address', value: 'Oderstr. 4', onChange: none })],
-       ['Error', h(Field, { id: 'f3', label: 'Delivery address', value: '', error: 'Enter a delivery address.', onChange: none })], ['Try it', live('', (v, set) => h(Field, { id: 'f4', label: 'Notes', value: v, onChange: set }))]],
+    doc('Field', 'Short text the person types.', 'Not for a choice from a known list.', "h(Field, { id: 'address', label: 'Field label', value, onChange: setValue, error })",
+      [['Empty', h(Field, { id: 'f1', label: 'Field label', value: '', onChange: none })], ['Filled', h(Field, { id: 'f2', label: 'Field label', value: 'Oderstr. 4', onChange: none })],
+       ['Error', h(Field, { id: 'f3', label: 'Field label', value: '', error: 'Enter a value.', onChange: none })], ['Try it', live('', (v, set) => h(Field, { id: 'f4', label: 'Notes', value: v, onChange: set }))]],
       'The error is linked to the input and announced.', ['No disabled state.']),
     doc('SearchField', 'Find items in a list.', 'Not for entering order details.', "h(SearchField, { id: 'q', label: 'Search vegetables', value, onChange: setValue })",
       [['Try it', live('', (v, set) => h(SearchField, { id: 'q', label: 'Search vegetables', value: v, onChange: set }))]], 'label is the accessible name and the placeholder.', ['The cursor starts over the icon.', 'The label disappears once text is typed.']),
@@ -62,27 +62,33 @@ const COMPONENTS = {
       [['Default', h(Meta, { title: chard.name, sub: euro(chard.price) })], ['Long text', h(Meta, { title: LONG, sub: euro(4.5) })]], 'Plain text.'),
     doc('Photo', 'Show a product picture.', 'Not for icons.', "h(Photo, { src, alt: item.name, ratio: '4:3' })",
       [['Loaded', h(Photo, { src: ROOT + 'assets/images/img1.jpeg', alt: potato.name, ratio: '4:3' })], ['Broken source', h(Photo, { src: 'missing.jpg', alt: potato.name, ratio: '4:3' })]], 'alt is required; it shows as text if the picture fails.'),
-    doc('Items and Totals', 'List an order and its total.', 'Do not type prices: they come from data/order.js.', 'Card(...Items(order), h(Line), ...Totals(order))',
-      [['Pick up', h(React.Fragment, null, Items(NEW()), h(Line), Totals(NEW()))], ['Delivery, with fee', h(React.Fragment, null, Totals({ ...NEW(), method: 'delivery' }))]], 'Pictures are decorative; names and prices are text.'),
-    doc('ItemRow', 'A cart line that can change quantity.', 'Read-only orders use Items.', "h(ItemRow, { item, detail: 'Bunch of 5', onQty })",
-      [['With quantity', live(2, (v, set) => h(ItemRow, { item: { ...chard, qty: v }, detail: 'Bunch of 5', onQty: set }))], ['Read only', h(ItemRow, { item: potato })]], 'The quantity buttons carry the item name.', ['Needs patch-library.js.']),
-    doc('ProductCard', 'A product that opens its own screen.', 'Not for items already in the cart.', "h(ProductCard, { item, detail, description, href })",
-      [['Default', h(ProductCard, { item: potato, detail: 'Bag of 1 kg', description: 'Grown in Tempelhof', href: '#productcard' })]], 'The whole card is one link, named with product and price.', ['Needs patch-library.js.']),
+    doc('ItemList and SumList', 'List an order and its total.', 'Do not type prices: they come from data/data.js.', 'Card(...ItemList(order), h(Line), ...SumList(order))',
+      [['No fee', h(React.Fragment, null, ItemList(NEW()), h(Line), SumList(NEW()))], ['With fee', h(React.Fragment, null, SumList({ ...NEW(), method: 'delivery' }))]], 'Pictures are decorative; names and prices are text.'),
+    doc('ListItem', 'A list row that can change quantity.', 'Read-only orders use ItemList.', "h(ListItem, { item, detail: 'Bunch of 5', onQty })",
+      [['With quantity', live(2, (v, set) => h(ListItem, { item: { ...chard, qty: v }, detail: 'Bunch of 5', onQty: set }))], ['Read only', h(ListItem, { item: potato })]], 'The quantity buttons carry the item name.', ['Needs patch-library.js.']),
+    doc('MediaCard', 'A product that opens its own screen.', 'Not for items already in the cart.', "h(MediaCard, { item, detail, description, href })",
+      [['Default', h(MediaCard, { item: potato, detail: 'Detail', description: 'Description', href: '#productcard' })]], 'The whole card is one link, named with product and price.', ['Needs patch-library.js.']),
     doc('Shelf', 'A sideways row of related things.', 'Not for things the person must see all of.', "h(Shelf, { heading: 'This week' }, ...cards)",
       [['Default', h(Shelf, { heading: 'This week' }, h(Meta, { title: potato.name, sub: euro(potato.price) }), h(Meta, { title: chard.name, sub: euro(chard.price) }))]], 'A labelled section that can be focused and scrolled with arrow keys.', ['The title is very large.', 'Needs patch-library.js.']),
     doc('EventCard', 'An activity the person can join.', 'Not for products.', "h(EventCard, { title, details, price, tag, onJoin })",
       [['With tag', h(EventCard, { title: 'Seed swap', details: 'Saturday 25 July', price: 'Free', tag: 'WORKSHOP', onJoin: none })]], 'The button is named "Join" plus the title.', ['The picture is a placeholder; it takes no image yet.']),
-    doc('MapImg', 'Show where the market stalls are.', 'Not the only way to give an address.', 'h(MapImg)', [['Default', h('p', { className: 'muted' }, 'Seen in the Form template preview below: the library loads its image only from screens/assets.')]], 'Always list the addresses as text too.'),
+    doc('TileCard', 'A picture on top, then a name, a detail and a price with a round add mark.', 'Not for lists the person reads line by line.', "h(TileCard, { item, detail, extra, flag, href })",
+      [['With flag', h(TileCard, { item: potato, detail: 'Detail', extra: 'Place name', flag: 'NEW', href: '#tile' })]], 'The whole tile is one link, named with title and price.'),
+    doc('InfoTile', 'A picture on top, then a title and rows that each start with an icon.', 'Not for things the person can open or buy.', "h(InfoTile, { image, title, rows: [['clock', text], ['pin', text]] })",
+      [['Default', h(InfoTile, { image: ROOT + 'assets/images/img1.jpeg', title: 'Title', rows: [['clock', 'Monday to Friday, 09:00 to 18:00'], ['pin', 'Street 1, City']] })]], 'The picture is decoration; every fact is also text.'),
+    doc('HeroCard', 'The one highlighted offer at the top of a screen.', 'Not for more than one per screen.', "h(HeroCard, { image, alt, flag, title, text }, ...actions)",
+      [['Default', h(HeroCard, { image: ROOT + 'assets/images/img1.jpeg', alt: 'Example', flag: 'NEW', title: 'Title', text: 'A line of text' }, Btn('Action', { onClick: none }))]], 'Text sits on the dark card at AA contrast; give the picture an alt text.'),
+    doc('MapImg', 'Show where the market stalls are.', 'Not the only way to give an address.', 'h(MapImg, { pins })', [['Default', h('p', { className: 'muted' }, 'Seen in the Form template preview below: the library loads its image only from screens/assets.')]], 'Always list the addresses as text too.'),
   ],
   Navigation: [
     doc('SubTopBar', 'Header of a step screen.', 'Never write it yourself: page() adds it.', "page({ title: 'Check out', back: 'cart.html' }, Screen)",
-      [['Default', h(DS.SubTopBar, { text1: 'Check out' })]], 'Back is a 44 px link added by page().', ['A long title may be clipped.', 'The three dots do nothing.']),
-    doc('HomeBar', 'Header of the home screen, with the address.', 'Not on step screens.', "page({ home: { address, href } }, Screen)",
-      [['Default', h(HomeBar, { address: 'Oderstr. 4, 12049 Berlin', href: '#homebar' })]], 'One link named "Delivery address: …".', ['The avatar image is missing.']),
+      [['Default', h(TopBar, { title: 'Check out' })]], 'Back is a 44 px link added by page().', ['A long title may be clipped.', 'The three dots do nothing.']),
+    doc('LocationBar', 'Header of the home screen, with the address.', 'Not on step screens.', "page({ home: { address, href } }, Screen)",
+      [['Default', h(LocationBar, { address: 'Oderstr. 4, 12049 Berlin', href: '#homebar' })]], 'One link named "Location: …".', ['The avatar image is missing.']),
     doc('NavBar', 'Move between top-level screens.', 'Not during an order: use back.', "page({ tab: 2, hrefs }, Screen)",
       [['Second tab current', h(NavBar, { active: 2, hrefs: Array(5).fill('#navbar'), cartCount: 2 })]], 'A nav landmark; the current link has aria-current.', ['Tap areas drift a few pixels from the icons.', 'The cart count is not visible.']),
-    doc('LinkCard', 'A card that opens another screen, such as Delivery type on Check out.', 'Not for actions that change data: use Btn.', "LinkCard('delivery.html', Head('Delivery type', 'Pick up'))",
-      [['Default', LinkCard('#linkcard', Head('Delivery type', 'Pick up at market stall'))]], 'The whole card is one link; the chevron is hidden from screen readers.'),
+    doc('LinkCard', 'A card that opens another screen, such as a settings row.', 'Not for actions that change data: use Btn.', "LinkCard('detail.html', Head('Row title', 'Pick up'))",
+      [['Default', LinkCard('#linkcard', Head('Row title', 'Supporting text'))]], 'The whole card is one link; the chevron is hidden from screen readers.'),
   ],
 };
 
@@ -125,7 +131,7 @@ const contrast = () => table(['Text', 'On', 'Ratio', 'AA, normal text'], PAIRS.m
 }));
 
 // ---- Patterns, read from patterns/*.md
-const PATTERNS = ['order-state', 'delivery-choice', 'payment-and-place-order', 'cart-editing', 'browse-and-search', 'feedback', 'navigation'];
+const PATTERNS = ['browse-and-search', 'feedback', 'navigation'];
 const inline = t => t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => p.startsWith('**') ? h('strong', { key: i }, p.slice(2, -2)) : p.startsWith('`') ? h('code', { key: i }, p.slice(1, -1)) : p);
 const markdown = text => text.trim().split(/\n\s*\n|\n(?=#)/).map((block, i) => {
   const lines = block.split('\n');
@@ -141,43 +147,146 @@ const Pattern = ({ name }) => {
 };
 
 const TEMPLATES = [
-  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'screens/cart.html'],
-  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'screens/cart.html'],
-  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'screens/delivery.html'],
+  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'prototypes/urban-farm/screens/cart.html'],
+  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'prototypes/urban-farm/screens/cart.html'],
+  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'prototypes/urban-farm/screens/delivery.html'],
   ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
 ];
 
 // ---- The page
 const id = t => t.toLowerCase().replace(/\W+/g, '-');
+const section = (title, ...children) => h('section', { key: title }, h('h2', null, title), ...children);
 const component = c => h('article', { key: c.name, id: id(c.name) },
   h('div', { className: 'item title' }, h('h1', null, c.name), h(Tag, { text: c.issues.length ? 'Has known issues' : 'Ready', color: c.issues.length ? 'warning' : 'success' })),
-  h('p', null, h('strong', null, 'Use for: '), c.use), h('p', null, h('strong', null, 'Avoid: '), c.avoid),
-  h('div', { className: 'grid' }, c.states.map(([label, el]) => h('figure', { key: label }, h('figcaption', null, label), Card(el)))),
-  h('pre', null, h('code', null, c.code)),
-  h('p', null, h('strong', null, 'Accessibility: '), c.a11y),
-  c.issues.length ? h(React.Fragment, null, h('p', null, h('strong', null, 'Known issues')), h('ul', null, c.issues.map(i => h('li', { key: i }, i)))) : null);
+  h('p', { className: 'lede' }, c.use),
+  section('Usage', h('ul', null, h('li', null, h('strong', null, 'Use for: '), c.use), h('li', null, h('strong', null, 'Avoid: '), c.avoid))),
+  section('States', h('div', { className: 'grid' }, c.states.map(([label, el]) => h('figure', { key: label }, h('figcaption', null, label), Card(el))))),
+  section('Code', h('pre', null, h('code', null, c.code))),
+  section('Accessibility', h('p', null, c.a11y)),
+  c.issues.length ? section('Known issues', h('ul', null, c.issues.map(i => h('li', { key: i }, i)))) : null);
+
+// The usage notes live in the template file's own header comment, so the page cannot drift from the code.
+const Template = ({ name, use, code, src }) => {
+  const [facts, setFacts] = React.useState([]);
+  React.useEffect(() => {
+    fetch(`${ROOT}templates/${name}.js`).then(r => r.text()).then(t => setFacts(t.split('\n').slice(0, 25).filter(l => l.startsWith('//'))
+      .map(l => l.slice(2).trim().match(/^(Areas|Not for|Required|Optional|Example|Usage):\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2]])), () => {});
+  }, [name]);
+  return h('article', { id: 'template-' + name },
+    h('div', { className: 'item title' }, h('h1', null, name[0].toUpperCase() + name.slice(1)), h('code', { className: 'chip' }, `templates/${name}.js`)),
+    h('p', { className: 'lede' }, use),
+    h('div', { className: 'split' },
+      h('div', { className: 'stack' },
+        facts.length ? section('Usage', h('dl', { className: 'facts' }, facts.flatMap(([k, v]) => [h('dt', { key: k }, k), h('dd', { key: k + 'd' }, v)]))) : null,
+        section('Code', h('pre', null, h('code', null, code)))),
+      section('Example', h('iframe', { src, title: name + ' template preview' }))));
+};
 
 const NAV = [
   ['Start', [['Overview', 'overview']]],
   ['Foundations', [...TOKENS.map(([t]) => [t, 'token-' + t.toLowerCase()]), ['Contrast', 'contrast']]],
   ...Object.entries(COMPONENTS).map(([g, list]) => [g, list.map(c => [c.name, id(c.name)])]),
-  ['Templates', TEMPLATES.map(([t]) => [t, 'template-' + t])],
+  ['Templates', TEMPLATES.map(([t]) => [t[0].toUpperCase() + t.slice(1), 'template-' + t])],
   ['Patterns', PATTERNS.map(p => [p.replace(/-/g, ' '), p])],
 ];
+const GROUPS = NAV.slice(1); // Overview is a link of its own, the rest fold open and shut
+const GROUP_INFO = {
+  Foundations: 'Colour, spacing, radius, type and shadow, read live from the tokens, plus the contrast check.',
+  'Layout and text': 'Card, Head and KV: the pieces every screen is built from.',
+  Actions: 'The one main button, the add button and the buy bar.',
+  Inputs: 'Fields, choices, filters and the quantity stepper.',
+  Feedback: 'Messages and status labels.',
+  'Content and products': 'Lists, media and photos.',
+  Navigation: 'Links between screens, the bottom bar and the home bar.',
+  Templates: 'The three screen layouts and the page shell around them.',
+  Patterns: 'How common problems behave: states, rules and what is still unknown.',
+};
 
-// One page per sidebar link, chosen by the #address.
-const PAGES = NAV.flatMap(([, links]) => links.map(([, to]) => to));
+// Every page in side-menu order: the Previous and Next links and the search both read this.
+const FLAT = NAV.flatMap(([g, links]) => links.map(([t, to]) => ({ g, t, to })));
+const PAGES = FLAT.map(p => p.to);
 const current = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+const groupOf = at => FLAT.find(p => p.to === at).g;
+const KEYWORDS = {};
+Object.values(COMPONENTS).flat().forEach(c => { KEYWORDS[id(c.name)] = c.use + ' ' + c.avoid; });
+TEMPLATES.forEach(([t, use]) => { KEYWORDS['template-' + t] = use; });
+const SEARCH = FLAT.map(p => ({ ...p, name: p.t.toLowerCase(), hay: `${p.t} ${p.g} ${KEYWORDS[p.to] || ''}`.toLowerCase() }));
+const find = q => { const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return words.length ? SEARCH.filter(p => words.every(w => p.hay.includes(w))).sort((a, b) => words.every(w => b.name.includes(w)) - words.every(w => a.name.includes(w))).slice(0, 8) : []; };
 
-const overview = () => h('article', { id: 'overview' }, h('h1', null, 'Urban Farm design system'),
-  h('p', null, 'Everything needed to build a screen: tokens, components, templates and patterns. Components are shown at phone width, the size the app uses.'),
-  h('ul', null, ['Colours, spacing, radius and type only from tokens.css.', 'Components only from the library, used through design-system/components.', 'Every screen uses page() with a template.',
-    'Money, delivery, date and payment only from data/order.js.', 'WCAG 2.1 AA: one h1, visible labels, errors next to the field, 44 px targets.'].map(r => h('li', { key: r }, r))),
-  h('p', null, 'Check before you finish: node design-system/tests/check.js, then open tests/test.html and tests/flow.html. Dark mode does not work yet.'));
+const Search = () => {
+  const [q, setQ] = React.useState('');
+  const box = React.useRef(null);
+  const found = find(q);
+  React.useEffect(() => {
+    const key = e => { if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); box.current.focus(); } };
+    addEventListener('keydown', key);
+    return () => removeEventListener('keydown', key);
+  }, []);
+  const keys = e => {
+    if (e.key === 'Escape') setQ('');
+    if (e.key === 'Enter' && found.length) { location.hash = found[0].to; setQ(''); }
+  };
+  return h('div', { className: 'search' },
+    h('input', { ref: box, type: 'search', value: q, placeholder: 'Search the docs ( / )', 'aria-label': 'Search the docs', onChange: e => setQ(e.target.value), onKeyDown: keys }),
+    q.trim() ? h('ul', { className: 'results' }, found.length
+      ? found.map(p => h('li', { key: p.to }, h('a', { href: '#' + p.to, onClick: () => setQ('') }, h('strong', null, p.t), h('small', null, p.g))))
+      : h('li', null, 'No results')) : null);
+};
+
+const Pager = ({ at }) => {
+  const i = PAGES.indexOf(at), prev = FLAT[i - 1], next = FLAT[i + 1];
+  const link = (p, rel, label) => h('a', { rel, href: '#' + p.to, className: rel, 'aria-label': `${label}: ${p.t}` },
+    h('span', { 'aria-hidden': true }, h(M.Button, { variant: 'outlined', component: 'span', tabIndex: -1 }, rel === 'prev' ? '\u2039 ' + p.t : p.t + ' \u203a')));
+  return h('nav', { className: 'pager', 'aria-label': 'Previous and next page' }, prev ? link(prev, 'prev', 'Previous') : h('span'), next ? link(next, 'next', 'Next') : null);
+};
+
+const Crumbs = ({ at }) => at === 'overview' ? null : h('nav', { className: 'crumbs', 'aria-label': 'Breadcrumb' },
+  h('ol', null, h('li', null, h('a', { href: '#overview' }, 'Design System')), h('li', null, groupOf(at)), h('li', { 'aria-current': 'page' }, FLAT[PAGES.indexOf(at)].t)));
+
+// "On this page": the h2 of whatever page is showing, found in the DOM so components, templates and markdown patterns all work.
+const Toc = ({ at }) => {
+  const [heads, setHeads] = React.useState([]);
+  const [here, setHere] = React.useState('');
+  React.useEffect(() => {
+    const main = document.querySelector('main');
+    const read = () => {
+      const next = [...main.querySelectorAll('h2')].map(e => { e.id = 'sec-' + id(e.textContent); return [e.id, e.textContent]; });
+      setHeads(old => JSON.stringify(old) === JSON.stringify(next) ? old : next);
+    };
+    const spy = () => { const hs = [...main.querySelectorAll('h2')].filter(e => e.getBoundingClientRect().top < innerHeight * 0.3); setHere(hs.length ? hs[hs.length - 1].id : ''); };
+    read(); spy();
+    const watch = new MutationObserver(read);
+    watch.observe(main, { childList: true, subtree: true });
+    addEventListener('scroll', spy, { passive: true });
+    return () => { watch.disconnect(); removeEventListener('scroll', spy); };
+  }, [at]);
+  return h('aside', { className: 'toc' }, heads.length ? h('nav', { 'aria-label': 'On this page' }, h('strong', null, 'On this page'),
+    heads.map(([to, text]) => h('button', { key: to, type: 'button', 'aria-current': here === to ? 'location' : undefined, onClick: () => document.getElementById(to).scrollIntoView({ behavior: 'smooth' }) }, text))) : null);
+};
+
+const overview = () => h('article', { id: 'overview' }, h('h1', null, 'Design System'),
+  h('p', { className: 'lede' }, 'Everything needed to build a screen: tokens, components, templates and patterns. Components are shown at phone width, the size the app uses.'),
+  h('div', { className: 'hero' }, Btn('Browse the components', { href: '#field' }), Btn('See the tokens', { variant: 'outlined', href: '#token-colour' })),
+  section('Three parts', h('div', { className: 'cards principles' }, [['Tokens', 'Colour, spacing, radius and type live in one file. Change a token and every screen follows, in light and dark.'], ['Components', 'MUI components themed from those tokens, wrapped so a screen asks for what it needs.'], ['Templates', 'Summary, Form and Browse give every screen the same shape.']]
+    .map(([t, d]) => h('div', { key: t, className: 'principle' }, h('strong', null, t), h('span', null, d))))),
+  section('Live example', h('div', { className: 'split' }, h('div', { className: 'card' }, h(Field, { id: 'demo', label: 'Field label', value: '', onChange: none }), Btn('Primary action', { onClick: none })),
+    h('pre', null, "Card(\n  h(Field, { id, label, value, onChange }),\n  Btn('Primary action', { onClick })\n)"))),
+  section('Browse', h('div', { className: 'cards' }, GROUPS.map(([g, links]) =>
+    h('a', { key: g, href: '#' + links[0][1] }, h('strong', null, g), h('span', null, GROUP_INFO[g] || ''), h('small', null, links.length + (links.length === 1 ? ' page' : ' pages')))))),
+  section('Rules', h('ul', null, ['Colours, spacing, radius and type only from tokens.css.', 'Components only from MUI, used through design-system/components.', 'Every screen uses page() with a template.',
+    'Values such as money and dates only from data/data.js.', 'WCAG 2.1 AA: one h1, visible labels, errors next to the field, 44 px targets.'].map(r => h('li', { key: r }, r)))),
+  section('Before you finish', h('p', null, 'Run node design-system/tests/check.js, then open the pages in design-system/tests. Dark mode follows [data-theme=dark].')));
+
+const ThemeButton = ({ dark, onChange }) => h('button', { type: 'button', className: 'theme', 'aria-label': 'Dark mode', 'aria-pressed': dark, title: dark ? 'Switch to light' : 'Switch to dark', onClick: () => onChange(!dark) },
+  h('svg', { viewBox: '0 0 24 24', 'aria-hidden': true }, dark
+    ? h('g', null, h('circle', { cx: 12, cy: 12, r: 4 }), h('path', { d: 'M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1' }))
+    : h('path', { d: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' })));
 
 const Docs = () => {
   const [dark, setDark] = React.useState(false);
   const [at, setAt] = React.useState(current);
+  const [open, setOpen] = React.useState(() => new Set([groupOf(current())].filter(g => g !== 'Start')));
   const [measured, setMeasured] = React.useState(null);
   const theme = on => { document.documentElement.dataset.theme = on ? 'dark' : 'light'; setDark(on); };
   React.useEffect(() => setMeasured({ tokens: tokenTables(), contrast: contrast() }), [dark]);
@@ -186,20 +295,28 @@ const Docs = () => {
     addEventListener('hashchange', go);
     return () => removeEventListener('hashchange', go);
   }, []);
+  React.useEffect(() => setOpen(old => new Set([...old, groupOf(at)])), [at]);
+  const flip = g => setOpen(old => { const n = new Set(old); n.has(g) ? n.delete(g) : n.add(g); return n; });
   const show = () => {
     if (at.startsWith('token-')) return measured?.tokens[TOKENS.findIndex(([t]) => 'token-' + t.toLowerCase() === at)];
-    if (at === 'contrast') return h('article', { id: at }, h('h1', null, 'Contrast'), h('p', null, 'Measured from the current token values.'), measured?.contrast);
+    if (at === 'contrast') return h('article', { id: at }, h('h1', null, 'Contrast'), h('p', { className: 'lede' }, 'Measured from the current token values.'), measured?.contrast);
     const found = Object.values(COMPONENTS).flat().find(c => id(c.name) === at);
     if (found) return component(found);
     const template = TEMPLATES.find(([t]) => 'template-' + t === at);
-    if (template) { const [name, use, code, src] = template; return h('article', { key: at, id: at }, h('h1', null, name + '.js'), h('p', null, use), h('pre', null, h('code', null, code)), h('iframe', { src, title: name + ' template preview' })); }
+    if (template) { const [name, use, code, src] = template; return h(Template, { key: at, name, use, code, src }); }
     return PATTERNS.includes(at) ? h(Pattern, { key: at, name: at }) : overview();
   };
   return h(React.Fragment, null,
-    h('nav', { className: 'side', 'aria-label': 'Sections' }, h('strong', null, 'Urban Farm'), h(Toggle, { pressed: dark, onChange: theme, text: 'Dark mode' }),
-      NAV.map(([g, links]) => h('div', { key: g }, h('strong', null, g),
-        links.map(([text, to]) => h('a', { key: to, href: '#' + to, 'aria-current': at === to ? 'page' : undefined }, text))))),
-    h('main', null, show()));
+    h('a', { className: 'skip', href: '#overview', onClick: e => { e.preventDefault(); document.querySelector('main').focus(); } }, 'Skip to content'),
+    h('header', { className: 'topbar' }, h('a', { className: 'brand', href: '#overview' }, 'Urban Farm'), h(Search), h(ThemeButton, { dark, onChange: theme })),
+    h('div', { className: 'shell' },
+      h('nav', { className: 'side', 'aria-label': 'Sections' },
+        h('a', { href: '#overview', 'aria-current': at === 'overview' ? 'page' : undefined }, 'Overview'),
+        GROUPS.map(([g, links]) => h('div', { key: g },
+          h('button', { type: 'button', className: 'group', 'aria-expanded': open.has(g), onClick: () => flip(g) }, g),
+          open.has(g) ? links.map(([text, to]) => h('a', { key: to, href: '#' + to, 'aria-current': at === to ? 'page' : undefined }, text)) : null))),
+      h('main', { tabIndex: -1 }, h(Crumbs, { at }), show(), h(Pager, { at })),
+      h(Toc, { at })));
 };
 
 if (new URLSearchParams(location.search).get('preview') === 'browse') {
@@ -207,11 +324,11 @@ if (new URLSearchParams(location.search).get('preview') === 'browse') {
     const [q, setQ] = React.useState('');
     const found = NEW().items.filter(i => i.name.toLowerCase().includes(q.toLowerCase()));
     return h(Browse, { heading: 'Explore', empty: 'Nothing found.', onClear: () => setQ(''), search: h(SearchField, { id: 'q', label: 'Search vegetables', value: q, onChange: setQ }) },
-      found.map(i => h(ProductCard, { key: i.name, item: i, href: '#' })));
+      found.map(i => h(MediaCard, { key: i.name, item: i, href: '#' })));
   });
 } else {
   document.body.className = 'docs';
   // wait for tokens.css before reading values from it
-  addEventListener('load', () => ReactDOM.createRoot(document.getElementById('root')).render(h(Docs)));
+  addEventListener('load', () => ReactDOM.createRoot(document.getElementById('root')).render(h(ThemeRoot, null, h(Docs))));
 }
 </script>

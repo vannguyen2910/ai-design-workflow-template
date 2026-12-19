@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+function check(name, el, assert) {
+  const box = document.body.appendChild(document.createElement('div'));
+  try {
+    const root = ReactDOM.createRoot(box);
+    ReactDOM.flushSync(() => root.render(h(ThemeRoot, null, el())));
+    assert(box);
+    results.push('PASS ' + name);
+    root.unmount(); box.remove();
+  } catch (e) { results.push('FAIL ' + name + ': ' + e.message); box.remove(); }
+}
+const css = (n, p) => getComputedStyle(n)[p];
+const same = (a, b) => { const t = document.createElement('i'); t.style.color = a; document.body.append(t); const x = css(t, 'color'); t.style.color = b; const y = css(t, 'color'); t.remove(); return x === y; };
+addEventListener('load', () => {
+  check('mui loads', () => h(MaterialUI.Button, { variant: 'contained' }, 'Go'), b => { ok(typeof MaterialUI.Button === 'function' || typeof MaterialUI.Button === 'object', 'no Button'); ok(b.querySelector('button'), 'no button'); });
+  check('button uses the primary token', () => h(MaterialUI.Button, { variant: 'contained' }, 'Go'), b => ok(same(css(b.querySelector('button'), 'backgroundColor'), token('primary-main')), 'colour ' + css(b.querySelector('button'), 'backgroundColor')));
+  results.push(window.UrbanFarmingDesignSystem_a4ec1f === undefined ? 'PASS the old ds-bundle is gone' : 'FAIL the old ds-bundle is still loaded');
+  try {
+    document.documentElement.dataset.theme = 'dark';
+    const t = buildTheme();
+    ok(t.palette.mode === 'dark', 'mode ' + t.palette.mode);
+    ok(t.palette.background.paper === token('background-paper'), 'paper ' + t.palette.background.paper);
+    results.push('PASS theme follows dark tokens');
+  } catch (e) { results.push('FAIL theme follows dark tokens: ' + e.message); }
+  document.documentElement.dataset.theme = '';
+  setTimeout(() => { document.title = results.some(r => r.startsWith('FAIL')) ? 'FAIL ' + results.filter(r => r.startsWith('FAIL')).length : 'PASS'; document.body.append(Object.assign(document.createElement('pre'), { textContent: results.join('\n') })); }, 500);
+});
+</script>

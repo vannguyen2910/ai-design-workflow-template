@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activities · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const IMG = n => ROOT + `assets/images/img${n % 2 + 1}.jpeg`;
+const FARM_LIST = [['Farm', 'Hermannplatz 1, 10967 Berlin'], ['Kerwe', 'Hermannplatz 1, 10967 Berlin']];
+const EVENTS = [['Harvest day at Kerwe', 'Sunday, Aug 2', 'Free', 'VOLUNTEER'], ['Strawberry tasting', 'Saturday, Aug 8', '€20,00', '10% OFF']];
+page({ title: 'Activities', tab: 3, hrefs: HOME_HREFS }, () => h(Summary, { heading: 'Activities' },
+  h('p', { className: 'lede' }, 'Meet the farms behind your food'), h(Line),
+  h('div', { className: 'sect2' }, Head('Farms’ stories'), h('div', { className: 'stories' }, ...[0, 1, 2].map(n => h('img', { key: n, className: 'story', src: IMG(n), alt: '' })))),
+  h('div', { className: 'sect2' }, Head('Meet the farms in your area'), h('div', { className: 'hscroll' }, ...FARM_LIST.map(([n, addr], i) =>
+      h('div', { className: 'card tile', key: n }, h('img', { className: 'cover', src: IMG(i), alt: '' }), h('strong', null, n), h('div', { className: 'withicon' }, h(Icon, { d: ICONS.pin }), addr)))),
+    h('a', { href: '#', className: 'see' }, 'See all farms →')),
+  h('div', { className: 'sect2' }, Head('Events'), h('div', { className: 'hscroll' }, ...EVENTS.map(([n, date, price, flag], i) =>
+    h('div', { className: 'card tile', key: n }, h('div', { className: 'tilephoto' }, h('img', { className: 'cover', src: IMG(i + 1), alt: '' }), h('span', { className: 'flag' }, flag)),
+      h('strong', null, n), h('div', { className: 'muted' }, date), h('div', { className: 'muted' }, 'Hermannplatz 1, 10967 Berlin'),
+      h('div', { className: 'pick' }, h('strong', { className: 'green' }, price), h('span', { className: 'pillbtn dark' }, 'Join'))))))));
+</script>

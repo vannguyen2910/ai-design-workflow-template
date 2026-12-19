@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delivery type · Urban Farm</title>
 <body>
-<script src="../templates/page.js"></script>
+<script src="../../../templates/page.js"></script>
 <script>
 needItems();
 const toText = iso => iso.split('-').reverse().join('/');
@@ -27,9 +27,9 @@ page({ title: 'Delivery type', back: 'checkout.html' }, () => {
   const radio = (key, value, text, sub) => h(Radio, { key: value, name: key, value, text, sub, checked: v[key] === value, onChange: set(key) });
   const field = (id, label) => h(Field, { id, label, value: v[id], onChange: set(id), error: err[id] });
   return h(Form, { heading: 'Delivery type', button: 'Complete', onSubmit: submit },
-    Card(Head('Delivery method', 'How you get your bag'),
-      radio('method', 'pickup', 'Pick up at market stall', 'Free'),
-      radio('method', 'delivery', 'Delivery', '€3,90 · Delivered to your door')),
+    Card(Head('Delivery method'),
+      radio('method', 'pickup', 'Pick up at market stall', ''),
+      radio('method', 'delivery', 'Delivery', '')),
     v.method === 'delivery'
       ? Card(Head('Delivery address', 'Where should we bring your bag?'), field('address', 'Delivery address'), field('note', 'Notes for the courier (optional)'))
       : Card(Head('Pick up locations', 'Nearby market stalls'), ...Object.entries(STALLS).map(([n, a]) => radio('stall', n, n, a)), h(MapImg)),

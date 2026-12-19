@@ -1,0 +1,8 @@
+/* Showcase-only styles. Tokens only (design-system/tests/check.js). */
+.docs .lede{color:var(--text-secondary)}
+.devices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--content-width) + 2 * var(--bezel))),1fr));gap:var(--space-4);align-items:start}
+.device{box-sizing:border-box;width:calc(var(--content-width) + 2 * var(--bezel));max-width:100%;border:var(--bezel) solid var(--grey-800);border-radius:var(--bezel-radius);overflow:hidden;background:var(--background-neutral);box-shadow:var(--shadow-z16)}
+.docs .device iframe{display:block;width:100%;max-width:none;height:var(--phone-height);border:0;border-radius:0}
+.docs .tag{align-self:flex-start;padding:0 var(--space-1);border:1px solid var(--grey-32);border-radius:var(--rounded-2);font-size:var(--text-caption-size)}
+.docs .shot{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
+.docs .links{max-width:var(--content-width);display:flex;flex-wrap:wrap;gap:var(--space-2)}

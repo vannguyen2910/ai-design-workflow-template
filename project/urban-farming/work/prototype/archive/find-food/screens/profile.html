@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your profile · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Your profile', back: 'welcome.html' }, () => {
+  const [v, setV] = React.useState({ ...order.profile });
+  const [err, setErr] = React.useState({});
+  const set = k => value => setV(old => ({ ...old, [k]: value }));
+  const submit = e => {
+    e.preventDefault();
+    if (!/^\d{5}$/.test(v.postcode.trim())) { setErr({ postcode: 'Enter a 5-digit postcode.' }); return document.getElementById('postcode').focus(); }
+    order.profile = { ...v, postcode: v.postcode.trim() };
+    save(); location.href = 'farms.html';
+  };
+  const radio = (key, value, text, sub) => h(Radio, { key: value, name: key, value, text, sub, checked: v[key] === value, onChange: set(key) });
+  return h(Form, { heading: 'Your profile', button: 'Show me farms', onSubmit: submit },
+    Card(Head('Diet', 'What do you eat?'), radio('diet', 'any', 'Everything'), radio('diet', 'vegan', 'Vegan', 'Farms that grow only plants')),
+    Card(Head('Budget', 'What do you spend on one box?'), radio('budget', 'any', 'Any budget'), radio('budget', 'low', 'Up to €15', 'Budget and mid price farms')),
+    Card(Head('Location', 'Where do you pick up?'), h(Field, { id: 'postcode', label: 'Postcode', value: v.postcode, onChange: set('postcode'), error: err.postcode })),
+    LinkCard('farms.html', Head('Skip for now', 'Show me every farm')));
+});
+</script>

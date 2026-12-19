@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Explore', tab: 2, hrefs: HREFS }, () => {
+  const [filt, setFilt] = React.useState(startFilters(order));
+  const [q, setQ] = React.useState('');
+  const [told, setTold] = React.useState(false);
+  const near = nearby(order), shown = near.filter(f => matches(f, filt, q));
+  const clear = () => { setQ(''); setFilt({ vegan: false, budget: false, near: false }); };
+  const on = (k, text) => h(Toggle, { key: k, pressed: filt[k], onChange: v => setFilt(old => ({ ...old, [k]: v })), text });
+  if (!near.length) return h(Browse, { heading: 'Farms near you', empty: '' },
+    h('p', { role: 'status', key: 'm' }, 'More farms coming soon. We have none near ' + order.profile.postcode + ' yet.'),
+    told ? Notice({ key: 'n', severity: 'success', text: 'We will tell you when a farm opens near you.' }) : Btn('Notify me', { onClick: () => setTold(true) }));
+  return h(Browse, { heading: 'Farms near you', empty: 'No farm matches. Try fewer filters or clear the search.', onClear: clear,
+    search: h(SearchField, { id: 'q', label: 'Search farms', value: q, onChange: setQ }),
+    filters: h(React.Fragment, null, h('div', { className: 'filters' }, on('vegan', 'Vegan'), on('budget', 'Budget'), on('near', 'Within ' + NEAR_KM + ' km')),
+      Card(Head('Map', order.profile.postcode ? 'Around ' + order.profile.postcode : 'All of Berlin'), h(MapImg))) },
+    shown.map(f => LinkCard('farm.html?f=' + f.id, Head(f.name, `${f.area} · ${f.km} km · ${f.days}`),
+      Tag({ text: f.vegan ? 'Vegan boxes' : 'Eggs, dairy or honey', color: f.vegan ? 'success' : undefined }))));
+});
+</script>

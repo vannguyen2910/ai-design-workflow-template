@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/docs.html. Tab title is PASS or FAIL n.
+     Opens the Design System page (design-system/docs/design-system.html) in a frame and checks how a person finds their way around it. -->
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:1280px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 50; i++) { try { if (fn()) return; } catch (e) {} await wait(100); } throw new Error('timeout: ' + what); };
+const open = async (hash = '') => {
+  frame.src = 'about:blank'; await wait(80); // never read the previous page by mistake
+  frame.src = `../docs/design-system.html?t=${Date.now()}#${hash}`;
+  await until(() => frame.contentDocument.querySelector('main h1'), 'page ' + hash);
+  await wait(150);
+  return frame.contentDocument;
+};
+const go = async (d, hash) => { frame.contentWindow.location.hash = hash; await wait(250); await until(() => d.querySelector('main h1'), hash); };
+const text = el => el ? el.textContent : '';
+const $ = (d, sel) => d.querySelector(sel);
+const $$ = (d, sel) => [...d.querySelectorAll(sel)];
+const type = (d, input, value) => {
+  Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, value);
+  input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+};
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+
+addEventListener('load', async () => {
+  await test('the top bar holds the search and the dark mode switch', async () => {
+    const d = await open('radio');
+    ok($(d, 'header.topbar input[type=search]'), 'no search in the top bar');
+    ok($(d, 'header.topbar button[aria-label="Dark mode"]'), 'no Dark mode in the top bar');
+  });
+  await test('the side menu opens only the group of the current page', async () => {
+    const d = await open('radio');
+    const group = n => $$(d, 'nav.side button[aria-expanded]').find(b => text(b).trim().startsWith(n));
+    ok(group('Inputs').getAttribute('aria-expanded') === 'true', 'Inputs is not open');
+    ok(group('Foundations').getAttribute('aria-expanded') === 'false', 'Foundations is open');
+    ok($(d, 'nav.side a[aria-current=page]') && text($(d, 'nav.side a[aria-current=page]')) === 'Radio', 'current page is not marked');
+    ok(!$$(d, 'nav.side a').some(a => text(a) === 'Colour'), 'links of a closed group are listed');
+    group('Foundations').click();
+    await until(() => $$(d, 'nav.side a').some(a => text(a) === 'Colour'), 'Colour after opening Foundations');
+  });
+  await test('opening a page from another group opens that group', async () => {
+    const d = await open('radio');
+    await go(d, 'token-colour');
+    const open_ = $$(d, 'nav.side button[aria-expanded=true]').map(b => text(b).trim());
+    ok(open_.some(t => t.startsWith('Foundations')), 'Foundations is not open: ' + open_.join('|'));
+  });
+  await test('a breadcrumb says where the page is', async () => {
+    const d = await open('radio');
+    const c = $(d, 'nav[aria-label=Breadcrumb]');
+    ok(c && text(c).includes('Inputs') && text(c).includes('Radio'), 'breadcrumb: ' + text(c));
+    ok($(c, 'a').getAttribute('href') === '#overview', 'first crumb is not the overview');
+  });
+  await test('a template page is titled by its name, with usage and a running example', async () => {
+    const d = await open('template-summary');
+    ok(text($(d, 'main h1')).trim() === 'Summary', 'title: ' + text($(d, 'main h1')));
+    ok(text($(d, 'main')).includes('templates/summary.js'), 'no file name chip');
+    await until(() => text($(d, 'main')).includes('Not for'), 'usage from the template file');
+    ok(text($(d, 'main')).includes('Areas') && text($(d, 'main')).includes('Required'), 'usage is incomplete');
+    ok($(d, 'main iframe'), 'no running example');
+  });
+  await test('On this page lists the sections and scrolls without changing the address', async () => {
+    const d = await open('radio');
+    const toc = $(d, 'nav[aria-label="On this page"]');
+    const names = $$(toc, 'button').map(text);
+    for (const n of ['Usage', 'States', 'Code', 'Accessibility']) ok(names.includes(n), 'missing ' + n + ' in ' + names.join('|'));
+    const before = frame.contentWindow.location.hash;
+    $$(toc, 'button').find(b => text(b) === 'Code').click();
+    await wait(200);
+    ok(frame.contentWindow.location.hash === before, 'address changed to ' + frame.contentWindow.location.hash);
+    ok($$(d, 'main h2').some(h => text(h) === 'Code'), 'no Code section');
+  });
+  await test('a pattern page gets its sections from the markdown', async () => {
+    const d = await open('browse-and-search');
+    await until(() => $$($(d, 'nav[aria-label="On this page"]') || d, 'button').map(text).includes('States'), 'States in On this page');
+  });
+  await test('the overview has a hero, three parts and a live example', async () => {
+    const d = await open('overview');
+    ok($$(d, 'main .hero a, main .hero button').length === 2, 'hero buttons');
+    ok($$(d, 'main .principle').length === 3, 'three parts');
+    ok($(d, 'main input'), 'no live example');
+  });
+  await test('Previous and Next follow the side menu order', async () => {
+    const d = await open('radio');
+    const p = $(d, 'nav[aria-label="Previous and next page"]');
+    ok(text($(p, 'a[rel=prev]')).includes('SearchField'), 'previous: ' + text($(p, 'a[rel=prev]')));
+    ok(text($(p, 'a[rel=next]')).includes('Checkbox'), 'next: ' + text($(p, 'a[rel=next]')));
+    const first = await open('overview');
+    ok(!$(first, 'a[rel=prev]') && $(first, 'a[rel=next]'), 'overview should have only Next');
+    const last = await open('navigation');
+    await until(() => $(last, 'a[rel=prev]'), 'previous on the last page');
+    ok(!$(last, 'a[rel=next]'), 'the last page has a Next');
+  });
+  await test('search finds a page by name or by what it is for, and opens it', async () => {
+    const d = await open('overview');
+    const input = $(d, 'header.topbar input[type=search]');
+    type(d, input, 'quantity');
+    await until(() => $$(d, '.results a').some(a => text(a).includes('Stepper')), 'Stepper for "quantity"');
+    type(d, input, 'zzz');
+    await until(() => text($(d, '.results')).includes('No results'), 'No results');
+    type(d, input, 'radio');
+    await until(() => $$(d, '.results a').length > 0, 'results for radio');
+    $$(d, '.results a').find(a => a.getAttribute('href') === '#radio').click();
+    await until(() => text($(d, 'main h1')) === 'Radio', 'Radio page');
+    ok(input.value === '', 'search was not cleared');
+  });
+  await test('Enter in the search opens the first result', async () => {
+    const d = await open('overview');
+    const input = $(d, 'header.topbar input[type=search]');
+    type(d, input, 'stepper');
+    await until(() => $$(d, '.results a').length > 0, 'results');
+    input.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await until(() => text($(d, 'main h1')) === 'Stepper', 'Stepper page');
+  });
+  await test('the overview has a card for every group', async () => {
+    const d = await open('overview');
+    const cards = $$(d, 'main .cards a');
+    ok(cards.length === 9, 'cards: ' + cards.length);
+    ok(cards.every(a => a.getAttribute('href').startsWith('#')), 'a card is not a link');
+    cards.find(a => text(a).includes('Inputs')).click();
+    await until(() => text($(d, 'nav[aria-label=Breadcrumb]')).includes('Inputs'), 'Inputs page');
+  });
+  await test('no sideways scroll at 320, 768 and 1280', async () => {
+    for (const w of [320, 768, 1280]) {
+      frame.style.width = w + 'px';
+      for (const hash of ['overview', 'radio', 'template-summary', 'token-colour', 'contrast']) {
+        const d = await open(hash);
+        await wait(300);
+        ok(d.documentElement.scrollWidth <= w, `${hash} at ${w}px scrolls sideways (${d.documentElement.scrollWidth}px)`);
+      }
+    }
+    frame.style.width = '1280px';
+  });
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

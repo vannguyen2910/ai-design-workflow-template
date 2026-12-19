@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const bag = new URLSearchParams(location.search).get('b');
+page({ title: 'Bag', back: 'bag.html' }, () => {
+  const [name, setName] = React.useState(bag || '');
+  const [notes, setNotes] = React.useState((order.notes || {})[bag] || '');
+  const [err, setErr] = React.useState('');
+  const [, bump] = React.useState(0);
+  if (!bagNames(order).includes(bag)) return notFound();
+  const submit = e => {
+    e.preventDefault();
+    const n = name.trim();
+    const problem = !n ? 'Name the bag.' : n !== bag && bagNames(order).includes(n) ? 'Another bag has this name.' : '';
+    setErr(problem);
+    if (problem) return document.getElementById('bagname').focus();
+    order.items.forEach(i => { if (i.bag === bag) i.bag = n; });
+    order.bags = bagNames(order).map(b => b === bag ? n : b);
+    order.notes = { ...(order.notes || {}), [n]: notes };
+    save(); location.href = 'bag.html';
+  };
+  const remove = () => { order.items = order.items.filter(i => i.bag !== bag); order.bags = bagNames(order).filter(b => b !== bag); save(); location.href = 'bag.html'; };
+  const items = inBag(order, bag);
+  return h(Form, { heading: bag, button: 'Done', onSubmit: submit },
+    Card(Head('Bag'), h(Field, { id: 'bagname', label: 'Bag name', value: name, onChange: setName, error: err }),
+      h(Field, { id: 'bagnotes', label: 'Notes for this bag (e.g. ripeness, substitutions)', value: notes, onChange: setNotes })),
+    Card(Head('Items', items.length ? '' : 'No items yet. Add some from Explore.'),
+      ...items.map(i => h('div', { key: i.name + i.unit }, Head(i.name, `${euro(i.price)} per ${i.unit === 'piece' ? 'piece' : 'kg'} · ${euro(i.qty * i.price)}`), h(Stepper, { label: i.name, value: i.qty, onChange: q => { i.qty = q; save(); bump(n => n + 1); } }))),
+      items.length ? KV('Subtotal', euro(bagSum(order, bag))) : null),
+    Card(KV('Estimated weight', items.reduce((s, i) => s + i.qty, 0) + ' kg'), Head('Sourced from', [...new Set(items.map(i => (productByName(i.name) || {}).farm).filter(Boolean))].join(', ') || 'Local farms'), KV('Ready for pick up', when(order).replace(/, \d\d:\d\d$/, ''))),
+    LinkCard('explore.html', Head('Add more items', 'Back to Explore')),
+    Btn('Remove bag', { onClick: remove }));
+});
+const notFound = () => h(Summary, { heading: 'Bag not found', action: Btn('Back to your bags', { href: 'bag.html' }) }, Card(h('p', null, 'This bag no longer exists.')));
+</script>

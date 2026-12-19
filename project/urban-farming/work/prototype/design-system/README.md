@@ -4,7 +4,7 @@
 |---|---|
 | `tokens/` | Colours, spacing, type, fonts |
 | `components/` | Wrappers around the library, by type, and layout CSS |
-| `library/` | The vendor bundle and its patch |
+| `library/` | Vendored React and MUI |
 | `docs/` | The documentation page and the token audit |
 | `tests/` | The token check and component tests |
 
@@ -35,7 +35,7 @@ and open http://localhost:4341/design-system/tests/test.html (components) and ht
 | `Head(title, sub)` | Section heading |
 | `KV(label, value)`, `Line()` | Facts and totals |
 | `Btn(text, { href, onClick })` | The main action |
-| `FabBtn({ label, href, onClick })` | A floating add |
+| `FloatingBtn({ label, href, onClick })` | A floating add |
 | `Radio({ name, value, checked, onChange, text, sub })` | One of several |
 | `Checkbox({ id, checked, onChange, text, sub, disabled })` | On or off, and lists |
 | `Toggle({ pressed, onChange, text })` | A filter |
@@ -46,25 +46,19 @@ and open http://localhost:4341/design-system/tests/test.html (components) and ht
 | `Notice({ severity, text })` | A message for the screen |
 | `Meta({ title, sub })` | Name and detail |
 | `Photo({ src, alt, ratio })` | A picture |
-| `Items(order)`, `Totals(order)` | The order |
+| `ItemList(order)`, `SumList(order)` | The order |
 | `EventCard({ title, details, price, tag, onJoin })` | An activity |
-| `HomeBar({ address, href })`, `NavBar` | Used through `page({ home, tab })` |
+| `LocationBar({ address, href })`, `NavBar` | Used through `page({ home, tab })` |
 | `LinkCard(href, ...children)` | A card that opens another screen, with a chevron |
 | `MapImg()` | The market map |
-| `ItemRow({ item, detail, onQty })` | A cart line, with quantity when `onQty` is given |
-| `ProductCard({ item, detail, description, href })` | A product that opens |
+| `ListItem({ item, detail, onQty })` | A cart line, with quantity when `onQty` is given |
+| `MediaCard({ item, detail, description, href })` | A product that opens |
 | `Shelf({ heading, children })` | A sideways row |
-| `BuyBar({ text, extra, onClick })` | The buy action, through `page({ bar })` |
+| `ActionBar({ text, extra, onClick })` | The buy action, through `page({ bar })` |
 
-## Library patch
+## Library
 
-`ItemRow`, `ProductCard`, `Shelf` and `BuyBar` need `library/patch-library.js`, which turns the library's fixed sample content into optional props. After every re-export of `library/vendor/ds-bundle.js`, run:
-
-```bash
-node design-system/library/patch-library.js
-```
-
-It stops with an error, writing nothing, if the library changed shape. `library/vendor/ds-bundle.original.js` is the unpatched copy from 8 December 2026.
+Components are MUI v5 (`library/vendor/mui.js`, UMD, `@mui/material` 5.18.0). `tokens/theme.js` builds the MUI theme from the CSS tokens, so `tokens.css` stays the only source of values; every screen is wrapped in `ThemeRoot` by `page()`. MUI v6 and later have no UMD build, so stay on v5 until the project gets a build step.
 
 ## Audit & Maintenance
 

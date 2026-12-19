@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Subscription', back: 'account.html' }, () => {
+  const [, bump] = React.useState(0);
+  const [msg, setMsg] = React.useState('');
+  const set = status => { put('sub', { status }); setMsg(status === 'cancelled' ? 'Subscription cancelled.' : ''); bump(n => n + 1); };
+  const s = subscription(), p = load('placed');
+  if (!s) return h(Summary, { heading: 'Subscriptions', action: Btn('Start weekly bag', { href: 'details.html' }) },
+    msg ? Notice({ severity: 'success', text: msg }) : null,
+    Card(Head('No active subscription', 'Subscribe to get a curated bag of fresh produce delivered every week.')));
+  const paused = s.status === 'paused';
+  const plan = [['Size', `${s.size} (3 kg)`], ['Delivery', place(p || order) || 'Pick up at market stall'], ['Frequency', 'Every week'], ['Billing', `${euro(s.price)}/week`, 'Next charge: ' + (paused ? 'Paused' : NEXT_DELIVERY)], ['Payment Method', PAY[(p || order).pay]]];
+  const pill = (label, aria, props) => h(M.Button, { variant: 'contained', fullWidth: true, 'aria-label': aria, ...props }, label);
+  return h(Summary, { heading: 'Your weekly harvest', quiet: true },
+    SectionLabel('YOUR NEXT BAG'),
+    h('div', { className: 'darkcard' }, h('strong', null, 'Late Summer Harvest'), h('span', null, 'Carrots · Beetroots · Kale · Lettuce · Apples'),
+      h('div', { className: 'withicon' }, h(Icon, { d: ICONS.calendar }), paused ? 'Paused' : NEXT_DELIVERY),
+      h('div', { className: 'two' }, pill('Swap items', 'Swap items', { href: 'details.html' }),
+        h(M.Button, { variant: 'outlined', fullWidth: true, 'aria-label': paused ? 'Resume subscription' : 'Pause subscription', onClick: () => set(paused ? 'active' : 'paused'), sx: { color: 'common.white', borderColor: 'primary.light' } }, paused ? 'Resume' : 'Pause'))),
+    SectionLabel('YOUR PLAN'),
+    h('div', { className: 'list plan' }, ...plan.map(([k, v, extra]) => h('div', { className: 'planline', key: k }, h('div', null, h('strong', null, k), h('div', { className: 'muted' }, v), extra ? h('div', { className: 'muted' }, extra) : null), h('a', { href: '#', className: 'see', 'aria-label': 'Edit ' + k }, 'Edit')))),
+    h(M.Button, { color: 'error', variant: 'text', onClick: () => set('cancelled'), 'aria-label': 'Cancel subscription' }, 'Cancel subscription'));
+});
+</script>

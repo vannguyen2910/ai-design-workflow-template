@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/find-food.html. Tab title is PASS or FAIL n.
+     Opens the real screens of the find-food prototype in a frame and checks the rules in prototypes/find-food/flow.md. -->
+<script src="../../templates/page.js" data-data="../../prototypes/find-food/data/data.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:390px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 40; i++) { try { if (fn()) return; } catch (e) {} await wait(100); } throw new Error('timeout: ' + what); };
+// Seeds sessionStorage (shared with the frame), opens a screen and waits until it has drawn. file may carry a query: 'farm.html?f=x'.
+const open = async (file, seed = {}) => {
+  sessionStorage.clear();
+  sessionStorage.setItem('find-food:order', JSON.stringify({ ...NEW(), ...seed }));
+  const t = Date.now();
+  frame.src = `../../prototypes/find-food/screens/${file}${file.includes('?') ? '&' : '?'}t=${t}`;
+  await until(() => frame.contentWindow.location.search.endsWith('t=' + t) && frame.contentDocument.querySelector('main h1'), file);
+  return frame.contentDocument;
+};
+const text = d => d.querySelector('main').textContent;
+const farmLinks = d => [...d.querySelectorAll('main a[href^="farm.html"]')];
+const type = (d, input, value) => { // React ignores .value=; use the native setter then fire input
+  Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, value);
+  input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+};
+const toggle = (d, name) => d.querySelector(`button[aria-label="${name}"]`);
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+
+addEventListener('load', async () => {
+  await test('welcome leads to the profile', async () => {
+    const d = await open('welcome.html');
+    ok(d.querySelector('main a[href="profile.html"]'), 'no link to profile.html');
+  });
+  // Flow: "If user skips -> default map loads unfiltered".
+  await test('skipping the profile shows every farm', async () => {
+    const d = await open('farms.html');
+    ok(farmLinks(d).length === FARMS.length, 'farms shown: ' + farmLinks(d).length);
+    ok([...d.querySelectorAll('button[aria-pressed]')].every(b => b.getAttribute('aria-pressed') === 'false'), 'a filter is on');
+  });
+  await test('diet and budget from the profile start the filters', async () => {
+    const d = await open('farms.html', { profile: { diet: 'vegan', budget: 'low', postcode: '10967' } });
+    ok(toggle(d, 'Vegan').getAttribute('aria-pressed') === 'true', 'Vegan is not on');
+    ok(toggle(d, 'Budget').getAttribute('aria-pressed') === 'true', 'Budget is not on');
+    const want = FARMS.filter(f => f.vegan && f.price <= 2);
+    ok(farmLinks(d).length === want.length && want.every(f => text(d).includes(f.name)), 'wrong farms: ' + farmLinks(d).length);
+  });
+  // Flow: "If no farms nearby -> More farms coming soon + notify me".
+  await test('a postcode without farms says so and offers Notify me', async () => {
+    const d = await open('farms.html', { profile: { diet: 'any', budget: 'any', postcode: '80331' } });
+    ok(farmLinks(d).length === 0, 'farms shown');
+    ok(text(d).includes('More farms coming soon'), 'no coming soon message');
+    [...d.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Notify me').click();
+    await until(() => /We will tell you when a farm opens near you\./.test(text(d)), 'notify confirmation');
+  });
+  await test('a search with no match offers Clear search', async () => {
+    const d = await open('farms.html');
+    type(d, d.querySelector('#q'), 'zzz');
+    await until(() => text(d).includes('No farm matches'), 'no match message');
+    [...d.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Clear search').click();
+    await until(() => farmLinks(d).length === FARMS.length, 'all farms back');
+  });
+  await test('a bad postcode stays on the profile and keeps focus', async () => {
+    for (const bad of ['', '1234']) {
+      const d = await open('profile.html');
+      type(d, d.querySelector('#postcode'), bad);
+      d.querySelector('form').requestSubmit();
+      await until(() => text(d).includes('Enter a 5-digit postcode.'), 'postcode error for "' + bad + '"');
+      ok(d.activeElement.id === 'postcode', 'focus is not on the postcode');
+      ok(frame.contentWindow.location.pathname.endsWith('/profile.html'), 'left the profile');
+    }
+  });
+  await test('a valid profile is saved and opens the farms screen', async () => {
+    const d = await open('profile.html');
+    d.querySelector('input[type=radio][value=vegan]').click();
+    type(d, d.querySelector('#postcode'), '10967');
+    d.querySelector('form').requestSubmit();
+    await until(() => frame.contentWindow.location.pathname.endsWith('/farms.html'), 'farms.html');
+    const p = JSON.parse(sessionStorage.getItem('find-food:order')).profile;
+    ok(p.diet === 'vegan' && p.postcode === '10967', 'profile: ' + JSON.stringify(p));
+  });
+  await test('a farm shows story, harvest and pick up points', async () => {
+    const f = FARMS[0], d = await open('farm.html?f=' + f.id);
+    for (const t of [f.story, f.harvest[0], f.pickups[0][1], 'Harvest schedule', 'Pick up points']) ok(text(d).includes(t), 'missing: ' + t);
+    const x = await open('farm.html?f=nope');
+    ok(text(x).includes('Farm not found'), 'unknown farm is not explained');
+  });
+  await test('saving a farm puts it in favourites', async () => {
+    const empty = await open('favourites.html');
+    ok(text(empty).includes('You have not saved a farm yet.'), 'empty favourites is not explained');
+    const f = FARMS[1], d = await open('farm.html?f=' + f.id);
+    [...d.querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Save farm').click();
+    await until(() => text(d).includes('Saved to favourites.'), 'saved message');
+    ok(JSON.parse(sessionStorage.getItem('find-food:order')).saved.includes(f.id), 'not stored');
+    const s = JSON.parse(sessionStorage.getItem('find-food:order'));
+    const fav = await open('favourites.html', s);
+    ok(farmLinks(fav).length === 1 && text(fav).includes(f.name), 'favourites: ' + text(fav));
+  });
+  await test('no sideways scroll at 320 and 768', async () => {
+    for (const w of [320, 768]) {
+      frame.style.width = w + 'px';
+      for (const file of ['welcome.html', 'profile.html', 'farms.html', 'farm.html?f=' + FARMS[0].id, 'favourites.html']) {
+        const d = await open(file, { saved: [FARMS[0].id] });
+        ok(d.documentElement.scrollWidth <= w, `${file} at ${w}px scrolls sideways (${d.documentElement.scrollWidth}px)`);
+      }
+    }
+    frame.style.width = '390px';
+  });
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favourites · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Favourites', tab: 4, hrefs: HREFS }, () => h(Browse, { heading: 'Favourites', empty: 'You have not saved a farm yet. Open Explore, choose a farm and tap Save farm.' },
+  FARMS.filter(f => order.saved.includes(f.id)).map(f => LinkCard('farm.html?f=' + f.id, Head(f.name, `${f.area} · ${f.km} km · ${f.days}`)))));
+</script>

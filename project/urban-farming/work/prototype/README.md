@@ -1,6 +1,6 @@
 # Urban Farm Prototype
 
-Clickable prototype of the Cart to Payment flow. The full 16-screen version is in `archive/`.
+Showcase and prototypes for the Urban Farm course demo. Two pages: `showcase/kit.html` (the One View, the templates, every screen, and how to copy the kit) and `showcase/prototypes.html` (each prototype, built from a user flow). The built prototype is the checkout flow (Cart to Order placed). The full 16-screen version is in `archive/`.
 
 ## What it is for
 
@@ -14,13 +14,13 @@ Clickable prototype of the Cart to Payment flow. The full 16-screen version is i
 python3 -m http.server 4341
 ```
 
-Run it in this folder, then open http://localhost:4341/screens/cart.html
+Run it in this folder, then open http://localhost:4341/showcase/kit.html or http://localhost:4341/showcase/prototypes.html (the checkout prototype starts at http://localhost:4341/prototypes/urban-farm/screens/cart.html).
 
 ## Words
 
-- **Screen:** what the person actually sees, with real content (`screens/cart.html`).
+- **Screen:** what the person actually sees, with real content (`prototypes/urban-farm/screens/cart.html`).
 - **Template:** how one type of screen is arranged, without content (`templates/summary.js`).
-- **Pattern:** how one user problem is solved and how it behaves (`patterns/delivery-choice.md`).
+- **Pattern:** how one user problem is solved and how it behaves (`patterns/navigation.md`).
 
 ## Folders
 
@@ -32,8 +32,17 @@ Run it in this folder, then open http://localhost:4341/screens/cart.html
 | `templates/` | Layout: `page.js` is the shell, `form.js` and `summary.js` are screen types |
 | `KNOWN-GAPS.md` | What is not done |
 | `patterns/` | How it behaves |
-| `data/` | Data the screens share |
-| `screens/` | The built screens (`screens/assets/` holds the map the library loads) |
+| `showcase/` | The two pages students open (`kit.html`, `prototypes.html`); `manifest.js` lists the templates and prototypes |
+| `tools/` | `new-prototype.js` makes the folder for the next prototype |
+| `prototypes/<name>/` | One folder per prototype: `flow.md`, `data/data.js`, `screens/` (`screens/assets/` holds the map the library loads) |
 | `assets/` | Images used in screens |
 | `research/` | Test findings and project notes (older paths inside) |
 | `archive/` | The two bundled HTML files |
+
+## Add a prototype
+
+```bash
+node tools/new-prototype.js <name> "<the question it answers>"
+```
+
+It makes `prototypes/<name>/` and adds it to `showcase/manifest.js`. Write `flow.md` from `docs/user-flow.md` first, then build one screen at a time from the One View. `node design-system/tests/check.js` fails when a screen, the manifest and `flow.md` disagree.

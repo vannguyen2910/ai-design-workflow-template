@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check out · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needItems();
+page({ title: 'Check out', back: 'cart.html' }, () => {
+  const curated = order.items.filter(i => i.plan), single = order.items.filter(i => !i.plan);
+  const rows = [curated.length && ['Curated bag', curated], single.length && ['Individual bag', single]].filter(Boolean);
+  const sum = l => l.reduce((s, i) => s + i.qty * i.price, 0);
+  return h(Summary, { heading: 'Check Out', action: Btn('Check out', { href: 'payment.html' }) },
+    Card(Head('Summary', order.items.length + ' items'),
+      ...rows.map(([name, l]) => h('div', { className: 'row', key: name }, h('img', { src: `${ROOT}assets/images/${l[0].img}.jpeg`, alt: '' }), h('span', null, name), h('strong', null, euro(sum(l))))),
+      fee(order) ? h('div', { className: 'row', key: 'fee' }, h('span', null, 'Fee'), h('strong', null, euro(fee(order)))) : null,
+      h(Line), h('div', { className: 'row total' }, h('span', null, 'Total'), h('strong', null, euro(total(order))))),
+    h('a', { className: 'card link', href: 'delivery.html' }, Head('Delivery type'),
+      h('div', { className: 'pick' }, h('div', null, h('strong', null, order.method === 'delivery' ? 'Delivery to your door' : 'Pick up at market stall'),
+        h('div', { className: 'muted' }, (order.method === 'delivery' ? order.address || 'No address yet' : `${order.stall} | ${STALLS[order.stall]}`)), h('div', { className: 'muted' }, when(order))), h(Icon, { d: ICONS.chevron })),
+      order.method === 'pickup' ? h(MapImg) : null),
+    h('div', { className: 'card' }, h('div', { className: 'pick' }, Head('Payment method'), h('a', { href: 'payment.html', className: 'see' }, 'See all')),
+      h('a', { className: 'pick pay', href: 'payment.html' }, h('div', null, h('strong', null, PAY[order.pay])), h(Icon, { d: ICONS.chevron }))));
+});
+</script>

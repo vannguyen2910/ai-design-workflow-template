@@ -3,6 +3,7 @@ Applies when: you start any task.
 Why: effort spent outside the tested flow answers no research question.
 
 ## Do
+- Each prototype states its own question, viewer and next step in its `flow.md`; the lines below are the checkout prototype's.
 - Real flow: Cart → Check out → Delivery type → Payment → Order placed.
 - Treat items, order number and QR code as sample data. "Today" is 18 July 2026.
 - Match the phone screens on the Figma page "Urban Farm - Design".

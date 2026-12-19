@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create account · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Create account', back: 'onboarding.html' }, () => {
+  const [v, setV] = React.useState({ name: '', email: '', password: '' });
+  const [err, setErr] = React.useState({});
+  const set = k => value => setV(old => ({ ...old, [k]: value }));
+  const submit = e => {
+    e.preventDefault();
+    const bad = {};
+    if (!v.name.trim()) bad.name = 'Enter your full name.';
+    if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) bad.email = 'Enter an email like name@example.com.';
+    if (v.password.length < 8) bad.password = 'Use at least 8 characters.';
+    setErr(bad);
+    const first = ['name', 'email', 'password'].find(k => bad[k]);
+    if (first) return document.getElementById(first).focus();
+    put('user', { name: v.name.trim(), email: v.email.trim() });
+    location.href = 'home.html';
+  };
+  return h(Form, { heading: 'Create your account', button: 'Create account', onSubmit: submit },
+    Card(Head('Your details', 'Set up your profile to start getting fresh, local produce delivered.'),
+      h(Field, { id: 'name', label: 'Full name', value: v.name, onChange: set('name'), error: err.name }),
+      h(Field, { id: 'email', label: 'Email', value: v.email, onChange: set('email'), error: err.email }),
+      h(Field, { id: 'password', label: 'Password', value: v.password, onChange: set('password'), error: err.password, secret: true })),
+    Btn('Continue with Google', { variant: 'outlined', href: 'home.html' }),
+    LinkCard('home.html', Head('Log in', 'Already have an account?')));
+});
+</script>

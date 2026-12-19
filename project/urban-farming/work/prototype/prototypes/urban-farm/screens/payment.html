@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Payment method · Urban Farm</title>
 <body>
-<script src="../templates/page.js"></script>
+<script src="../../../templates/page.js"></script>
 <script>
 needItems();
 page({ title: 'Payment method', back: 'checkout.html' }, () => {
@@ -23,14 +23,15 @@ page({ title: 'Payment method', back: 'checkout.html' }, () => {
     }
     setErr(bad);
     if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
-    sessionStorage.setItem('placed', JSON.stringify({ ...order, id: 'UF-1001' }));
+    put('placed', { ...order, id: 'UF-1001' });
     order.items = []; save();
     location.replace('placed.html');
   };
   const field = (id, label, secret) => h(Field, { id, label, secret, value: v[id], error: err[id], onChange: x => setV(old => ({ ...old, [id]: x })) });
-  return h(Form, { heading: 'Payment', button: 'Pay ' + euro(total(order)), onSubmit: submit },
-    Card(Head('Payment method', 'Choose how you pay'), ...Object.entries(PAY)
+  return h(Form, { heading: 'Payment method', button: 'Complete', onSubmit: submit },
+    Card(Head('Payment method'), ...Object.entries(PAY)
       .map(([value, text]) => h(Radio, { key: value, name: 'pay', value, text, checked: pay === value, onChange: choose }))),
-    pay === 'card' ? Card(Head('Pay by card', 'Test values only: 4242 4242 4242 4242'), field('number', 'Card number'), field('expiry', 'Expiry (MM/YY)'), field('cvv', 'CVV', true)) : null);
+    pay === 'card' ? null : Card(Head('Total ' + euro(total(order))), h('p', { className: 'muted' }, "You'll confirm in the next step")),
+    pay === 'card' ? Card(Head('Pay by card', 'Visa, Master Card'), field('number', 'Account number'), field('expiry', 'Expired date (MM/YY)'), field('cvv', 'CVV', true), h('p', { className: 'muted' }, 'Test values only: 4242 4242 4242 4242')) : null);
 });
 </script>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Welcome' }, () => h(Summary, { heading: 'A curated bag, every week', action: Btn('Get started', { href: 'signup.html' }) },
+  Card(Head('Fresh from urban farms near you', 'Picked within a day of your pick up')),
+  Card(Head('Support your local growers', 'Every bag pays the farm that grew it')),
+  Card(Head('Pause any time', 'Skip a week or stop when you like')),
+  LinkCard('home.html', Head('Skip', 'Look around first'))));
+</script>

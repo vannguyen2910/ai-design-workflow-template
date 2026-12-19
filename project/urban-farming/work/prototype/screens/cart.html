@@ -1,12 +1,4 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your cart · Urban Farm</title>
-<body>
-<script src="../templates/page.js"></script>
-<script>
-page({ title: 'Your cart' }, () => order.items.length
-  ? h(Summary, { heading: `Your Cart (${order.items.length})`,action: Btn('Check out', { href: 'checkout.html' }) },
-      Card(Items(order), h(Line), KV('Subtotal', euro(subtotal(order)))))
-  : h(Summary, { heading: 'Your cart is empty', action: Btn('Restart demo', { onClick: () => { sessionStorage.clear(); location.reload(); } }) }));
-</script>
+<meta charset="utf-8"><meta http-equiv="refresh" content="0; url=../prototypes/urban-farm/screens/cart.html">
+<title>Moved</title>
+<p>This screen moved: <a href="../prototypes/urban-farm/screens/cart.html">prototypes/urban-farm/screens/cart.html</a></p>

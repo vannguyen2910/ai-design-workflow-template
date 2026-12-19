@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order placed · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const o = load('placed');
+page({ title: 'Order placed', back: 'cart.html' }, () => !o ? h('p', null, 'No recent order.') : h(Summary, { heading: 'Your order is placed!', action: Btn('Return to my order', { href: 'order-detail.html?o=' + o.id }) },
+  Card(
+    o.method === 'pickup' ? [h('div', { key: 'c' }, Head('Your pick up code')), h('img', { key: 'q', className: 'qr', src: '../../../assets/images/qr.png', alt: 'Pick up code ' + o.id })] : null,
+    Head('Order information'),
+    KV(o.method === 'delivery' ? 'Delivery date' : 'Pick up date', when(o).replace(/^(.*), (\d\d:\d\d)$/, '$2 | $1')), h(Line),
+    ...(o.method === 'delivery' ? [] : [KV('Market stall', o.stall), h(Line, { key: 'l1' })]),
+    KV('Address', o.method === 'delivery' ? o.address : STALLS[o.stall]),
+    o.method === 'pickup' ? h(MapImg) : null, h(Line),
+    h('div', { className: 'row total' }, h('span', null, 'Total'), h('strong', null, euro(total(o))))),
+  h('h2', { className: 'sect' }, 'Your Cart'),
+  Card(Head('Items', 'Order number ' + o.id), ...ItemList(o)),
+  subscription() ? LinkCard('subscription.html', Head('Manage subscription', 'Your weekly harvest')) : null));
+</script>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/showcase.html. Tab title is PASS or FAIL n.
+     Opens showcase/kit.html and showcase/prototypes.html in a frame and checks it against showcase/manifest.js. -->
+<script src="../../showcase/manifest.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:1280px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 60; i++) { if (fn()) return; await wait(100); } throw new Error('timeout: ' + what); };
+const open = async (page, w = 1280) => {
+  frame.style.width = w + 'px';
+  const t = Date.now();
+  frame.src = `../../showcase/${page}.html?t=${t}`;
+  await until(() => frame.contentWindow.location.search === '?t=' + t && frame.contentDocument.querySelector('main section'), page + ' drawn');
+  return frame.contentDocument;
+};
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+const total = PROTOTYPES.reduce((n, p) => n + p.screens.length, 0);
+
+addEventListener('load', async () => {
+  const k = await open('kit');
+  await test('kit sections in order', async () => {
+    const ids = [...k.querySelectorAll('main > section')].map(x => x.id);
+    ok(ids.join() === 'one-view,templates,screens,copy-kit', ids.join());
+  });
+  await test('every manifest screen has a frame', async () => {
+    ok(k.querySelectorAll('#screens .device iframe').length === total, 'frames: ' + k.querySelectorAll('#screens .device iframe').length + ', screens: ' + total);
+  });
+  await test('each template says which screens use it, or that none does', async () => {
+    const cards = [...k.querySelectorAll('#templates article')];
+    ok(cards.length === TEMPLATES.length, 'template cards: ' + cards.length);
+    for (const t of TEMPLATES) {
+      const card = cards.find(c => c.textContent.includes(t.name + '.js')), users = t.name === 'page' ? total : PROTOTYPES.flatMap(p => p.screens).filter(s => s.template === t.name).length;
+      ok(card, t.name + ' has no card');
+      ok(users ? /Used by:/.test(card.textContent) : /not used by any screen yet/i.test(card.textContent), t.name + ': wrong usage line');
+    }
+  });
+  await test('copy-kit lists every kit path', async () => {
+    const t = k.querySelector('#copy-kit').textContent;
+    for (const x of KIT) ok(t.includes(x.path), 'missing ' + x.path);
+    ok(t.includes('new-prototype.js'), 'no step that makes a prototype');
+  });
+  const p = await open('prototypes');
+  await test('prototypes page has only prototypes', async () => {
+    const ids = [...p.querySelectorAll('main > section')].map(x => x.id);
+    ok(ids.join() === 'prototypes', ids.join());
+    ok(!p.querySelector('#screens, #templates, #one-view'), 'kit sections leaked in');
+  });
+  await test('each prototype shows question, source and a running frame', async () => {
+    for (const q of PROTOTYPES) {
+      const card = p.querySelector(`#prototypes [data-prototype="${q.id}"]`);
+      ok(card, q.id + ' has no card');
+      ok(card.textContent.includes(q.question), q.id + ': question missing');
+      ok(card.textContent.includes(q.source), q.id + ': source missing');
+      if (!q.screens.length) { ok(card.textContent.includes('No screens yet.'), q.id + ': empty prototype should say so'); continue; }
+      ok(!card.querySelector('.flow, .step'), q.id + ': the flow diagram was removed');
+      const frames = card.querySelectorAll('iframe');
+      ok(frames.length === 1 && frames[0].src.endsWith('screens/' + q.start), q.id + ': one running frame at ' + q.start);
+    }
+  });
+  await test('phone frames have a phone ratio', async () => {
+    for (const page of ['kit', 'prototypes']) for (const d of (await open(page)).querySelectorAll('.device')) {
+      const r = d.getBoundingClientRect();
+      ok(r.height / r.width > 1.9 && r.height / r.width < 2.4, `frame ratio ${(r.height / r.width).toFixed(2)}, a phone is about 2.1`);
+    }
+  });
+  await test('no frame is broken', async () => {
+    const srcs = [...new Set([...k.querySelectorAll('iframe'), ...p.querySelectorAll('iframe')].map(f => f.src))];
+    ok(srcs.length > 0, 'no frames');
+    for (const x of srcs) ok((await fetch(x)).ok, 'cannot load ' + x);
+  });
+  await test('no sideways scroll at 320 and 1280', async () => {
+    for (const page of ['kit', 'prototypes']) for (const w of [320, 1280]) {
+      const x = await open(page, w);
+      ok(x.documentElement.scrollWidth <= w, `${page} scrolls sideways at ${w}px (${x.documentElement.scrollWidth}px)`);
+    }
+  });
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

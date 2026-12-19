@@ -3,7 +3,9 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..', '..');
 const tokens = new Set(fs.readFileSync(path.join(root, 'design-system/tokens/tokens.css'), 'utf8').match(/--[\w-]+(?=\s*:)/g));
 const list = (dir, ext) => fs.readdirSync(path.join(root, dir)).filter(f => f.endsWith(ext)).map(f => `${dir}/${f}`);
-const files = ['design-system/components/components.css', ...list('design-system/components', '.js'), 'design-system/docs/design-system.html', ...list('templates', '.js'), ...list('screens', '.html')];
+// every prototype keeps its screens in prototypes/<name>/screens
+const listScreens = () => fs.readdirSync(path.join(root, 'prototypes')).filter(n => fs.existsSync(path.join(root, 'prototypes', n, 'screens'))).flatMap(n => list(`prototypes/${n}/screens`, '.html'));
+const files = ['design-system/components/components.css', ...list('design-system/components', '.js'), 'design-system/docs/design-system.html', ...list('templates', '.js'), ...listScreens(), 'showcase/showcase.js', 'showcase/showcase.css'];
 let bad = 0;
 for (const f of files) fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
   const found = [
@@ -26,9 +28,46 @@ for (const f of rules) {
   if (!index.includes(f)) fail(f, 'not listed in AGENTS.md');
 }
 // AGENTS.md: every app screen is page() with one of the templates
-for (const f of list('screens', '.html')) {
+for (const f of listScreens()) {
   const text = fs.readFileSync(path.join(root, f), 'utf8');
   if (!/\bpage\(/.test(text)) fail(f, 'does not call page()');
   if (!/\bh\((Summary|Form|Browse)\b/.test(text)) fail(f, 'uses no template (Summary, Form or Browse)');
 }
+// showcase/manifest.js is the one list of templates and prototypes; it must match the files on disk
+const manifestPath = path.join(root, 'showcase/manifest.js');
+if (!fs.existsSync(manifestPath)) fail('showcase/manifest.js', 'not found');
+else {
+  const { TEMPLATES, PROTOTYPES } = new Function(fs.readFileSync(manifestPath, 'utf8') + '; return { TEMPLATES, PROTOTYPES }')();
+  const { KIT } = new Function(fs.readFileSync(manifestPath, 'utf8') + '; return { KIT }')();
+  for (const k of KIT) if (!fs.existsSync(path.join(root, k.path))) fail('showcase/manifest.js', `KIT lists ${k.path}, which does not exist`);
+  const names = TEMPLATES.map(t => t.name).sort().join(), onDisk = list('templates', '.js').map(f => path.basename(f, '.js')).sort().join();
+  if (names !== onDisk) fail('showcase/manifest.js', `TEMPLATES (${names}) differ from templates/*.js (${onDisk})`);
+  const called = { Summary: 'summary', Form: 'form', Browse: 'browse' };
+  const folders = fs.readdirSync(path.join(root, 'prototypes')).filter(n => fs.existsSync(path.join(root, 'prototypes', n, 'screens')));
+  for (const n of folders) if (!PROTOTYPES.some(p => p.id === n)) fail(`prototypes/${n}`, 'not in showcase/manifest.js');
+  for (const p of PROTOTYPES) {
+    const dir = `prototypes/${p.id}`;
+    if (!folders.includes(p.id)) { fail(dir, 'in manifest but no folder'); continue; }
+    const onDiskScreens = list(`${dir}/screens`, '.html').map(f => path.basename(f));
+    for (const f of onDiskScreens) if (!p.screens.some(s => s.file === f)) fail(`${dir}/screens/${f}`, 'not in showcase/manifest.js');
+    const flowFile = `${dir}/flow.md`;
+    const flow = fs.existsSync(path.join(root, flowFile)) ? fs.readFileSync(path.join(root, flowFile), 'utf8') : null;
+    if (flow === null) fail(flowFile, 'missing');
+    else for (const h of ['## Question', '## Viewer', '## Source', '## Steps']) if (!flow.split('\n').includes(h)) fail(flowFile, 'no ' + h);
+    for (const s of p.screens) {
+      if (!onDiskScreens.includes(s.file)) { fail(`${dir}/screens/${s.file}`, 'in manifest but no file'); continue; }
+      const m = fs.readFileSync(path.join(root, `${dir}/screens/${s.file}`), 'utf8').match(/\bh\((Summary|Form|Browse)\b/);
+      if (m && called[m[1]] !== s.template) fail(`${dir}/screens/${s.file}`, `manifest says ${s.template}, the screen calls ${called[m[1]]}`);
+      if (flow !== null && !flow.includes(s.file)) fail(flowFile, `Steps do not mention ${s.file}`);
+    }
+  }
+}
+// The Design System stays generic: no use-case words in components, templates, docs or patterns (the brand name is allowed).
+const USE_CASE = /\b(farms?|bags?|delivery|checkout|harvest|subscriptions?)\b/i;
+const generic = ['design-system/components/base.js', ...list('design-system/components', '.js'), 'design-system/docs/design-system.html', ...list('templates', '.js'), ...list('patterns', '.md')];
+for (const f of new Set(generic)) fs.readFileSync(path.join(root, f), 'utf8').split('\n').forEach((line, i) => {
+  if (/Example:|data-data=|UrbanFarmingDesignSystem|prototypes\/|\.\.\/\.\.|method: .delivery./.test(line)) return;
+  const m = line.replace(/Urban ?Farm(ing)?/gi, '').match(USE_CASE);
+  if (m) { bad++; console.log(`${f}:${i + 1}: use-case word "${m[0]}"`); }
+});
 process.exit(bad ? 1 : 0);

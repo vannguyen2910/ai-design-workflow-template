@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Your cart', back: 'explore.html' }, () => {
+  const [, bump] = React.useReducer(n => n + 1, 0);
+  const qty = (i, n) => { i.qty = n; save(); bump(); };
+  if (!order.items.length) return h(Summary, { heading: 'Your cart is empty', action: Btn('Restart demo', { onClick: () => { reset(); location.reload(); } }) },
+    Card(h('p', null, 'Add a curated bag or a few items to get started.'), Btn('Browse Explore', { href: 'explore.html' })));
+  const groups = [['This week’s harvest', order.items.filter(i => i.plan), 'Size: M'], ['Individual bag', order.items.filter(i => !i.plan), 'Weight: 50g']].filter(g => g[1].length);
+  return h(Summary, { heading: `Your Cart (${order.items.length})`, action: Btn('Check out', { href: 'checkout.html' }) },
+    ...groups.map(([title, list, detail], n) => h('div', { className: 'card', key: title },
+      h('div', { className: 'pick' }, Head(title, 'Total weight: ' + list.reduce((s, i) => s + i.qty, 0) + ' kg'), n === 0 ? h('a', { href: 'bag.html', className: 'see' }, 'Edit') : null),
+      ...list.map(i => h('div', { className: 'cartitem', key: i.name }, h('img', { src: `${ROOT}assets/images/${i.img}.jpeg`, alt: '' }),
+        h('div', null, h('strong', null, i.name), h('div', { className: 'small' }, detail), h('strong', { className: 'green' }, euro(i.price))),
+        h(Stepper, { label: i.name, value: i.qty, onChange: v => qty(i, v) }))),
+      h(Line), Checkbox({ id: 'weekly' + n, checked: false, onChange: () => {}, text: 'Weekly Subscription' }), h(Line),
+      KV('Price', euro(list.reduce((s, i) => s + i.qty * i.price, 0))))),
+    h('div', { className: 'row total grand' }, h('span', null, 'Total'), h('strong', null, euro(subtotal(order)))));
+});
+</script>

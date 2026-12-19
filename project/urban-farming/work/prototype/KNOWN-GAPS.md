@@ -9,26 +9,23 @@
 - Trailing icons in text fields: calendar, clock, card (Figma "Delivery type", "Payment method").
 - Owner decisions still open from `docs/figma/screen-diff.md`: form layout and titles, bags in the cart, where Total sits, button texts, date format.
 
-## Library limits
-- `HorizontalItem`, `HorizontalCard`, `CardSlider` and `ActionBottomBar` are patched in the local copy only (`design-system/library/patch-library.js`). Figma and the library's source do not have the change.
-- The heart on `BuyBar` is a picture, not a button.
-- `NavBar` does not show the cart count on screen; the library places its badge off screen. The link name has it.
-
 ## Component defects, not fixed
-- Dark mode: the page stays light (Figma's dark `background-neutral` is see-through), and the search, stepper icons, fields and bottom nav stay white.
-- The library's text field places an empty 40 px box at a fixed spot, which pushed the page wider than 320 px. `.field` now clips it. If trailing icons are ever drawn (see Not built), position them again.
-- `NavBar` tap areas are equal fifths and drift a few px from the drawn items.
-- Search: the caret starts over the magnifier icon.
-- With both `tab` and `bar`, a focused field can sit under the bar.
+- MUI icons are not vendored (the UMD has none): `ICONS` in `components/base.js` holds a few simple outline paths.
+- Dark mode: re-check every screen after the MUI move; the theme follows `[data-theme="dark"]`, the screens have not all been looked at.
 - `Browse` treats `false` as content; pass an array.
-- A long header title may still be clipped by the library's top bar.
-- `HomeBar` asks for an avatar image that does not exist; Notice icons are faint in light mode.
+- With both `tab` and `bar`, a focused field can sit under the bar.
 
 ## Contrast
 - In light mode `--primary-main` and `--error-main` now use the dark shades (end of `tokens.css`). Figma still has the lighter colours.
 - Only the pairs listed on design-system.html are measured; success, warning and info text are not.
 
 ## Placeholder
+- Checkout, 17 screens: the catalog has nine products that reuse two photos, and all cost €20,00 per kg (a piece is an eighth of that). The original's Activities and Favourite tabs, Continue with Google, Log in, the personal information, payments, notifications, privacy, FAQs and contact rows, Skip this week and the subscriber's edit of the weekly bag are not built. Cancel does not ask for confirmation. The account name comes from the signup in this tab only.
+- Find fresh food: the sample uses five invented farms, two photos and fixed distances. The bottom bar only works for Explore and Favourite. Step 1 of the flow (downloading the app) is not drawn. Notify me does not ask for an email address.
+- The two showcase pages draw their own phone bezel around each running screen (same tokens). Inside it a screen is under 640px wide, so the status bar and the screen's own frame do not show there. A classic scrollbar can show inside a frame on some systems.
+- The hub embeds the showcase in a frame about 520px high, so each phone scrolls inside it; open the showcase in its own window for the full view.
+- A prototype made with `tools/new-prototype.js` starts empty: the showcase says "No screens yet." until a screen is added to the manifest.
+- On windows wider than 40em (640px) each screen is drawn inside a phone frame with a fake status bar (9:41, signal, battery). It is for looking at the prototype on a laptop; the status bar is not a component and is hidden on phones. The frame is 844px tall and the screen scrolls inside it. The frame is not in Figma, and its colour (`--grey-800`) has no dark mode version.
 - Items, order number and QR code are sample data.
 - "Today" is fixed at 18 July 2026.
 

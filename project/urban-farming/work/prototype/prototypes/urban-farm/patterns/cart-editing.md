@@ -15,7 +15,7 @@
 | Last item | remove | Empty cart: no way into Check out |
 
 ## Must hold
-- Quantity is 1 to 99 `[to confirm]` and is saved in `data/order.js`.
+- Quantity is 1 to 99 `[to confirm]` and is saved in the prototype's `data/data.js`.
 
 ## Unknown
 - Stock limits.

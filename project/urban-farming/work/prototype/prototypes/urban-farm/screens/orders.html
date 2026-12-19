@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order history · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Order history', back: 'account.html' }, () => h(Browse, { heading: 'Order history', empty: 'No orders yet. Your placed orders will show up here.',
+  filters: orders().length ? null : Btn('Browse Explore', { href: 'explore.html' }) },
+  orders().map(o => h(React.Fragment, { key: o.id }, LinkCard('order-detail.html?o=' + o.id, Head('Order ' + o.id, `${when(o)} · ${euro(total(o))}`))))));
+</script>

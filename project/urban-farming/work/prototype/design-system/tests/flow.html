@@ -4,8 +4,8 @@
 <title>running</title>
 <body>
 <!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/flow.html. Tab title is PASS or FAIL n.
-     Opens the real screens in a frame and checks the checkout rules (patterns/payment-and-place-order.md, order-state.md). -->
-<script src="../../templates/page.js"></script>
+     Opens the real screens in a frame and checks the checkout rules (prototypes/urban-farm/patterns). -->
+<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
 <script>
 const results = [];
 const ok = (c, m) => { if (!c) throw new Error(m); };
@@ -16,10 +16,10 @@ const until = async (fn, what) => { for (let i = 0; i < 40; i++) { if (fn()) ret
 // Seeds sessionStorage (shared with the frame), then opens a screen and waits until it has drawn.
 const open = async (file, seed = {}, placed) => {
   sessionStorage.clear();
-  sessionStorage.setItem('order', JSON.stringify({ ...NEW(), ...seed }));
-  if (placed) sessionStorage.setItem('placed', JSON.stringify({ ...NEW(), ...placed, id: 'UF-1001' }));
+  sessionStorage.setItem('urban-farm:order', JSON.stringify({ ...NEW(), ...seed }));
+  if (placed) sessionStorage.setItem('urban-farm:placed', JSON.stringify({ ...NEW(), ...placed, id: 'UF-1001' }));
   const t = Date.now();
-  frame.src = `../../screens/${file}?t=${t}`;
+  frame.src = `../../prototypes/urban-farm/screens/${file}?t=${t}`;
   // location.search proves the new document replaced the previous test's screen
   await until(() => frame.contentWindow.location.search === '?t=' + t && frame.contentDocument.querySelector('main h1, main p'), file);
   return frame.contentDocument;
@@ -39,15 +39,15 @@ addEventListener('load', async () => {
     const d = await open('payment.html');
     d.querySelector('form').requestSubmit();
     await until(() => text(d).includes('Enter a card number of 13 to 19 digits.'), 'card error');
-    ok(!sessionStorage.getItem('placed'), 'an order was placed');
+    ok(!sessionStorage.getItem('urban-farm:placed'), 'an order was placed');
     ok(d.activeElement && d.activeElement.id === 'number', 'focus is not on the card number');
   });
   // Rule: an empty cart cannot reach checkout.
   await test('empty cart returns to Your Cart', async () => {
     for (const f of ['checkout.html', 'delivery.html', 'payment.html']) {
       sessionStorage.clear();
-      sessionStorage.setItem('order', JSON.stringify({ ...NEW(), items: [] }));
-      frame.src = `../../screens/${f}?t=${Date.now()}`;
+      sessionStorage.setItem('urban-farm:order', JSON.stringify({ ...NEW(), items: [] }));
+      frame.src = `../../prototypes/urban-farm/screens/${f}?t=${Date.now()}`;
       await until(() => frame.contentWindow.location.pathname.endsWith('/cart.html'), f + ' did not return to cart.html');
     }
   });
@@ -75,6 +75,19 @@ addEventListener('load', async () => {
       }
     }
     frame.style.width = '390px';
+  });
+  // Review Focus 2: Restart demo clears this prototype's state only.
+  await test('restart keeps other prototype state', async () => {
+    const d = await open('cart.html', { items: [] });
+    sessionStorage.setItem('other:order', '"keep"');
+    [...d.querySelectorAll('button')].find(b => /Restart demo/.test(b.textContent)).click();
+    await until(() => !sessionStorage.getItem('urban-farm:order') && frame.contentDocument.querySelector('main h1'), 'restart');
+    ok(sessionStorage.getItem('other:order') === '"keep"', 'the other prototype lost its state');
+  });
+  // Review Focus 1: the link students already have must keep working.
+  await test('old cart link redirects', async () => {
+    const t = await (await fetch('../../screens/cart.html')).text();
+    ok(t.includes('prototypes/urban-farm/screens/cart.html'), 'no redirect to the new path');
   });
   const failed = results.filter(r => r.startsWith('FAIL')).length;
   document.title = failed ? 'FAIL ' + failed : 'PASS';

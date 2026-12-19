@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your bags · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Individual bags', back: 'home.html', bar: order.items.length ? Btn('Continue to cart', { href: 'cart.html' }) : null }, () => {
+  const [, bump] = React.useState(0);
+  const names = bagNames(order);
+  const add = () => { order.bags = [...names, newBagName(order)]; save(); bump(n => n + 1); };
+  return h(Browse, { heading: 'Your individual bags', empty: "You don't have a bag yet. Add a few things to get started.",
+    filters: names.length ? Btn('+ New bag', { onClick: add }) : Btn('Browse Explore', { href: 'explore.html' }) },
+    names.map(b => { const n = inBag(order, b).length;
+      return h(React.Fragment, { key: b }, LinkCard('bag-detail.html?b=' + encodeURIComponent(b),
+        Head(b, n ? `${n} item${n === 1 ? '' : 's'}` : 'Add a few things to get started.'), n ? KV('Subtotal', euro(bagSum(order, b))) : null)); }));
+});
+</script>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/journey.html. Tab title is PASS or FAIL n.
+     The twelve screens around the checkout (onboarding to order history), opened for real in a frame. The checkout itself is flow.html. -->
+<script src="../../templates/page.js" data-data="../../prototypes/urban-farm/data/data.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:390px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 40; i++) { try { if (fn()) return; } catch (e) {} await wait(100); } throw new Error('timeout: ' + what); };
+const S = k => JSON.parse(sessionStorage.getItem('urban-farm:' + k) || 'null');
+// Seeds sessionStorage (shared with the frame): ord merges into a new order, extra puts other keys ({user, placed, sub}).
+const open = async (file, ord = {}, extra = {}) => {
+  sessionStorage.clear();
+  sessionStorage.setItem('urban-farm:order', JSON.stringify({ ...NEW(), ...ord }));
+  for (const [k, v] of Object.entries(extra)) sessionStorage.setItem('urban-farm:' + k, JSON.stringify(v));
+  const t = Date.now();
+  frame.src = `../../prototypes/urban-farm/screens/${file}${file.includes('?') ? '&' : '?'}t=${t}`;
+  await until(() => frame.contentWindow.location.search.endsWith('t=' + t) && frame.contentDocument.querySelector('main h1'), file);
+  return frame.contentDocument;
+};
+const text = d => d.querySelector('main').textContent;
+const path = () => frame.contentWindow.location.pathname.split('/').pop();
+const btn = (d, name) => [...d.querySelectorAll('button, a')].find(b => b.getAttribute('aria-label') === name);
+const type = (d, input, value) => {
+  Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, value);
+  input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+};
+const links = (d, start) => [...d.querySelectorAll(`main a[href^="${start}"]`)];
+const sub = (extra = {}) => ({ id: 'UF-1001', ...NEW(), items: [{ name: 'Late Summer Harvest', qty: 1, price: 24, img: 'img1', curated: true, plan: 'sub', size: 'M' }], ...extra });
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+
+addEventListener('load', async () => {
+  await test('onboarding offers Get started and Skip', async () => {
+    const d = await open('onboarding.html');
+    ok(text(d).includes('A curated bag, every week'), 'no headline');
+    ok(btn(d, 'Get started').getAttribute('href') === 'signup.html', 'Get started does not open signup.html');
+    ok(links(d, 'home.html').length === 1, 'no Skip to home.html');
+  });
+  await test('signup shows what is wrong, keeps what was typed and focuses the first bad field', async () => {
+    const d = await open('signup.html');
+    type(d, d.querySelector('#email'), 'anna');
+    d.querySelector('form').requestSubmit();
+    await until(() => text(d).includes('Enter your full name.'), 'name error');
+    ok(text(d).includes('Enter an email like name@example.com.') && text(d).includes('Use at least 8 characters.'), 'missing email or password error');
+    ok(d.activeElement.id === 'name', 'focus is not on the name');
+    ok(d.querySelector('#email').value === 'anna', 'typed email was lost');
+    ok(path() === 'signup.html', 'left the form');
+  });
+  await test('a valid signup stores the account and opens home', async () => {
+    const d = await open('signup.html');
+    type(d, d.querySelector('#name'), 'Anna Schmidt'); type(d, d.querySelector('#email'), 'anna@example.com'); type(d, d.querySelector('#password'), 'longenough');
+    d.querySelector('form').requestSubmit();
+    await until(() => path() === 'home.html', 'home.html');
+    ok(S('user').name === 'Anna Schmidt' && S('user').email === 'anna@example.com', 'user: ' + JSON.stringify(S('user')));
+  });
+  await test('home: start a weekly bag adds it to the cart and goes to checkout', async () => {
+    const d = await open('home.html');
+    ok(text(d).includes("This week's harvest") && text(d).includes('Havelland Collective') && text(d).includes('Seasonal harvest'), 'sections missing');
+    ok(links(d, 'bag.html').length === 1 && links(d, 'details.html').length === 1, 'no links to bag.html and details.html');
+    ok(links(d, 'product.html').length === 3, 'seasonal products: ' + links(d, 'product.html').length);
+    d.querySelector('input[type=radio][value=L]').click();
+    btn(d, 'Start weekly bag').click();
+    await until(() => path() === 'checkout.html', 'checkout.html');
+    const c = S('order').items.find(i => i.curated);
+    ok(c && c.size === 'L' && c.price === 34 && c.plan === 'sub', 'curated item: ' + JSON.stringify(c));
+  });
+  await test('home for a subscriber shows the next delivery instead of the offer', async () => {
+    const d = await open('home.html', {}, { placed: sub() });
+    ok(text(d).includes('Next delivery') && text(d).includes(NEXT_DELIVERY), 'no next delivery');
+    ok(!btn(d, 'Start weekly bag'), 'still offers a new weekly bag');
+  });
+  await test('explore lists every product, searches and filters by group', async () => {
+    const d = await open('explore.html');
+    ok(links(d, 'product.html').length === PRODUCTS.length, 'products: ' + links(d, 'product.html').length);
+    type(d, d.querySelector('#q'), 'rocket');
+    await until(() => links(d, 'product.html').length === 1, 'search narrows to one');
+    type(d, d.querySelector('#q'), 'zzz');
+    await until(() => text(d).includes('No product matches'), 'no match message');
+    btn(d, 'Clear search').click();
+    await until(() => links(d, 'product.html').length === PRODUCTS.length, 'all products back');
+    btn(d, 'Root vegetables').click();
+    await until(() => links(d, 'product.html').length === 3, 'one group is 3 products');
+  });
+  await test('product: add to a bag keeps it in that bag', async () => {
+    const p = productByName('Wild Rocket'), d = await open('product.html?p=' + encodeURIComponent(p.name));
+    for (const t of [p.name, p.farm, 'About this product', 'Harvested from', 'You might also like']) ok(text(d).includes(t), 'missing: ' + t);
+    d.querySelector('input[type=radio][name=bag][value="My bag"]').click();
+    btn(d, 'Increase Wild Rocket').click();
+    await wait(50); // let React draw quantity 2 before the next click, as a person would
+    btn(d, 'Add to bag').click();
+    await until(() => text(d).includes('Added to My bag.'), 'added message');
+    const i = S('order').items.find(x => x.name === 'Wild Rocket');
+    ok(i && i.qty === 2 && i.bag === 'My bag' && i.price === 20, 'item: ' + JSON.stringify(i));
+    ok(text(await open('product.html?p=nope')).includes('Product not found'), 'unknown product is not explained');
+  });
+  await test('product: a new bag needs a name', async () => {
+    const d = await open('product.html?p=Spinach');
+    d.querySelector('input[type=radio][name=bag][value="__new"]').click();
+    await until(() => d.querySelector('#bagname'), 'name field');
+    btn(d, 'Add to bag').click();
+    await until(() => text(d).includes('Name the new bag.'), 'name error');
+    type(d, d.querySelector('#bagname'), 'Sunday');
+    btn(d, 'Add to bag').click();
+    await until(() => text(d).includes('Added to Sunday.'), 'added to new bag');
+    ok(S('order').items.some(i => i.name === 'Spinach' && i.bag === 'Sunday'), 'not stored in Sunday');
+  });
+  await test('bags: list, new bag, and the empty state', async () => {
+    const d = await open('bag.html');
+    ok(text(d).includes('My bag') && text(d).includes('2 items'), 'bag summary: ' + text(d).slice(0, 80));
+    btn(d, '+ New bag').click();
+    await until(() => text(d).includes('Bag 2') && text(d).includes('Add a few things to get started.'), 'new empty bag');
+    const e = await open('bag.html', { items: [], bags: [] });
+    ok(text(e).includes("You don't have a bag yet.") && btn(e, 'Browse Explore'), 'empty bags are not explained');
+  });
+  await test('bag detail: rename, change quantity, remove the bag', async () => {
+    const d = await open('bag-detail.html?b=My%20bag');
+    btn(d, 'Increase Golden Potatoes').click();
+    await until(() => S('order').items.find(i => i.name === 'Golden Potatoes').qty === 2, 'quantity saved');
+    type(d, d.querySelector('#bagname'), '');
+    d.querySelector('form').requestSubmit();
+    await until(() => text(d).includes('Name the bag.'), 'name error');
+    type(d, d.querySelector('#bagname'), 'Weekly');
+    d.querySelector('form').requestSubmit();
+    await until(() => path() === 'bag.html', 'bag.html');
+    ok(S('order').items.every(i => i.bag === 'Weekly'), 'items not renamed: ' + JSON.stringify(S('order').items.map(i => i.bag)));
+    const r = await open('bag-detail.html?b=My%20bag');
+    btn(r, 'Remove bag').click();
+    await until(() => path() === 'bag.html', 'back to bags');
+    ok(S('order').items.length === 0 && !S('order').bags.includes('My bag'), 'bag not removed');
+    ok(text(await open('bag-detail.html?b=gone')).includes('This bag no longer exists.'), 'unknown bag is not explained');
+  });
+  await test('details: size, quantity, plan and extras reach the cart', async () => {
+    const d = await open('details.html');
+    for (const [n] of CONTENTS) ok(text(d).includes(n), 'missing in the bag: ' + n);
+    d.querySelector('input[type=radio][value=L]').click();
+    btn(d, 'Increase Late Summer Harvest').click();
+    d.querySelector('input[type=radio][value=single]').click();
+    d.querySelector('input[type=checkbox]').click();
+    d.querySelector('form').requestSubmit();
+    await until(() => path() === 'cart.html', 'cart.html');
+    const c = S('order').items.find(i => i.curated), e = S('order').items.filter(i => i.extra);
+    ok(c.size === 'L' && c.qty === 2 && c.plan === 'single' && c.price === 37.4, 'curated: ' + JSON.stringify(c));
+    ok(e.length === 1 && e[0].name === EXTRAS[0][0] && e[0].price === EXTRAS[0][1], 'extras: ' + JSON.stringify(e));
+  });
+  await test('account shows the name, links to orders and subscriptions, and logs out', async () => {
+    const d = await open('account.html', {}, { user: { name: 'Lena Fischer', email: 'lena@example.com' } });
+    ok(text(d).includes('Lena Fischer'), 'name not shown');
+    ok(links(d, 'orders.html').length === 1 && links(d, 'subscription.html').length === 1, 'links missing');
+    btn(d, 'Log out').click();
+    await until(() => path() === 'onboarding.html', 'onboarding.html');
+    ok(S('user') === null, 'user kept after log out');
+  });
+  await test('orders and order detail', async () => {
+    const empty = await open('orders.html');
+    ok(text(empty).includes('No orders yet.') && btn(empty, 'Browse Explore'), 'empty history is not explained');
+    const d = await open('orders.html', {}, { placed: sub() });
+    ok(links(d, 'order-detail.html?o=UF-1001').length === 1, 'order not listed');
+    const x = await open('order-detail.html?o=UF-1001', {}, { placed: sub() });
+    ok(text(x).includes('UF-1001') && text(x).includes('Late Summer Harvest') && text(x).includes('Total'), 'detail: ' + text(x).slice(0, 100));
+    ok(text(await open('order-detail.html?o=UF-9999', {}, { placed: sub() })).includes('Order not found.'), 'unknown order is not explained');
+  });
+  await test('subscription: none, active, paused, cancelled', async () => {
+    const none = await open('subscription.html');
+    ok(text(none).includes('No active subscription') && links(none, 'details.html').length >= 1, 'no empty state');
+    const d = await open('subscription.html', {}, { placed: sub() });
+    ok(text(d).includes('M (3 kg)') && text(d).includes(NEXT_DELIVERY), 'plan facts: ' + text(d).slice(0, 120));
+    btn(d, 'Pause subscription').click();
+    await until(() => text(d).includes('Paused') && btn(d, 'Resume subscription'), 'paused');
+    ok(S('sub').status === 'paused', 'pause not stored');
+    btn(d, 'Cancel subscription').click();
+    await until(() => text(d).includes('Subscription cancelled.'), 'cancelled');
+    ok(S('sub').status === 'cancelled', 'cancel not stored');
+  });
+  await test('no sideways scroll at 320 and 768', async () => {
+    const files = ['onboarding', 'signup', 'home', 'explore', 'details', 'product.html?p=Spinach', 'bag', 'bag-detail.html?b=My%20bag', 'account', 'orders', 'order-detail.html?o=UF-1001', 'subscription']
+      .map(f => f.includes('.html') ? f : f + '.html');
+    for (const w of [320, 768]) {
+      frame.style.width = w + 'px';
+      for (const f of files) {
+        const d = await open(f, {}, { placed: sub() });
+        ok(d.documentElement.scrollWidth <= w, `${f} at ${w}px scrolls sideways (${d.documentElement.scrollWidth}px)`);
+      }
+    }
+    frame.style.width = '390px';
+  });
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

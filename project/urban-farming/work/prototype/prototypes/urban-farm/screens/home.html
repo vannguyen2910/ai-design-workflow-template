@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ home: { address: 'Grimmstr. 10, 10967 Berlin', href: 'account.html' }, tab: 1, hrefs: HOME_HREFS }, () => {
+  const [size, setSize] = React.useState('M');
+  const sub = subscription();
+  const start = () => { addCurated(order, { size, plan: 'sub', qty: 1 }); save(); location.href = 'checkout.html'; };
+  const hero = { image: ROOT + 'assets/images/img1.jpeg', alt: 'The Late Summer Harvest bag', title: 'Late Summer Harvest', text: 'Carrots · Beetroots · Kale · Lettuce · Apples' };
+  const offer = sub
+    ? h(HeroCard, { ...hero, flag: sub.status === 'paused' ? 'PAUSED' : 'CONFIRMED' },
+        h('span', { className: 'chip' }, `Size ${sub.size} · ${euro(sub.price)} per week`),
+        h('h3', null, 'Next delivery'), h('p', null, sub.status === 'paused' ? 'Paused' : NEXT_DELIVERY),
+        h('div', { className: 'heroaction' }, Btn(sub.status === 'paused' ? 'Manage subscription' : 'Customize this week', { href: sub.status === 'paused' ? 'subscription.html' : 'details.html' })))
+    : h(HeroCard, { ...hero, flag: '10% OFF' },
+        h('span', { className: 'chip' }, 'Grünzeug Hermann & 2 other farms'),
+        h('h3', null, 'Choose your size'),
+        h('div', { className: 'sizes' }, ...Object.entries(SIZES).map(([s, [who, price]]) =>
+          h('label', { key: s, className: 'size' + (size === s ? ' on' : '') }, h('input', { type: 'radio', name: 'size', value: s, checked: size === s, onChange: () => setSize(s), 'aria-label': `${s} · ${who}`, className: 'vh' }),
+            h('b', null, s), h('span', null, who), h('strong', null, euro(price))))),
+        h('div', { className: 'startrow' }, h('strong', null, euro(SIZES[size][1]).replace(',00', '') + '/week'), h('div', null, Btn('Start weekly bag', { onClick: start }))),
+        h('a', { href: 'details.html' }, "See what's inside"));
+  return h(Summary, { heading: "This week's harvest" },
+    offer,
+    h('h3', { className: 'lead' }, 'or customize your own bag'),
+    h('a', { className: 'card link bagcard', href: 'bag.html' }, h('img', { src: ROOT + 'assets/images/img1.jpeg', alt: '' }),
+      h('div', null, Head('Individual bag', 'Pick exactly what you want'), h('strong', null, 'from ' + euro(12))), h('span', { className: 'pillbtn' }, 'Customize')),
+    h('div', { className: 'sect2' }, Head('Fresh groceries around the corner', 'See where you can find our pop-up stalls'), h(MapImg, { pins: [[17, 35], [48, 25], [66, 32], [42, 55], [28, 68], [58, 80], [78, 62]] }), h('a', { href: 'explore.html', className: 'see' }, 'See full map →')),
+    h('div', { className: 'sect2' }, Head('Farms in the area'), h('div', { className: 'hscroll' }, ...Object.entries(FARMS).map(([name, f], n) =>
+      h(InfoTile, { key: name, image: ROOT + `assets/images/img${n % 2 + 1}.jpeg`, title: name, rows: [['clock', f.hours], ['pin', f.address]] })))),
+    h('div', { className: 'sect2' }, Head('Seasonal harvest'), h('div', { className: 'hscroll' }, ...['Lady Blue Carrot', 'Wild Rocket', 'Golden Potatoes'].map(n => { const p = productByName(n);
+      return h(TileCard, { key: n, item: p, detail: p.sub, href: 'product.html?p=' + encodeURIComponent(n) }); }))));
+});
+</script>

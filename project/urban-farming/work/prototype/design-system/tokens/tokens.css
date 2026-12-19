@@ -902,6 +902,10 @@
   --line-h1: 48px;
   --z-bar: 10;
   --duration-short: 150ms;
+  /* Phone frame, shown only on wide windows so a screen reads as a phone, not a page. */
+  --phone-height: 844px;
+  --bezel: 12px;
+  --bezel-radius: 48px;
 }
 
 /* Contrast fix, light mode: Figma's main green and red are below WCAG AA 4.5:1 for text.

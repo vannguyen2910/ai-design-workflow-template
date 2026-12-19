@@ -3,8 +3,9 @@
 ## Always
 1. Colour, spacing, radius and type: only variables from `design-system/tokens/tokens.css`.
 2. Only library components, used through `design-system/components/`.
-3. Money, delivery, date and payment come from `data/order.js`.
+3. Money, delivery, date and payment come from the prototype's `data/data.js`.
 4. Follow `rules/done.md` before saying something is done.
+5. A new prototype starts with `node tools/new-prototype.js <name> "<question>"`; never copy another prototype's screens.
 
 ## Read before you…
 
@@ -15,4 +16,5 @@
 | Add or change a control | `rules/components.md`, `rules/accessibility.md` |
 | Add or change a screen | `rules/layout.md`, `rules/components.md`, `rules/states.md`, `rules/data-and-content.md`, `rules/accessibility.md` |
 | Write text or show a value | `rules/data-and-content.md` |
+| Start a prototype | `README.md` (Add a prototype), then that prototype's `flow.md` |
 | Finish | `rules/done.md` |

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const farm = farmById(new URLSearchParams(location.search).get('f'));
+page({ title: farm ? farm.name : 'Farm', back: 'farms.html', tab: 2, hrefs: HREFS }, () => {
+  const [saved, setSaved] = React.useState(!!farm && order.saved.includes(farm.id));
+  if (!farm) return h(Summary, { heading: 'Farm not found', action: Btn('Back to farms', { href: 'farms.html' }) }, Card(h('p', null, 'This farm is not in the list.')));
+  const keep = () => { if (!order.saved.includes(farm.id)) order.saved.push(farm.id); save(); setSaved(true); };
+  return h(Summary, { heading: farm.name, action: saved ? Btn('View favourites', { href: 'favourites.html' }) : Btn('Save farm', { onClick: keep }) },
+    Card(h(Photo, { src: ROOT + 'assets/images/' + farm.img + '.jpeg', alt: farm.name, ratio: '4:3' }), Head(farm.area, farm.km + ' km away · ' + PRICE_TEXT[farm.price]), h('p', null, farm.story)),
+    Card(Head('Harvest schedule'), ...farm.harvest.map(x => h('p', { key: x }, x))),
+    Card(Head('Pick up points'), ...farm.pickups.map(([name, address, times]) => h('div', { key: name }, KV(name, times), h('p', null, address)))),
+    saved ? Notice({ severity: 'success', text: 'Saved to favourites.' }) : null);
+});
+</script>

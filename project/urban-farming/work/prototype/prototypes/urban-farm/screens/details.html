@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The weekly bag · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: "This week's harvest bag", back: 'home.html' }, () => {
+  const [size, setSize] = React.useState('S');
+  const [plan, setPlan] = React.useState('sub');
+  const [qty, setQty] = React.useState(1);
+  const [extra, setExtra] = React.useState({});
+  const week = SIZES[size][1];
+  const submit = e => { e.preventDefault(); addCurated(order, { size, plan, qty, extras: EXTRAS.filter(([n]) => extra[n]) }); save(); location.href = 'cart.html'; };
+  const chip = (s, who) => h('label', { key: s, className: 'chipbtn' + (size === s ? ' on' : '') }, h('input', { type: 'radio', name: 'size', value: s, checked: size === s, onChange: () => setSize(s), 'aria-label': `${s} · ${who}`, className: 'vh' }), s);
+  const planRow = (value, title, lines, price) => h('label', { className: 'planrow', key: value }, h(M.Radio, { name: 'plan', value, checked: plan === value, onChange: () => setPlan(value), inputProps: { 'aria-label': title } }),
+    h('div', null, h('strong', null, title), ...lines), h('strong', { className: 'priceR' }, price));
+  return h(Form, { heading: 'Late Summer Harvest Bag', button: 'Add to cart', onSubmit: submit, plain: false,
+    hero: h('div', { className: 'bleed' }, h(Photo, { src: ROOT + 'assets/images/img1.jpeg', alt: 'The Late Summer Harvest bag', ratio: '1:1' })) },
+    Card(
+      h('div', { className: 'pick' }, Head('Size', 'Weight: 3 kg'), h('div', { className: 'chips' }, ...Object.entries(SIZES).map(([s, [who]]) => chip(s, who)))),
+      Line(), h('div', { className: 'pick' }, h('strong', null, 'Quantity'), h(Stepper, { label: 'Late Summer Harvest', value: qty, onChange: setQty })), Line(),
+      planRow('sub', 'Weekly Subscription', [h('span', { key: 'a', className: 'small' }, h('b', { className: 'green' }, 'Save over €80'), ' a year'), h('span', { key: 'b', className: 'small' }, 'Fresh from urban farms near you, every week'), h('span', { key: 'c', className: 'small' }, 'Pause any time')], euro(week) + ' /week'),
+      Line(), planRow('single', 'Single Order', [h('span', { key: 'a', className: 'small' }, 'One time purchase, no commitment')], euro(+(week * SINGLE_FACTOR).toFixed(2)))),
+    Card(Head(`Package size ${size}`, 'Weight: 3 kg'), ...CONTENTS.flatMap(([n, wt], i) => [i ? h(Line, { key: 'l' + i }) : null, KV(n, wt)])),
+    Card(Head('Extras', 'Weight: 2 kg for a box'),
+      ...EXTRAS.map(([n, price]) => h('div', { key: n, className: 'pick' }, h(Checkbox, { id: 'extra-' + n, checked: !!extra[n], onChange: on => setExtra(old => ({ ...old, [n]: on })), text: n }), h('strong', { className: 'green' }, '+ ' + euro(price))))),
+    h('div', { className: 'sect2' }, Head('Harvested from'), h('div', { className: 'hscroll' }, ...Object.entries(FARMS).map(([name, f], n) => h('div', { className: 'card', key: name }, h('img', { className: 'cover', src: ROOT + `assets/images/img${n % 2 + 1}.jpeg`, alt: '' }), h('strong', null, name), h('div', { className: 'muted' }, f.hours), h('div', { className: 'muted' }, f.address))))),
+    Card(Head('Plan ahead', "Preview next month's harvest before it ships."), h('p', { className: 'muted' }, 'Save over €80 a year with a weekly subscription.')),
+    Card(Head('About the curated bag'), h('p', null, "The Late Summer Harvest is a seasonal mix curated weekly from urban farms within your neighborhood, no imports, no cold storage, just what's ready to harvest right now. Each box is packed within 48 hours of picking, so produce arrives at peak freshness instead of days into a supply chain."), h('p', null, '• Fresh from urban farms near you, every week'), h('p', null, '• Pause any time')));
+});
+</script>

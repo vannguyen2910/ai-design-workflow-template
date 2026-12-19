@@ -2,6 +2,6 @@
 // Areas: one h1, cards of facts, one action.
 // Not for: typing or choosing (use form); looking around (use browse).
 // Required: heading. Optional: action (one only), cards as children.
-// Example: screens/cart.html
-const Summary = ({ heading, action, children }) =>
-  h(React.Fragment, null, h('h1', null, heading), children, action);
+// Example: prototypes/urban-farm/screens/cart.html
+const Summary = ({ heading, action, quiet, children }) =>
+  h(React.Fragment, null, h('h1', { className: quiet ? 'sr' : undefined }, heading), children, action);

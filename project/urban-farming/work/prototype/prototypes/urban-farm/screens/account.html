@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Account', back: 'home.html' }, () => {
+  const u = user() || { name: 'Anna Schmidt', email: '' };
+  const sub = subscription();
+  return h(Summary, { heading: 'Account', quiet: true, action: Btn('Log out', { variant: 'text', onClick: () => { put('user', null); location.href = 'onboarding.html'; } }) },
+    h('div', { className: 'who' }, h(M.Avatar, { sx: { width: '8.5rem', height: '8.5rem', fontSize: '3rem', bgcolor: 'warning.light', color: 'text.primary' } }, u.name.slice(0, 1)), h(M.Typography, { variant: 'h5', fontWeight: 700 }, u.name)),
+    sub ? h(Banner, { title: 'Your weekly harvest', lines: ['Next delivery:', sub.status === 'paused' ? 'Paused' : NEXT_DELIVERY], action: Btn('Manage', { href: 'subscription.html' }) }) : null,
+    h('div', { className: 'list' }, SectionLabel('ACCOUNT'), h(ListRow, { label: 'Account', icon: 'user' }), h(ListRow, { label: 'Personal Information', icon: 'user' }), h(ListRow, { label: 'Notifications', icon: 'bell' })),
+    h('div', { className: 'list' }, SectionLabel('ORDERS & BILLING'), h(ListRow, { label: 'Subscriptions', href: 'subscription.html', icon: 'restart' }), h(ListRow, { label: 'Orders', href: 'orders.html', icon: 'bill' }), h(ListRow, { label: 'Payments', icon: 'card' })),
+    h('div', { className: 'list' }, SectionLabel('SUPPORT'), h(ListRow, { label: 'Privacy', icon: 'shield' }), h(ListRow, { label: 'FAQs', icon: 'info' }), h(ListRow, { label: 'Contact', icon: 'mail' })));
+});
+</script>

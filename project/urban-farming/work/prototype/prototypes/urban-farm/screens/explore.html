@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Explore', tab: 2, hrefs: HOME_HREFS }, () => {
+  const [q, setQ] = React.useState('');
+  const [group, setGroup] = React.useState('');
+  const needle = q.trim().toLowerCase();
+  const shown = CATALOG.filter(([t]) => !group || t === group)
+    .map(([t, list]) => [t, list.filter(p => p.name.toLowerCase().includes(needle))]).filter(([, list]) => list.length)
+    .map(([t, list]) => h('section', { key: t, className: 'sect2' }, Head(t),
+      h('div', { className: 'hscroll' }, ...list.map(p => h(TileCard, { key: p.name, item: p, detail: p.sub, extra: p.farm, flag: p.badge && p.badge.toUpperCase(), href: 'product.html?p=' + encodeURIComponent(p.name) })))));
+  const curated = !needle && !group ? h('a', { className: 'curated', href: 'details.html' }, h('img', { src: ROOT + 'assets/images/img1.jpeg', alt: '' }), h('div', null, h('strong', null, 'Late Summer Harvest Bag'), h('span', null, "A bundle of this week's freshly harvested produce"), h('div', { className: 'pick' }, h('strong', null, 'from ' + euro(12)), h('span', { className: 'pillbtn solid' }, 'View bag')))) : null;
+  return h(Browse, { heading: 'Explore', empty: 'No product matches. Try another word or clear the search.', onClear: () => { setQ(''); setGroup(''); },
+    search: h(SearchField, { id: 'q', label: 'Search products', value: q, onChange: setQ }),
+    filters: h('div', { className: 'filters' }, ...CATALOG.map(([t]) => h(Toggle, { key: t, pressed: group === t, text: t, onChange: on => setGroup(on ? t : '') }))) }, curated ? [curated, ...shown] : shown);
+});
+</script>
