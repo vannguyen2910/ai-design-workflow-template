@@ -142,8 +142,8 @@ The script follows the lessons' order and names the file to open at each step:
 **Files:**
 - Modify: `KNOWN-GAPS.md`, `index.md` (`status` and `supports` if known)
 
-- [ ] **Step 1: Run** `check.js` (exit 0), `test.html` (`PASS`), `flow.html` (`PASS`).
-- [ ] **Step 2: Walk the flow** once at 390px from Your Cart to Success, with Delivery and a valid card.
-- [ ] **Step 3: Rebuild the project report**: `cd project/urban-farming && python3 ../../toolkit/tools/build-report.py`.
+- [x] **Step 1: Run** `check.js` (exit 0), `test.html` (`PASS`), `flow.html` (`PASS`).
+- [x] **Step 2: Walk the flow** once at 390px from Your Cart to Success, with Delivery and a valid card.
+- [x] **Step 3: Rebuild the project report**: `cd project/urban-farming && python3 ../../toolkit/tools/build-report.py`.
 - [ ] **Step 4: Save** with the owner's "Lưu lại" steps in the project `AGENTS.md`. Publishing to GitHub ("Lưu và đăng lên") only when the owner says so.
-- [ ] **Step 5: Report** the three check results, the flow walked, and what stays in `KNOWN-GAPS.md`.
+- [x] **Step 5: Report** the three check results, the flow walked, and what stays in `KNOWN-GAPS.md`.
