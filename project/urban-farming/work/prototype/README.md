@@ -2,6 +2,12 @@
 
 Clickable prototype of the Cart to Payment flow. The full 16-screen version is in `archive/`.
 
+## What it is for
+
+- **Question:** can a buyer finish an order from the cart to Order placed on a first try, without asking anyone for help?
+- **Who sees it:** course students, to learn the method (not a test with real buyers).
+- **What they do next:** build their own prototype the same way. The demo order is in `docs/demo-script.md`.
+
 ## Run
 
 ```bash

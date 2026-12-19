@@ -35,8 +35,8 @@ Prompt thứ nhất, chỉ xin kế hoạch:
 ```text
 Tôi muốn dựng prototype cho một journey: người mua đi từ giỏ hàng đến đặt hàng thành công
 (Giỏ hàng, Check out, Delivery type, Payment, Order placed).
-Người dùng: người mua rau tại chợ ở Berlin. Câu hỏi tôi muốn kiểm: người mua có hoàn tất
-được đơn mà không phải đoán không?
+Người dùng: người mua rau củ từ nông trại đô thị. Câu hỏi tôi muốn kiểm: người mua có hoàn tất
+được đơn ngay lần đầu mà không cần ai hỗ trợ không?
 Chưa viết code. Hãy đưa tôi Screen plan: mỗi màn gồm mục đích,
 template, component, state. Dùng shell và template đã có.
 ```
@@ -48,7 +48,7 @@ Dựng màn 1 theo Screen plan. Chỉ dùng shell, template, component và token
 Dừng lại để tôi xem trước khi làm màn 2.
 ```
 
-Journey và câu hỏi ở trên là ví dụ. Chủ sản phẩm chưa điền phần người dùng trong `context/`, nên hãy đổi cho khớp nếu bạn muốn nói về người dùng thật.
+Câu hỏi này cũng được ghi ở `rules/scope.md` và `README.md` của prototype. Với học viên, hãy nói rõ: prototype dùng để học cách làm, chưa phải bằng chứng rằng người mua thật hoàn tất được đơn. Muốn trả lời câu hỏi đó thì cần test với người mua thật.
 
 ### Đổi một token (bước 5)
 
