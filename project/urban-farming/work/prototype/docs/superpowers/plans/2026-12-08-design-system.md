@@ -1,5 +1,7 @@
 # Urban Farm Design System Implementation Plan
 
+> **Status (verified 2026-12-19):** `check.js` exits 0 and `test.html` shows PASS. Tasks 1 to 5 are done. Task 6 steps 1, 4 and 5 (One View layers, keyboard pass, Figma and dark-mode comparison) moved to `2026-12-19-demo-ready-prototype.md`. Paths changed: `design-system/ui.js` is now `design-system/components/*.js`; `design-system/check.js` and `test.html` are now in `design-system/tests/`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Complete the design system for the 11 screens in the Figma page "Urban Farm - Design": tokens, accessible components, templates, documentation and checks.
@@ -53,11 +55,11 @@
 **Interfaces:**
 - Produces: `--focus-ring-width: 3px`, `--focus-ring-color: var(--primary-darker)`, `--target-min: 44px`, `--content-width: 390px`, `--thumb-size: 56px`, `--z-bar: 10`, `--duration-short: 150ms`
 
-- [ ] **Step 1:** Write `check.js`. It reads `components.css`, `ui.js`, `design-system.html`, `templates/*.js` and `screens/*.html`, and prints `file:line` and exits 1 for: a hex or `rgb(` colour; a `px` value other than `0`, `1px`, `2px`; a `var(--x)` whose `--x` is not defined in `tokens.css`.
-- [ ] **Step 2:** Run `node design-system/check.js`. Expected: FAIL, listing at least `48px`, `56px`, `390px`, `44px` in `components.css`.
-- [ ] **Step 3:** Add the tokens above and replace the literals.
-- [ ] **Step 4:** Run it again. Expected: exit 0, no output.
-- [ ] **Step 5:** Rewrite the token names in `README.md` so each one exists in `tokens.css`.
+- [x] **Step 1:** Write `check.js`. It reads `components.css`, `ui.js`, `design-system.html`, `templates/*.js` and `screens/*.html`, and prints `file:line` and exits 1 for: a hex or `rgb(` colour; a `px` value other than `0`, `1px`, `2px`; a `var(--x)` whose `--x` is not defined in `tokens.css`.
+- [x] **Step 2:** Run `node design-system/check.js`. Expected: FAIL, listing at least `48px`, `56px`, `390px`, `44px` in `components.css`.
+- [x] **Step 3:** Add the tokens above and replace the literals.
+- [x] **Step 4:** Run it again. Expected: exit 0, no output.
+- [x] **Step 5:** Rewrite the token names in `README.md` so each one exists in `tokens.css`.
 
 ### Task 2: Input components
 
@@ -73,10 +75,10 @@
   - `Stepper({ label, value, min = 1, max = 99, onChange(number) })`, two named buttons around `DS.Counting`
 - Test helper in `test.html`: `check(name, element, assert(root))`, renders with `flushSync`, prints PASS or FAIL, sets `document.title` to `FAIL n` or `PASS`.
 
-- [ ] **Step 1:** Write tests: `Checkbox` click calls `onChange(true)`; `Toggle` has `aria-pressed="false"` and click gives `true`; `SearchField` input has `aria-label` equal to `label`; `Stepper` at `value: 1` has a disabled "Decrease {label}" button, "Increase {label}" calls `onChange(2)`, at `value: 99` increase is disabled. Every control's box is at least 44×44.
-- [ ] **Step 2:** Open http://localhost:4341/design-system/test.html. Expected: FAIL, `Checkbox is not defined`.
-- [ ] **Step 3:** Implement the four wrappers like the existing `Radio` and `Btn`.
-- [ ] **Step 4:** Reload. Expected: title `PASS`.
+- [x] **Step 1:** Write tests: `Checkbox` click calls `onChange(true)`; `Toggle` has `aria-pressed="false"` and click gives `true`; `SearchField` input has `aria-label` equal to `label`; `Stepper` at `value: 1` has a disabled "Decrease {label}" button, "Increase {label}" calls `onChange(2)`, at `value: 99` increase is disabled. Every control's box is at least 44×44.
+- [x] **Step 2:** Open http://localhost:4341/design-system/test.html. Expected: FAIL, `Checkbox is not defined`.
+- [x] **Step 3:** Implement the four wrappers like the existing `Radio` and `Btn`.
+- [x] **Step 4:** Reload. Expected: title `PASS`.
 
 ### Task 3: Actions and navigation
 
@@ -91,10 +93,10 @@
   - `HomeBar({ address, href })` over `DS.TopBar`
   - `page({ title, back, home, tab, bar }, Screen)`: `home` replaces the sub top bar, `tab` adds `NavBar`, `bar` is a fixed element at the bottom
 
-- [ ] **Step 1:** Write tests: `NavBar({active: 2})` has 4 links and only the second has `aria-current="page"`; `FabBtn` is named by `label`; `BuyBar` click fires once; a page with `tab` has bottom padding on `main` at least the bar's height.
-- [ ] **Step 2:** Reload `test.html`. Expected: FAIL.
-- [ ] **Step 3:** Implement. Existing `page({ title, back })` calls must keep working.
-- [ ] **Step 4:** Reload. Expected: `PASS`. Walk Cart to Order placed once.
+- [x] **Step 1:** Write tests: `NavBar({active: 2})` has 4 links and only the second has `aria-current="page"`; `FabBtn` is named by `label`; `BuyBar` click fires once; a page with `tab` has bottom padding on `main` at least the bar's height.
+- [x] **Step 2:** Reload `test.html`. Expected: FAIL.
+- [x] **Step 3:** Implement. Existing `page({ title, back })` calls must keep working.
+- [x] **Step 4:** Reload. Expected: `PASS`. Walk Cart to Order placed once.
 
 ### Task 4: Content components
 
@@ -110,11 +112,11 @@
   - `ItemRow({ item, action })`, `ProductCard({ item, href })`, `EventCard({ title, details, price, tag, onJoin })` over `DS.HorizontalItem`, `DS.HorizontalCard`, `DS.VerticalCard`
   - `Slider({ heading, children })` over `DS.CardSlider`, a labelled scrollable list
 
-- [ ] **Step 1:** Check which of `HorizontalItem`, `HorizontalCard`, `CardSlider` accept our own text and images. `HorizontalCard` exposes only `property1`, `className`, `style`. If one cannot show real data, stop and ask: rebuilding it breaks the "only components from the bundle" rule.
-- [ ] **Step 2:** Write tests: each wrapper shows the text passed in and none of the library's sample text (such as "Lady Blue Carrot"); error `Notice` has role `alert`; a 60-character name does not make `scrollWidth` exceed 390; a `Photo` with a broken `src` keeps a non-zero height.
-- [ ] **Step 3:** Reload `test.html`. Expected: FAIL.
-- [ ] **Step 4:** Implement the wrappers.
-- [ ] **Step 5:** Reload. Expected: `PASS`.
+- [x] **Step 1:** Check which of `HorizontalItem`, `HorizontalCard`, `CardSlider` accept our own text and images. `HorizontalCard` exposes only `property1`, `className`, `style`. If one cannot show real data, stop and ask: rebuilding it breaks the "only components from the bundle" rule.
+- [x] **Step 2:** Write tests: each wrapper shows the text passed in and none of the library's sample text (such as "Lady Blue Carrot"); error `Notice` has role `alert`; a 60-character name does not make `scrollWidth` exceed 390; a `Photo` with a broken `src` keeps a non-zero height.
+- [x] **Step 3:** Reload `test.html`. Expected: FAIL.
+- [x] **Step 4:** Implement the wrappers.
+- [x] **Step 5:** Reload. Expected: `PASS`.
 
 ### Task 5: Browse template and patterns
 
@@ -125,11 +127,11 @@
 **Interfaces:**
 - Produces: `Browse({ heading, search, filters, empty, children })`: one `h1`, optional search and filters, then sections, or `empty` when there are no children.
 
-- [ ] **Step 1:** Write tests: `Browse` renders exactly one `h1`; with no children it shows the `empty` content.
-- [ ] **Step 2:** Reload `test.html`. Expected: FAIL.
-- [ ] **Step 3:** Implement `Browse`; add it to rule 3.
-- [ ] **Step 4:** Write the four patterns in the format of `delivery-choice.md` (When, Use, Because, Not for, States, Must hold, Unknown). Mark every undecided behaviour `[to confirm]`.
-- [ ] **Step 5:** Reload. Expected: `PASS`.
+- [x] **Step 1:** Write tests: `Browse` renders exactly one `h1`; with no children it shows the `empty` content.
+- [x] **Step 2:** Reload `test.html`. Expected: FAIL.
+- [x] **Step 3:** Implement `Browse`; add it to rule 3.
+- [x] **Step 4:** Write the four patterns in the format of `delivery-choice.md` (When, Use, Because, Not for, States, Must hold, Unknown). Mark every undecided behaviour `[to confirm]`.
+- [x] **Step 5:** Reload. Expected: `PASS`.
 
 ### Task 6: Documentation and verification
 
@@ -140,7 +142,7 @@
 - Consumes: every wrapper and template above.
 
 - [ ] **Step 1:** Extend One View: foundations (colour, type, spacing, radius, shadow), every wrapper with its states, the four templates, and a Light/Dark toggle that sets `data-theme`.
-- [ ] **Step 2:** In `README.md`, list each component with its signature and one line on when to use it.
-- [ ] **Step 3:** Run `node design-system/check.js` and open `test.html`. Expected: exit 0 and `PASS`.
+- [x] **Step 2:** In `README.md`, list each component with its signature and one line on when to use it.
+- [x] **Step 3:** Run `node design-system/check.js` and open `test.html`. Expected: exit 0 and `PASS`.
 - [ ] **Step 4:** Tab through One View. Every control gets a visible focus ring and works with Enter or Space.
 - [ ] **Step 5:** Compare One View with Figma, and check Dark mode. The bundle holds 83 hex colour literals, so record in `KNOWN-GAPS.md` each component that does not switch.

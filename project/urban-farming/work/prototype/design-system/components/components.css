@@ -14,6 +14,10 @@ h1{margin:0;font-size:var(--text-h3-size);line-height:var(--line-h1)}
 .item img{width:var(--thumb-size);height:var(--thumb-size);border-radius:var(--rounded-1-25);object-fit:cover}
 .item div{flex:1}
 .muted{color:var(--text-secondary)}
+.link{position:relative}
+.link>:first-child{padding-right:var(--space-4)}
+.chev{position:absolute;top:var(--space-3);right:var(--space-2);display:flex;color:var(--text-secondary)}
+.chev svg{width:var(--space-3);height:var(--space-3)}
 .error{display:block;color:var(--error-main);font-weight:var(--font-weight-bold)}
 .top{position:relative}
 .top a{position:absolute;left:var(--space-1);top:var(--space-1-75);width:var(--target-min);height:var(--target-min)}

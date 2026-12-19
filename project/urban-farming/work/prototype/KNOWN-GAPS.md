@@ -5,6 +5,9 @@
 - Editing quantity or removing items in the cart.
 - Payment failure, PayPal and bank confirmation, offline.
 - Delivery area, time slots, opening hours, weight limit.
+- Weekly subscription on the cart (Figma "Your Cart").
+- Trailing icons in text fields: calendar, clock, card (Figma "Delivery type", "Payment method").
+- Owner decisions still open from `docs/figma/screen-diff.md`: form layout and titles, bags in the cart, where Total sits, button texts, date format.
 
 ## Library limits
 - `HorizontalItem`, `HorizontalCard`, `CardSlider` and `ActionBottomBar` are patched in the local copy only (`design-system/library/patch-library.js`). Figma and the library's source do not have the change.

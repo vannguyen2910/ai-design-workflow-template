@@ -49,6 +49,7 @@ and open http://localhost:4341/design-system/tests/test.html (the tab title says
 | `Items(order)`, `Totals(order)` | The order |
 | `EventCard({ title, details, price, tag, onJoin })` | An activity |
 | `HomeBar({ address, href })`, `NavBar` | Used through `page({ home, tab })` |
+| `LinkCard(href, ...children)` | A card that opens another screen, with a chevron |
 | `MapImg()` | The market map |
 | `ItemRow({ item, detail, onQty })` | A cart line, with quantity when `onQty` is given |
 | `ProductCard({ item, detail, description, href })` | A product that opens |

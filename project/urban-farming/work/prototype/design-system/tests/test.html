@@ -37,6 +37,7 @@ addEventListener('load', () => {
   check('NavBar', () => h(NavBar, { active: 2, hrefs: ['#a', '#b', '#c', '#d', '#e'], cartCount: 2 }), b => { const a = b.querySelectorAll('nav a'); ok(a.length === 5, a.length + ' links'); ok([...a].map(x => x.getAttribute('aria-current')).join() === ',page,,,', 'aria-current'); a.forEach(big); ok([...a].every(x => x.getAttribute('aria-label')), 'unnamed link'); });
   check('FabBtn', () => h(FabBtn, { label: 'Add to cart', onClick: set }), b => big($(b, 'button[aria-label="Add to cart"]')));
   check('HomeBar', () => h(HomeBar, { address: 'Oderstr. 4', href: '#x' }), b => { own(b, 'Oderstr. 4'); big($(b, 'a')); });
+  check('LinkCard', () => LinkCard('#x', Head('Delivery type', 'Pick up')), b => { own(b, 'Delivery type'); $(b, 'a[href="#x"] .chev[aria-hidden="true"] svg'); });
   // Task 4
   check('Tag', () => h(Tag, { text: 'Seasonal', color: 'success' }), b => own(b, 'Seasonal'));
   check('Notice error', () => h(Notice, { severity: 'error', text: 'Payment failed.' }), b => { $(b, '[role=alert]'); own(b, 'Payment failed.'); });

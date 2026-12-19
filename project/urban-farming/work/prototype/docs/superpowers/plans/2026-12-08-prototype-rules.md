@@ -1,5 +1,7 @@
 # Prototype Rules Folder Implementation Plan
 
+> **Status (verified 2026-12-19):** all eight rule files exist, `AGENTS.md` indexes them and `check.js` exits 0. Task 3 step 3 (each old rule still present) is not re-checked. The check now lives in `design-system/tests/check.js`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Put the prototype's build rules in `rules/`, one file each, indexed by `AGENTS.md`, so an AI builds correctly.
@@ -33,11 +35,11 @@
 **Files:**
 - Modify: `design-system/check.js`
 
-- [ ] **Step 1:** Add to `check.js`, reporting in the same `file: problem` form and exit 1:
+- [x] **Step 1:** Add to `check.js`, reporting in the same `file: problem` form and exit 1:
   - each of `scope tokens components layout data-and-content states accessibility done` exists as `rules/<name>.md`
   - every `rules/*.md` is named in `AGENTS.md`
   - every rule file has `## Do`, `## Don't`, `## Check` and at most 25 lines
-- [ ] **Step 2:** Run `node design-system/check.js`. Expected: FAIL listing the eight missing files.
+- [x] **Step 2:** Run `node design-system/check.js`. Expected: FAIL listing the eight missing files.
 
 ### Task 2: Rule files
 
@@ -47,7 +49,7 @@
 **Interfaces:**
 - Consumes: the file names and shape from Task 1.
 
-- [ ] **Step 1:** Write each file with these decisions.
+- [x] **Step 1:** Write each file with these decisions.
 
 | File | Do | Don't | Check |
 |---|---|---|---|
@@ -65,8 +67,8 @@
 **Files:**
 - Modify: `AGENTS.md`, `README.md` (add a `rules/` row to the Folders table)
 
-- [ ] **Step 1:** Replace `AGENTS.md` with:
+- [x] **Step 1:** Replace `AGENTS.md` with:
   - "Always": three one-line rules (tokens, components through `ui.js`, values from `data/order.js`), plus "run `rules/done.md` before saying it is done".
   - "Read before you…" table: start any task → `scope.md`; style anything → `tokens.md`; add or change a control → `components.md`, `accessibility.md`; add a screen → `layout.md`, `components.md`, `states.md`, `data-and-content.md`, `accessibility.md`; write text or show a value → `data-and-content.md`; finish → `done.md`.
-- [ ] **Step 2:** Run `node design-system/check.js`. Expected: exit 0.
+- [x] **Step 2:** Run `node design-system/check.js`. Expected: exit 0.
 - [ ] **Step 3:** Read the six old rules (this plan's spec lists their topics) against the new files and confirm each is present: tokens, components, page and templates, patterns, order data, accessibility.

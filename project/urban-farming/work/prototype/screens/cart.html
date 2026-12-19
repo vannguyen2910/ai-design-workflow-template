@@ -6,7 +6,7 @@
 <script src="../templates/page.js"></script>
 <script>
 page({ title: 'Your cart' }, () => order.items.length
-  ? h(Summary, { heading: 'Your Cart', action: Btn('Check out', { href: 'checkout.html' }) },
+  ? h(Summary, { heading: `Your Cart (${order.items.length})`,action: Btn('Check out', { href: 'checkout.html' }) },
       Card(Items(order), h(Line), KV('Subtotal', euro(subtotal(order)))))
   : h(Summary, { heading: 'Your cart is empty', action: Btn('Restart demo', { onClick: () => { sessionStorage.clear(); location.reload(); } }) }));
 </script>

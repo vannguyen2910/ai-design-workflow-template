@@ -9,6 +9,7 @@ const o = load('placed');
 page({ title: 'Order placed', back: 'cart.html' }, () => !o ? h('p', null, 'No recent order.') : h(Summary, { heading: 'Your order is placed!', action: Btn('Back to cart', { href: 'cart.html' }) },
   o.method === 'pickup' ? Card(Head('Your pick up code', 'Show this at the stall'), h('img', { src: '../assets/images/qr.png', alt: 'Pick up code ' + o.id, width: '100%' })) : null,
   Card(Head('Order information', 'Order number ' + o.id), KV(o.method === 'delivery' ? 'Delivery date' : 'Pick up date', when(o)), h(Line),
-    h('div', null, h('strong', null, o.method === 'delivery' ? 'Address' : 'Market stall'), h('div', { className: 'muted' }, place(o))), KV('Payment', PAY[o.pay])),
+    ...(o.method === 'delivery' ? [] : [h('div', { className: 'wrap', key: 's' }, KV('Market stall', o.stall)), h(Line, { key: 'l1' })]),
+    h('div', { className: 'wrap' }, KV('Address', o.method === 'delivery' ? o.address : STALLS[o.stall])), h(Line), KV('Payment', PAY[o.pay])),
   Card(...Items(o), h(Line), ...Totals(o))));
 </script>

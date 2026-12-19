@@ -34,6 +34,6 @@ page({ title: 'Delivery type', back: 'checkout.html' }, () => {
     v.method === 'delivery'
       ? Card(Head('Delivery address', 'Where should we bring your bag?'), field('address', 'Delivery address'), field('note', 'Notes for the courier (optional)'))
       : Card(Head('Pick up locations', 'Nearby market stalls'), ...Object.entries(STALLS).map(([n, a]) => radio('stall', n, n, a)), h(MapImg)),
-    Card(Head('Date and time'), field('date', 'Date (DD/MM/YYYY)'), field('time', 'Time (HH:MM)')));
+    Card(Head('Delivery date & time'), field('date', 'Date (DD/MM/YYYY)'), field('time', 'Time (HH:MM)')));
 });
 </script>
