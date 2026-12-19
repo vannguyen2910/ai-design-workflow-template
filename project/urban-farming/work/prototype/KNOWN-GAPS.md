@@ -16,6 +16,7 @@
 
 ## Component defects, not fixed
 - Dark mode: the page stays light (Figma's dark `background-neutral` is see-through), and the search, stepper icons, fields and bottom nav stay white.
+- The library's text field places an empty 40 px box at a fixed spot, which pushed the page wider than 320 px. `.field` now clips it. If trailing icons are ever drawn (see Not built), position them again.
 - `NavBar` tap areas are equal fifths and drift a few px from the drawn items.
 - Search: the caret starts over the magnifier icon.
 - With both `tab` and `bar`, a focused field can sit under the bar.
@@ -34,7 +35,7 @@
 ## Not checked
 - Keyboard pass done 19 Dec 2026 with real Tab presses at 390px on Check out, Delivery type and Payment: order is logical and every stop has a focus ring. Cart and Order placed have one or two controls and were checked only by script. Not checked: arrow keys inside radio groups, and Enter on Delivery type with a bad date.
 - Screen reader use; One View compared side by side with Figma.
-- Two screen widths (the layout is fixed at 390px).
+- Widths checked 19 Dec 2026 by measurement, not by eye on a real phone: 320, 360, 390 and 768 px, all five screens, with a very long delivery address. No sideways scroll (test in `flow.html`). The layout is one column of at most 390px, centred on wider windows; there is no tablet or desktop layout. Below 320px and landscape phones are not checked. A long address is cut with "…" inside its field.
 - Not published.
 
 ## Undecided

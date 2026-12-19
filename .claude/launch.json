@@ -5,6 +5,12 @@
       "name": "workspace-template",
       "url": "http://127.0.0.1:8765",
       "port": 8765
+    },
+    {
+      "name": "urban-farm-proto",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4341", "-d", "project/urban-farming/work/prototype"],
+      "port": 4341
     }
   ]
 }

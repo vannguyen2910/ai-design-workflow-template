@@ -64,6 +64,18 @@ addEventListener('load', async () => {
     ok(!/cash/i.test(text(d)), 'cash is offered');
     ok(d.querySelectorAll('input[type=radio]').length === 3, 'expected 3 payment options');
   });
+  // Narrow phone (320) and wide window (768): no sideways scroll on any screen, even with a long address.
+  await test('no sideways scroll at 320 and 768', async () => {
+    const long = 'Wilhelm-Kuhr-Strasse 123456789 Hinterhof Gebaeude C Etage 4 Wohnung 17, 13187 Berlin-Pankow';
+    for (const w of [320, 768]) {
+      frame.style.width = w + 'px';
+      for (const f of ['cart', 'checkout', 'delivery', 'payment', 'placed']) {
+        const d = await open(f + '.html', { method: 'delivery', address: long }, f === 'placed' ? { method: 'delivery', address: long } : undefined);
+        ok(d.documentElement.scrollWidth <= w, `${f} at ${w}px scrolls sideways (${d.documentElement.scrollWidth}px)`);
+      }
+    }
+    frame.style.width = '390px';
+  });
   const failed = results.filter(r => r.startsWith('FAIL')).length;
   document.title = failed ? 'FAIL ' + failed : 'PASS';
   document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');

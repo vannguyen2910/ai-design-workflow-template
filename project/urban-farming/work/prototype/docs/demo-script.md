@@ -65,7 +65,7 @@ Mục đích: cho học viên thấy token là layer rộng nhất, đổi một
 - **"Sao nút chính xanh đậm hơn Figma?"** Màu xanh Figma không đủ độ tương phản 4,5 : 1 với chữ trắng. Prototype dùng sắc đậm hơn và ghi trong `KNOWN-GAPS.md`.
 - **"Sao không có tiền mặt?"** Quyết định của chủ sản phẩm: chỉ thanh toán bằng thẻ, PayPal hoặc chuyển khoản. Luật này có test trong `flow.html`.
 - **"Sao Check out có chữ 'Continue to payment' mà Figma ghi 'Check out'?"** Còn trong danh sách quyết định mở của `docs/figma/screen-diff.md`.
-- **"Có chạy trên điện thoại thật không?"** Chưa kiểm. Bố cục cố định 390px.
+- **"Có chạy trên điện thoại thật không?"** Chưa thử trên máy thật. Đã đo ở 320, 360, 390 và 768 px: không có cuộn ngang. Trên màn rộng, app là một cột tối đa 390px đặt giữa trang, chưa có bố cục máy tính bảng hay desktop.
 
 ## Lưu ý khi demo
 

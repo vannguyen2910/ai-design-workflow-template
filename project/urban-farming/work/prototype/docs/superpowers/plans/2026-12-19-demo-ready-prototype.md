@@ -147,3 +147,7 @@ The script follows the lessons' order and names the file to open at each step:
 - [x] **Step 3: Rebuild the project report**: `cd project/urban-farming && python3 ../../toolkit/tools/build-report.py`.
 - [ ] **Step 4: Save** with the owner's "Lưu lại" steps in the project `AGENTS.md`. Publishing to GitHub ("Lưu và đăng lên") only when the owner says so.
 - [x] **Step 5: Report** the three check results, the flow walked, and what stays in `KNOWN-GAPS.md`.
+
+### Addendum 19 Dec 2026: two widths
+
+- [x] Measured the five screens at 320, 360, 390 and 768 px with a long address. Found: Delivery and Payment scrolled sideways at 320 px because an empty icon box in the library text field sat outside the field. Fixed in `components.css` (`.field`). Test: `flow.html`, "no sideways scroll at 320 and 768" (fails without the fix).
