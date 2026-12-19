@@ -39,7 +39,7 @@ body.docs{max-width:none}
   /* without this the browser hands body's scroll to the whole page and the frame stops clipping */
   html:has(body:not(.docs)){overflow:hidden}
   body:not(.docs){position:relative;overflow:hidden auto;scrollbar-width:none;min-height:0;margin:var(--space-3) auto;max-width:calc(var(--content-width) + 2 * var(--bezel));height:min(calc(var(--phone-height) + 2 * var(--bezel)),calc(100vh - 2 * var(--space-3)));border:var(--bezel) solid var(--grey-800);border-radius:var(--bezel-radius);box-shadow:var(--shadow-z16)}
-  body:not(.docs) .status{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:var(--z-bar);padding:var(--space-1) var(--space-4) 0;background:var(--background-neutral);font-weight:var(--font-weight-bold)}
+  body:not(.docs) .status{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:var(--z-bar);padding:var(--space-1) var(--space-4) 0;background:var(--background-paper);font-weight:var(--font-weight-bold)}
   .status span{display:flex;align-items:center;gap:var(--space-1)}
   .status svg{height:var(--space-1-5);fill:currentColor}
 }
