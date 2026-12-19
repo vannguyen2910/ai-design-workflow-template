@@ -113,9 +113,9 @@ Lines 1 to 4 get tests in Task 4; line 5 is checked in Task 5.
 - Modify (only if a layer is missing): `design-system/docs/design-system.html`
 - Modify: `KNOWN-GAPS.md`
 
-- [ ] **Step 1: Open One View** (http://localhost:4341/design-system/docs/design-system.html). Expected: three layers visible: tokens, components with their states, templates including the shell (`page`) with `summary` and `form`. Add whatever layer is missing.
-- [ ] **Step 2: Keyboard pass** on the five screens at 390px (Review Focus 5). Fix in `components.css` or record in `KNOWN-GAPS.md`.
-- [ ] **Step 3: Record** dark mode and the second width as gaps.
+- [x] **Step 1: Open One View** (http://localhost:4341/design-system/docs/design-system.html). Expected: three layers visible: tokens, components with their states, templates including the shell (`page`) with `summary` and `form`. Add whatever layer is missing.
+- [x] **Step 2: Keyboard pass** on the five screens at 390px (Review Focus 5). Fix in `components.css` or record in `KNOWN-GAPS.md`.
+- [x] **Step 3: Record** dark mode and the second width as gaps.
 
 ### Task 6: Demo script
 

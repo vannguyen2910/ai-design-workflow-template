@@ -81,6 +81,8 @@ const COMPONENTS = {
       [['Default', h(HomeBar, { address: 'Oderstr. 4, 12049 Berlin', href: '#homebar' })]], 'One link named "Delivery address: …".', ['The avatar image is missing.']),
     doc('NavBar', 'Move between top-level screens.', 'Not during an order: use back.', "page({ tab: 2, hrefs }, Screen)",
       [['Second tab current', h(NavBar, { active: 2, hrefs: Array(5).fill('#navbar'), cartCount: 2 })]], 'A nav landmark; the current link has aria-current.', ['Tap areas drift a few pixels from the icons.', 'The cart count is not visible.']),
+    doc('LinkCard', 'A card that opens another screen, such as Delivery type on Check out.', 'Not for actions that change data: use Btn.', "LinkCard('delivery.html', Head('Delivery type', 'Pick up'))",
+      [['Default', LinkCard('#linkcard', Head('Delivery type', 'Pick up at market stall'))]], 'The whole card is one link; the chevron is hidden from screen readers.'),
   ],
 };
 
@@ -139,6 +141,7 @@ const Pattern = ({ name }) => {
 };
 
 const TEMPLATES = [
+  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'screens/cart.html'],
   ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'screens/cart.html'],
   ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'screens/delivery.html'],
   ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
@@ -170,7 +173,7 @@ const overview = () => h('article', { id: 'overview' }, h('h1', null, 'Urban Far
   h('p', null, 'Everything needed to build a screen: tokens, components, templates and patterns. Components are shown at phone width, the size the app uses.'),
   h('ul', null, ['Colours, spacing, radius and type only from tokens.css.', 'Components only from the library, used through design-system/components.', 'Every screen uses page() with a template.',
     'Money, delivery, date and payment only from data/order.js.', 'WCAG 2.1 AA: one h1, visible labels, errors next to the field, 44 px targets.'].map(r => h('li', { key: r }, r))),
-  h('p', null, 'Check before you finish: node design-system/tests/check.js, then open tests/test.html. Dark mode does not work yet.'));
+  h('p', null, 'Check before you finish: node design-system/tests/check.js, then open tests/test.html and tests/flow.html. Dark mode does not work yet.'));
 
 const Docs = () => {
   const [dark, setDark] = React.useState(false);

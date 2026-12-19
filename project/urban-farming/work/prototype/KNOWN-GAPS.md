@@ -32,7 +32,8 @@
 - "Today" is fixed at 18 July 2026.
 
 ## Not checked
-- Screen reader use; full keyboard pass; One View compared side by side with Figma.
+- Keyboard pass done 19 Dec 2026 with real Tab presses at 390px on Check out, Delivery type and Payment: order is logical and every stop has a focus ring. Cart and Order placed have one or two controls and were checked only by script. Not checked: arrow keys inside radio groups, and Enter on Delivery type with a bad date.
+- Screen reader use; One View compared side by side with Figma.
 - Two screen widths (the layout is fixed at 390px).
 - Not published.
 
