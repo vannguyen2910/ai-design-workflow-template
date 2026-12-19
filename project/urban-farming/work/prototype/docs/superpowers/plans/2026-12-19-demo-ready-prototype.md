@@ -134,8 +134,8 @@ The script follows the lessons' order and names the file to open at each step:
 | 6 | L10 §1.1 | Checks: `check.js`, `test.html`, `flow.html` | `design-system/tests/` |
 | 7 | L10 §2 | Share: link, rules file, list of what is not done | `KNOWN-GAPS.md` |
 
-- [ ] **Step 1: Write `demo-script.md`** with the table above, one line of what to say per step, and the exact token to change in step 5 (pick one used on all five screens, for example `--primary-main`).
-- [ ] **Step 2: Dry run** the script once from a fresh browser tab. Expected: every file opens and step 5 visibly changes all five screens; revert the token after.
+- [x] **Step 1: Write `demo-script.md`** with the table above, one line of what to say per step, and the exact token to change in step 5 (pick one used on all five screens, for example `--primary-main`).
+- [x] **Step 2: Dry run** the script once from a fresh browser tab. Expected: every file opens and step 5 visibly changes all five screens; revert the token after.
 
 ### Task 7: Final check and save
 
