@@ -18,16 +18,6 @@ media:
   - "journey-map-diagram/journey-map.html"
 embed: true
 ---
-## Scope
-One persona, one goal, one situation. The map follows Aisha, the traveller who plans seriously but flexibly. It is drawn as one picture in the page's embedded map, with the decisions made, the hypotheses to test and the problems found in the prototype on the stage each belongs to.
-
-| Item | Content |
-|---|---|
-| Persona | Aisha, 26, a remote content coordinator who travels one to three times a year |
-| Their goal | Plan a trip seriously but flexibly, and keep a record of it afterwards |
-| Situation | A trip abroad: research at home, then a plan that changes by about a third once she is there |
-| Trigger | She sees a place on social media and asks an AI tool for itinerary ideas |
-| Desired outcome | One place for finding, planning and keeping, instead of many tools and a spreadsheet |
 
 ## Journey
 Written from one interview and the survey. A cell the sources do not support is marked `assumed`.
