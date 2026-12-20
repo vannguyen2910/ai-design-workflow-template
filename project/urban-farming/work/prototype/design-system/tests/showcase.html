@@ -38,7 +38,7 @@ addEventListener('load', async () => {
     for (const t of TEMPLATES) {
       const card = cards.find(c => c.textContent.includes(t.name + '.js')), users = t.name === 'page' ? total : PROTOTYPES.flatMap(p => p.screens).filter(s => s.template === t.name).length;
       ok(card, t.name + ' has no card');
-      ok(users ? /Used by:/.test(card.textContent) : /not used by any screen yet/i.test(card.textContent), t.name + ': wrong usage line');
+      ok(t.example ? /Example:/.test(card.textContent) : users ? /Used by:/.test(card.textContent) : /not used by any screen yet/i.test(card.textContent), t.name + ': wrong usage line');
     }
   });
   await test('copy-kit lists every kit path', async () => {

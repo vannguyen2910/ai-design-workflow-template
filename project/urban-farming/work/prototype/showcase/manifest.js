@@ -5,6 +5,12 @@ const TEMPLATES = [
   { name: 'summary', use: 'Facts about the order and one next step.' },
   { name: 'form', use: 'The person enters or chooses something, then submits once.' },
   { name: 'browse', use: 'A list the person scans, searches and filters.' },
+  { name: 'hero-home', use: 'One highlighted offer first, then sections and sideways shelves.', example: 'home.html' },
+  { name: 'product-detail', use: 'A full-width picture, the choices, one add button.', example: 'product.html' },
+  { name: 'cart-review', use: 'Items with steppers, a price breakdown, a large total, one button.', example: 'cart.html' },
+  { name: 'confirmation', use: 'A code to present, the facts to remember, a map.', example: 'placed.html' },
+  { name: 'intro', use: 'The first screen: one picture, a few reasons, one way in.', example: 'onboarding.html' },
+  { name: 'settings-list', use: 'Who the person is, then grouped rows that open other screens.', example: 'account.html' },
 ];
 const PROTOTYPES = [
   { id: 'urban-farm', title: 'Urban Farm', start: 'home.html',
@@ -36,7 +42,7 @@ const PROTOTYPES = [
 // What to copy to start your own project. check.js fails when a path here does not exist.
 const KIT = [
   { path: 'design-system/', what: 'Tokens, components, the Design System page and the checks' },
-  { path: 'templates/', what: 'page, summary, form and browse' },
+  { path: 'templates/', what: 'page, summary, form, browse and six layouts built on them' },
   { path: 'rules/', what: 'The build rules the AI follows' },
   { path: 'patterns/', what: 'How common problems behave' },
   { path: 'AGENTS.md', what: 'The index the AI reads first' },

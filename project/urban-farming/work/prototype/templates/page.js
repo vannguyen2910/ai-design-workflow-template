@@ -7,7 +7,7 @@ document.write(
   ['tokens/tokens', 'components/components'].map(f => `<link rel="stylesheet" href="${ROOT}design-system/${f}.css">`).join('') +
   ['design-system/library/vendor/react', 'design-system/library/vendor/react-dom', 'design-system/library/vendor/mui'].map(f => `<script src="${ROOT}${f}.js"><\/script>`).join('') +
   (DATA ? `<script src="${DATA}"><\/script>` : '') +
-  [...['base', 'actions', 'inputs', 'content', 'navigation'].map(f => 'design-system/components/' + f), 'design-system/tokens/theme', 'templates/form', 'templates/summary', 'templates/browse']
+  [...['base', 'actions', 'inputs', 'content', 'navigation'].map(f => 'design-system/components/' + f), 'design-system/tokens/theme', 'templates/form', 'templates/summary', 'templates/browse', 'templates/hero-home', 'templates/product-detail', 'templates/cart-review', 'templates/confirmation', 'templates/intro', 'templates/settings-list']
     .map(f => `<script src="${ROOT}${f}.js"><\/script>`).join('') +
   '<div id="root"></div>'
 );

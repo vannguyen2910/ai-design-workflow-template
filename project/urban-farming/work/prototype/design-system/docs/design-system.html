@@ -106,11 +106,26 @@ const TOKENS = [
 const table = (head, rows) => h('div', { className: 'scroll' }, h('table', null,
   h('thead', null, h('tr', null, head.map(c => h('th', { key: c, scope: 'col' }, c)))),
   h('tbody', null, rows.map((r, i) => h('tr', { key: i }, r.map((c, j) => h('td', { key: j }, c)))))));
+// The type scale shown at real size, so each style can be told apart: name, sample, size / line / weight, and where it is used.
+const SCALE = [
+  ['h1', 'Heading 1', 'Hero numbers and display titles. Rare on a phone.'], ['h2', 'Heading 2', 'Large page titles on wide screens.'],
+  ['h3', 'Heading 3', 'Large section titles.'], ['h4', 'Heading 4', 'Screen title and the title of each section on a phone.'],
+  ['h5', 'Heading 5', 'Names inside a profile or a hero card.'], ['h6', 'Heading 6', 'Small group titles.'],
+  ['subtitle1', 'Subtitle 1', 'Card titles, option labels, button text.'], ['subtitle2', 'Subtitle 2', 'Small labels and table headers.'],
+  ['body1', 'Body 1', 'Reading text and long descriptions.'], ['body2', 'Body 2', 'Secondary text, rows, hints. The most common text.'],
+  ['caption', 'Caption', 'Tiny notes: dates, units, legal lines.'],
+];
+const typeScale = () => {
+  const css = getComputedStyle(document.documentElement), v = n => css.getPropertyValue(n).trim();
+  return h('div', { className: 'scale' }, SCALE.map(([k, label, use]) => h('div', { key: k, className: 'scale-row' },
+    h('div', { className: 'scale-meta' }, h('strong', null, label), h('code', null, `${v(`--text-${k}-size`)} / ${v(`--text-${k}-line`)} / ${v(`--text-${k}-weight`)}`), h('span', null, use)),
+    h('div', { className: 'scale-sample', style: { font: `var(--text-${k})` } }, k.startsWith('h') ? label : 'The quick brown fox jumps over the lazy dog'))));
+};
 const tokenTables = () => {
   const names = tokenNames(), css = getComputedStyle(document.documentElement);
   return TOKENS.map(([title, re, purpose, sample]) => {
     const found = names.filter(n => re.test(n));
-    return h('article', { key: title, id: 'token-' + title.toLowerCase() }, h('h1', null, title), h('p', null, purpose),
+    return h('article', { key: title, id: 'token-' + title.toLowerCase() }, h('h1', null, title), h('p', null, purpose), title === 'Type' ? typeScale() : null,
       h('details', { open: true }, h('summary', null, found.length + ' tokens'),
         table(['Sample', 'Token', 'Value'], found.map(n => {
           const v = css.getPropertyValue(n).trim().replace(/^calc\(\s*([\d.]+) \* 1px\s*\)$/, '$1' + 'px');
@@ -151,6 +166,12 @@ const TEMPLATES = [
   ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
   ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/delivery.html'],
   ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
+  ['hero-home', 'One highlighted offer first, then sections and sideways shelves.', "h(HeroHome, { heading, hero, heroChildren, sections })", ROOT + 'e2e-high-level-flow/urban-farm/screens/home.html'],
+  ['product-detail', 'A full-width picture, the choices, one add button.', "h(ProductDetail, { heading, image, alt, button, onSubmit }, ...choices)", ROOT + 'e2e-high-level-flow/urban-farm/screens/product.html'],
+  ['cart-review', 'Items with steppers, a price breakdown, a large total, one button.', "h(CartReview, { heading, items, lines, total, action, empty })", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
+  ['confirmation', 'A code to present, the facts to remember, a map.', "h(Confirmation, { heading, code, info, map, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/placed.html'],
+  ['intro', 'The first screen: one picture, a few reasons, one way in.', "h(Intro, { heading, hero, reasons, action, skip })", ROOT + 'e2e-high-level-flow/urban-farm/screens/onboarding.html'],
+  ['settings-list', 'Who the person is, then grouped rows that open other screens.', "h(SettingsList, { heading, name, banner, groups, action })", ROOT + 'e2e-high-level-flow/urban-farm/screens/account.html'],
 ];
 
 // ---- The page
@@ -198,7 +219,7 @@ const GROUP_INFO = {
   Feedback: 'Messages and status labels.',
   'Content and products': 'Lists, media and photos.',
   Navigation: 'Links between screens, the bottom bar and the home bar.',
-  Templates: 'The three screen layouts and the page shell around them.',
+  Templates: 'The page shell, the three base layouts, and six layouts built on them.',
   Patterns: 'How common problems behave: states, rules and what is still unknown.',
 };
 

@@ -10,14 +10,14 @@ const Section = ({ id, title, lede, children }) => h('section', { id }, h('h1', 
 const Link = (text, href) => h('a', { href }, text);
 
 const OneView = () => h(Section, { id: 'one-view', title: 'Design System', lede: 'Everything a screen is built from, on one page: tokens, components, templates and patterns.' },
-  h('p', null, `Three layers: tokens (colour, space, type), components (the pieces), templates (page, summary, form, browse). ${TEMPLATES.length} templates, ${allScreens().length} screens and ${PROTOTYPES.length} prototype${PROTOTYPES.length === 1 ? '' : 's'} are built from it so far.`),
+  h('p', null, `Three layers: tokens (colour, space, type), components (the pieces), templates (page, summary, form, browse, and six layouts built on them). ${TEMPLATES.length} templates, ${allScreens().length} screens and ${PROTOTYPES.length} prototype${PROTOTYPES.length === 1 ? '' : 's'} are built from it so far.`),
   h('div', { className: 'links' }, Btn('Open the Design System', { href: '../design-system/docs/design-system.html' })));
 
 const TemplateCard = t => {
-  const users = usedBy(t);
+  const users = usedBy(t), ex = t.example && allScreens().find(({ s }) => s.file === t.example);
   return h('article', { key: t.name }, h('h2', null, t.name + '.js'), h('p', null, t.use),
-    h('p', null, users.length ? 'Used by: ' + (t.name === 'page' ? 'every screen' : users.map(({ s }) => s.title).join(', ')) : 'Not used by any screen yet.'),
-    users.length ? h(Device, { src: screenUrl(users[0].p, users[0].s), title: `${t.name} example: ${users[0].s.title}` }) : null);
+    h('p', null, ex ? 'Example: ' + ex.s.title : users.length ? 'Used by: ' + (t.name === 'page' ? 'every screen' : users.map(({ s }) => s.title).join(', ')) : 'Not used by any screen yet.'),
+    (users[0] || ex) ? h(Device, { src: screenUrl((users[0] || ex).p, (users[0] || ex).s), title: `${t.name} example: ${(users[0] || ex).s.title}` }) : null);
 };
 const Templates = () => h(Section, { id: 'templates', title: 'Templates', lede: 'Each screen is one template. A template decides the layout, so a screen only fills it.' },
   h('div', { className: 'devices' }, TEMPLATES.map(TemplateCard)));
