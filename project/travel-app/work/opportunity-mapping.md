@@ -14,6 +14,8 @@ supports:
   - "[[I3]]"
   - "[[I4]]"
   - "[[I5]]"
+media:
+  - "opportunity-mapping-diagram/opportunity-map.html"
 embed: true
 ---
 The problem broken down into one outcome, five opportunities, the solutions that could serve each, and the assumption to test under each solution. The map below shows the same tree.

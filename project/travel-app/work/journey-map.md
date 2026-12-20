@@ -14,6 +14,8 @@ supports:
   - "[[I3]]"
   - "[[I4]]"
   - "[[I5]]"
+media:
+  - "journey-map-diagram/journey-map.html"
 embed: true
 ---
 ## Scope
