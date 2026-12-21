@@ -380,7 +380,10 @@ table.props td{padding:7px 0}
 .backlinks{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0;margin-top:36px}
 .backlinks h2{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .backlinks .lbl{font-weight:500}
-.reading h2{margin-top:30px}
+/* content pages: a clear type scale, H1 largest down to H4, then body and caption */
+.reading h2{font-size:1.4rem;font-weight:700;letter-spacing:-.005em;text-transform:none;color:var(--ink);margin:36px 0 12px}
+.reading h3{font-size:1.15rem;font-weight:700;margin:26px 0 8px}
+.reading h4{font-size:1rem;font-weight:700;margin:20px 0 6px}
 /* trace tree */
 .pane-tree{margin-top:0}
 .tsearch{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;font-size:.95rem}
@@ -515,6 +518,7 @@ a.iref:hover{text-decoration-thickness:2px}
 [data-theme=minimal] body{font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 [data-theme=minimal] h1{font-weight:800;letter-spacing:-.01em}
 [data-theme=minimal] h2{font-weight:700;color:#637381}
+[data-theme=minimal] .reading h2{color:var(--ink)}
 [data-theme=minimal] header.top{background:rgba(255,255,255,.86);backdrop-filter:blur(6px);border-bottom:1px dashed var(--line)}
 [data-theme=minimal] .brand{font-weight:800;letter-spacing:-.01em}
 [data-theme=minimal] .tsearch{background:#fff;border:1px solid rgba(145,158,171,.32);border-radius:8px;padding:9px 14px;color:var(--ink)}
