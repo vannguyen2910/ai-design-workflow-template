@@ -72,7 +72,7 @@ Each insight lives in the insight hub: open it with the link in the ID column to
 
 ## 4. Detailed findings
 
-### Theme 1: Fragmentation is the main pain, not a lack of information
+### Insight 1: Fragmentation is the main pain, not a lack of information
 
 *Answers: How do they plan a trip? Insight: [I1](../insights/I1.md)*
 
@@ -84,7 +84,7 @@ The interviewee uses eight to ten tools; the difficulty is copying information b
 - Fragmentation ranks only third in the survey, with five of 13 naming it, yet the interviewee calls it the most important fix. One person may feel it more than most.
 - With eight survey responses, planning ranked last; with 13 it ranked first. The order is not stable yet.
 
-### Theme 2: Cross-checking sources is the personal trust algorithm
+### Insight 2: Cross-checking sources is the personal trust algorithm
 
 *Answers: How do they find places? Insight: [I2](../insights/I2.md)*
 
@@ -94,7 +94,7 @@ The interviewee uses eight to ten tools; the difficulty is copying information b
 - The problem may be fit, not honesty: a place can be great for families and awful for someone else, and nobody says who it is for.
 - The survey rates stars from big sites at 3.38 out of 5, not zero, so people still use them to shortlist.
 
-### Theme 3: Wants local knowledge but does not know whom to ask
+### Insight 3: Wants local knowledge but does not know whom to ask
 
 *Answers: How do they find places? Insight: [I40](../insights/I40.md)*
 
@@ -104,7 +104,7 @@ The interviewee uses eight to ten tools; the difficulty is copying information b
 - People may want advice from other travellers, not from locals.
 - Twelve of 13 are open to connecting with a local, but only 3.38 out of 5 call it important, below planning and local tips.
 
-### Theme 4: A structured plan before the trip, improvised once there
+### Insight 4: A structured plan before the trip, improvised once there
 
 *Answers: How do they plan a trip? Insight: [I1](../insights/I1.md)*
 
@@ -112,7 +112,7 @@ About 30 to 40 percent of the trip changes from the plan. The interviewee makes 
 
 **Challenge.** Six of 13 still make a detailed schedule, so a loose, flexible plan alone does not serve them. The tool has to work in both modes.
 
-### Theme 5: The wish to keep a journal is bigger than the ability to do it
+### Insight 5: The wish to keep a journal is bigger than the ability to do it
 
 *Answers: How do they keep a record of it and share it? Insight: [I3](../insights/I3.md)*
 
@@ -122,7 +122,7 @@ About 30 to 40 percent of the trip changes from the plan. The interviewee makes 
 - Photos may already be the journal: the interviewee takes photos but forgets names and details.
 - Four of 13 record nothing and do not say they want to. The need may be a better photo album, not a journal.
 
-### Theme 6: Sharing stays in a close circle
+### Insight 6: Sharing stays in a close circle
 
 *Answers: How do they keep a record of it and share it? Insight: [I41](../insights/I41.md)*
 
@@ -162,7 +162,7 @@ The ten hypotheses the team started with, set against the two sources.
 | Getting past the barriers to trying it: price, privacy, the friend network | [I5](../insights/I5.md) | Medium: price is the first barrier in the survey, but no interview insight supports it yet; see [I5](../insights/I5.md) |
 
 **Research still needed.**
-- Four to seven more interviews, to reach at least five, so that a theme can rest on more than one person and be rated strong.
+- Four to seven more interviews, to reach at least five, so that an insight can rest on more than one person and be rated strong.
 - Why so much of a plan changes on the road: ask what makes people drop parts of it.
 - A diary study with three to five people, to see what they do rather than what they say.
 - Five to eight interviews with locals, because the supply side has not been researched.
