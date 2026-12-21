@@ -14,10 +14,12 @@ supports: []
 ---
 *One page, a 3-minute read. Do not copy the content of other pages: **name them** so each fact has only one source.*
 
-## Problem statement
-One or two sentences: **who** has **what problem**, in **what situation**, and what the consequence is. Write the problem, not the solution.
+## Problem statements
+Short, in plain words, no numbers. Write the problem, not the solution. Format: [who/where] is experiencing [gap] since [when or how often], resulting in [impact]. Solving this matters because [stakes].
 
-> [Users] struggle with [what] when [situation], which leads to [consequence].
+| Problem | Problem statement | Evidence | Not covered yet |
+|---|---|---|---|
+| | | | |
 
 ## Evidence
 What makes us believe this problem is real. One piece of evidence per row, with a code or source.

@@ -102,6 +102,8 @@ Start from the problem, break it into the opportunities, and ask each one as a h
 ### Problem statement
 Travellers piece a trip together across many tools and sources they cannot fully trust.
 
+The full list of problem statements, with the evidence behind each, is in the problem brief.
+
 ### Questions and design bets
 | # | How might we | Design bet to test |
 |---|---|---|

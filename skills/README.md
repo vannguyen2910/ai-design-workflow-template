@@ -16,12 +16,14 @@ This folder is the source for the other skills. These six are synced copies, so 
 | [`interview`](interview/SKILL.md) | Discover | When you plan interviews or need to summarise anonymised interview notes | Draft |
 | [`research-report`](research-report/SKILL.md) | Discover | When you have checked interview summaries and want the six-part synthesis report | Draft |
 | [`framing`](framing/SKILL.md) | Define | When you have checked evidence and need to choose the problem, the opportunities and the hypotheses | Draft |
+| [`opportunity-map`](opportunity-map/SKILL.md) | Define | When you have opportunities and want them drawn as two or three maps in one tabbed HTML file | Draft |
 | [`ideation`](ideation/SKILL.md) | Develop | When you have a chosen opportunity and need to explore and compare solution directions | Draft |
 | [`prototype`](prototype/SKILL.md) | Develop | When you have a chosen direction and want a clickable prototype built with your design system | Draft |
 | [`build-process-map`](build-process-map/SKILL.md) | Develop | When you need a process map, swimlane or user flow drawn as a diagram (uses `diagram-design/`) | Draft |
 | [`user-testing`](user-testing/SKILL.md) | Deliver | When you have a prototype and want to test it with real users and rate the findings | Draft |
 | [`handoff`](handoff/SKILL.md) | Deliver | When the design is ready for developers and you need a handoff pack and a measurement plan | Draft |
 | [`add-insights`](add-insights/SKILL.md) | Discover, Test | When there is new research (interview, survey, test results) to turn into items | Draft |
+| [`simplify-insights`](simplify-insights/SKILL.md) | Discover, Define | When insight cards are long or hard to scan and need a short form with a severity | Draft |
 | [`add-media`](add-media/SKILL.md) | All stages | When there are images, video, PDFs or documents to put into the report | Draft |
 | [`refresh-hub`](refresh-hub/SKILL.md) | All stages | When you want the AI to review where items are not linked or are missing | Draft |
 | [`build-report`](build-report/SKILL.md) | All stages | When you need to see the hub in a browser or send it to someone | Draft |

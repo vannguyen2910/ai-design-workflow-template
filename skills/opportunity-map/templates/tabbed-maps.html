@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Product]: opportunity maps</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --color-paper:#f5f5f5; --color-ink:#2d3142; --color-muted:#4f5d75; --color-accent:#bf4520; --font-sans:'Geist',system-ui,sans-serif; --font-serif:'Instrument Serif',serif; --font-mono:'Geist Mono',ui-monospace,monospace; }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.25rem; }
+    .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid rgba(45,49,66,0.18); overflow-x: auto; overflow-y: hidden; }
+    .tabs button { font: inherit; font-size: 0.9rem; font-weight: 500; color: var(--color-muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.6rem 1rem; cursor: pointer; white-space: nowrap; text-align: left; }
+    .tabs button .n { display: block; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.18em; margin-bottom: 2px; }
+    .tabs button:hover { color: var(--color-ink); }
+    .tabs button[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+    .tabs button:focus-visible, .panel:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    .panel { padding-top: 1.5rem; }
+    .panel h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
+    .ask { font-size: 0.9rem; color: var(--color-muted); margin-bottom: 1.25rem; }
+    .scroll { overflow-x: auto; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Opportunity maps · [Product]</p>
+    <h1>[Product]: [number] ways to map the same opportunities</h1>
+    <div class="tabs" role="tablist" aria-label="Opportunity maps"><button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0"><span class="n">MAP 1</span>[Map 1 subject: the outcome]</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><span class="n">MAP 2</span>[Map 2 subject: the problem]</button><button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><span class="n">MAP 3</span>[Map 3 subject: the journey]</button></div>
+    <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+      <h2>[Map 1 heading]</h2>
+      <p class="ask">[The question map 1 answers]</p>
+      <div class="scroll">
+      <!-- MAP 1: paste the finished SVG here. Give its marker, title and desc ids a -1 suffix so they stay unique -->
+      </div>
+    </section>
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden tabindex="0">
+      <h2>[Map 2 heading]</h2>
+      <p class="ask">[The question map 2 answers]</p>
+      <div class="scroll">
+      <!-- MAP 2: paste the finished SVG here. Give its marker, title and desc ids a -2 suffix so they stay unique -->
+      </div>
+    </section>
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden tabindex="0">
+      <h2>[Map 3 heading]</h2>
+      <p class="ask">[The question map 3 answers]</p>
+      <div class="scroll">
+      <!-- MAP 3: paste the finished SVG here. Give its marker, title and desc ids a -3 suffix so they stay unique -->
+      </div>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+      function show(i, focus) {
+        tabs.forEach(function (t, k) {
+          var on = k === i;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        history.replaceState(null, '', '#map-' + (i + 1));
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(i); });
+        t.addEventListener('keydown', function (e) {
+          var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (k === undefined) return;
+          e.preventDefault();
+          show((k + tabs.length) % tabs.length, true);
+        });
+      });
+      var m = /^#map-([1-3])$/.exec(location.hash);
+      if (m) show(+m[1] - 1);
+    })();
+  </script>
+</body>
+</html>

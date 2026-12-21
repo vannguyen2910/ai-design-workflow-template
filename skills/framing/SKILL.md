@@ -26,9 +26,10 @@ Use only evidence you have **already checked**. If the AI frames a problem from 
 |---|---|---|
 | `## Outcome and success metrics` | 1 | YOU |
 | `## Problem statements (AI draft)` | 2 | AI. **Do not edit** |
-| `## Problem statements (verified)` | 3 | YOU: your corrected copy, with the chosen statement marked |
+| `## Problem statements` | 3 | YOU: your corrected copy as a table, with the chosen statement marked |
 | `## Opportunities (ranked)` | 4 | AI proposes in chat, YOU decide, then the items are created |
 | `## Hypotheses` | 5 | AI proposes in chat, YOU decide, then the items are created |
+| `## Principle checks to apply` | 5 | AI proposes one yes/no question per usability principle for this product, YOU decide. A table: Principle, Yes/no check. Write that it is not yet evaluated |
 | `## Challenge (AI)` | 6 | AI. **Do not edit** |
 | `## Agreement` | 7 | YOU |
 
@@ -62,15 +63,17 @@ Write one outcome the business cares about, within the team's reach, then the si
 **Output:** `## Problem statements (AI draft)`
 
 **Instruction:**
-> Use only the outcome and the checked evidence below. Write three different problem statements in this form: "[Users] struggle with [what] when [situation], which leads to [consequence]." Each statement must describe a problem, not a solution, a feature or a screen. After each one, list the quote or evidence IDs it rests on, and how many different people or sources those come from. Say which user group or situation the statement does not cover. If the evidence supports fewer than three distinct problems, write fewer and say why. Do not invent evidence, numbers or users. Return only this section.
+> Use only the outcome and the checked evidence below. Write three different problem statements in this form: "[Who/where] is experiencing [specific gap or symptom] since [when, or how often], resulting in [impact]. Solving this matters because [stakes or goal]." Keep each statement short and in plain words. Put no numbers in the sentence. Describe a problem, not a solution, a feature or a screen. If there is no date, say how often it happens. If the impact has not been measured, write "an effect not yet measured": do not invent one. Return a table with the columns: Problem (a few words), Problem statement, Evidence (which kinds of source, and "thin" if it rests on one person or one source kind), Not covered yet (the group or situation the statement does not cover). Under the table, list the quote or evidence IDs behind each statement and how many different people or sources they come from. If the evidence supports fewer than three distinct problems, write fewer and say why. Do not invent evidence, numbers or users. Return only this section.
 
-**Failure sign:** A statement containing "needs a", "should have" or a feature name; no IDs; three statements that are the same problem reworded.
+**Failure sign:** A statement containing "needs a", "should have" or a feature name; a number or an evidence code inside the sentence; an invented impact; three statements that are the same problem reworded.
+
+**Note:** the report drops any section whose title contains "AI draft". Your verified copy in step 3 is what shows, so give it the plain title `## Problem statements`.
 
 ## Step 3: Choose and edit · Gate A
 
 **Who:** YOU
 **Input:** `## Problem statements (AI draft)` and the evidence it cites
-**Output:** `## Problem statements (verified)`, with the chosen statement marked
+**Output:** `## Problem statements`, with the chosen statement marked
 
 For each statement, open two of the cited IDs and check the evidence says what the statement claims. Edit the wording into your own; pick **one** statement to carry forward (you can keep the others as "not now", with the reason). Check the statement does not hide a solution.
 
@@ -80,8 +83,8 @@ For each statement, open two of the cited IDs and check the evidence says what t
 ## Step 4: Propose opportunities · Gate B
 
 **Who:** AI proposes, then YOU decide
-**Input:** `## Problem statements (verified)` (the chosen one), the verified evidence, the existing insights in `insights/`
-**Output:** A proposal table in the chat. **No file is created yet.** After you approve, the insights are created with `new-item.py --title "..." --links ... --source "..."` and listed in `## Opportunities (ranked)`
+**Input:** `## Problem statements` (the chosen one), the verified evidence, the existing insights in `insights/`
+**Output:** A proposal table in the chat. **No file is created yet.** After you approve, the insights are created with `new-item.py --title "..." --links ... --source "..."` and listed in `## Opportunities (ranked)` as a table: Rank, Opportunity ("travellers need to…"), Who, Evidence
 
 **Instruction:**
 > Break the chosen problem into 3 to 5 opportunities, each written as "[user] needs [outcome] because [insight]", a user need and not a feature. For each: the evidence IDs behind it, how many people or sources, and one How-might-we question that does not contain a solution. Say whether it is new or already exists in the list (give its code). Do not rank and do not set impact or confidence: leave them empty for me. Say what evidence is missing for each.
@@ -95,7 +98,7 @@ For each statement, open two of the cited IDs and check the evidence says what t
 
 **Who:** AI proposes, then YOU decide
 **Input:** `## Opportunities (ranked)`, `## Outcome and success metrics`
-**Output:** A proposal table in the chat. After you approve, the insights are created with `new-item.py --title "..." --links I1` and listed in `## Hypotheses`
+**Output:** A proposal table in the chat. After you approve, the insights are created with `new-item.py --title "..." --links I1` and listed in `## Hypotheses` as a table: Opportunity, We believe that…, for…, will…, We will know by
 
 **Instruction:**
 > For the top two opportunities, propose hypotheses in the form: "We believe that [change] for [users] will [effect], and we will know by [test] and [metric]." Each hypothesis must link to an existing opportunity code and an existing metric code. Give the cheapest way to test it and what result would prove it wrong. Do not propose a solution design. Return a table: hypothesis, serves, metric, how to test, what would disprove it.
