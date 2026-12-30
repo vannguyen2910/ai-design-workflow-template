@@ -180,27 +180,30 @@ const section = (title, ...children) => h('section', { key: title }, h('h2', nul
 const component = c => h('article', { key: c.name, id: id(c.name) },
   h('div', { className: 'item title' }, h('h1', null, c.name), h(Tag, { text: c.issues.length ? 'Has known issues' : 'Ready', color: c.issues.length ? 'warning' : 'success' })),
   h('p', { className: 'lede' }, c.use),
-  section('Usage', h('ul', null, h('li', null, h('strong', null, 'Use for: '), c.use), h('li', null, h('strong', null, 'Avoid: '), c.avoid))),
   section('States', h('div', { className: 'grid' }, c.states.map(([label, el]) => h('figure', { key: label }, h('figcaption', null, label), Card(el))))),
+  section('Usage', h('ul', null, h('li', null, h('strong', null, 'Avoid: '), c.avoid))),
   section('Code', h('pre', null, h('code', null, c.code))),
   section('Accessibility', h('p', null, c.a11y)),
   c.issues.length ? section('Known issues', h('ul', null, c.issues.map(i => h('li', { key: i }, i)))) : null);
 
 // The usage notes live in the template file's own header comment, so the page cannot drift from the code.
+// The preview grows to the height of its screen, so the frame never shows a scrollbar of its own.
+const fit = e => { const f = e.target, d = f.contentDocument; if (!d) return; const go = () => { f.style.height = d.documentElement.scrollHeight + f.offsetHeight - f.clientHeight + 'px'; }; go(); new ResizeObserver(go).observe(d.body); };
 const Template = ({ name, use, code, src }) => {
   const [facts, setFacts] = React.useState([]);
   React.useEffect(() => {
     fetch(`${ROOT}templates/${name}.js`).then(r => r.text()).then(t => setFacts(t.split('\n').slice(0, 25).filter(l => l.startsWith('//'))
       .map(l => l.slice(2).trim().match(/^(Areas|Not for|Required|Optional|Example|Usage):\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2]])), () => {});
   }, [name]);
+  const fact = k => (facts.find(f => f[0] === k) || [])[1];
+  const rows = facts.filter(([k]) => !['Usage', 'Example'].includes(k));
   return h('article', { id: 'template-' + name },
-    h('div', { className: 'item title' }, h('h1', null, name[0].toUpperCase() + name.slice(1)), h('code', { className: 'chip' }, `templates/${name}.js`)),
+    h('div', { className: 'item title' }, h('h1', null, name[0].toUpperCase() + name.slice(1))),
     h('p', { className: 'lede' }, use),
-    h('div', { className: 'split' },
-      h('div', { className: 'stack' },
-        facts.length ? section('Usage', h('dl', { className: 'facts' }, facts.flatMap(([k, v]) => [h('dt', { key: k }, k), h('dd', { key: k + 'd' }, v)]))) : null,
-        section('Code', h('pre', null, h('code', null, code)))),
-      section('Example', h('iframe', { src, title: name + ' template preview' }))));
+    section('Example', h('div', { className: 'stage' }, h('iframe', { src, title: name + ' template preview', scrolling: 'no', onLoad: fit })),
+      h('p', { className: 'caption' }, 'A real screen at phone width.' + (fact('Example') ? ' Source: ' + fact('Example') : ''))),
+    rows.length ? section('Usage', h('dl', { className: 'facts' }, rows.flatMap(([k, v]) => [h('dt', { key: k }, k), h('dd', { key: k + 'd' }, v)]))) : null,
+    section('Code', h('code', { className: 'chip' }, `templates/${name}.js`), h('pre', null, h('code', null, code))));
 };
 
 const NAV = [

@@ -136,7 +136,7 @@ html:has(body.docs)::-webkit-scrollbar,.docs .side::-webkit-scrollbar,.docs .scr
 .extra{margin-left:var(--space-1);opacity:.8}
 .navbar{width:100%}
 .map{display:block;width:100%;border-radius:var(--rounded-2)}
-.photo{background-size:cover;background-position:center;width:100%}
+.photo{background-size:cover;background-position:center;width:100%;border-radius:var(--rounded-2)}.media .photo{border-radius:var(--rounded-1-25)}
 .card.link.item{align-items:center;flex-direction:row;text-decoration:none}
 .shelf .row{display:flex;gap:var(--space-2);overflow-x:auto}.shelf .cell{flex:0 0 auto;min-width:calc(var(--content-width) * 0.4)}
 .location{display:flex;align-items:center;gap:var(--space-1);min-height:var(--target-min);color:inherit;text-decoration:none}
@@ -240,3 +240,7 @@ h3.lead{margin:0;font-size:var(--text-body1-size)}
 .scale-sample{color:var(--text-primary);overflow-wrap:anywhere}
 /* a button label stays on one line; a long one is cut with an ellipsis (full text is in aria-label) */
 .btn-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* template page: the screen sits on a stage, centred, above the notes */
+.stage{display:flex;justify-content:center;padding:var(--space-4);border:1px dashed var(--grey-32);border-radius:var(--rounded-2)}
+.stage iframe{background:var(--background-paper)}
+.docs .caption{color:var(--text-secondary);font-size:var(--text-body2-size)}
