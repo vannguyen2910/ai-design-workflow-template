@@ -30,7 +30,7 @@ addEventListener('load', () => {
   // Task 2
   check('Checkbox', () => h(Checkbox, { id: 'c', checked: false, onChange: set, text: 'Gift wrap' }), b => { const i = $(b, 'input[type=checkbox]'); i.click(); ok(got === true, 'onChange ' + got); big(i); own(b, 'Gift wrap'); });
   check('Toggle', () => h(Toggle, { pressed: false, onChange: set, text: 'Weekly' }), b => { const n = $(b, 'button'); ok(n.getAttribute('aria-pressed') === 'false', 'aria-pressed'); n.click(); ok(got === true, 'onChange ' + got); big(n); own(b, 'Weekly'); });
-  check('SearchField', () => h(SearchField, { id: 's', label: 'Search vegetables', value: '', onChange: set }), b => { const i = $(b, 'input[type=search]'); ok(i.getAttribute('aria-label') === 'Search vegetables', 'name'); big(i); own(b, 'Search vegetables'); });
+  check('SearchField', () => h(SearchField, { id: 's', label: 'Search vegetables', value: '', onChange: set }), b => { const i = $(b, 'input[type=search]'); ok(i.getAttribute('aria-label') === 'Search vegetables', 'name'); big(i); ok(i.placeholder === 'Search vegetables', 'inline label'); ok(!b.querySelector('label'), 'no floating label'); });
   check('Stepper at min', () => h(Stepper, { label: 'Chard', value: 1, onChange: set }), b => { const m = $(b, '[aria-label="Decrease Chard"]'), p = $(b, '[aria-label="Increase Chard"]'); ok(m.disabled, 'minus enabled'); p.click(); ok(got === 2, 'onChange ' + got); big(m); big(p); });
   check('Stepper at max', () => h(Stepper, { label: 'Chard', value: 99, onChange: set }), b => ok($(b, '[aria-label="Increase Chard"]').disabled, 'plus enabled'));
   // Task 3

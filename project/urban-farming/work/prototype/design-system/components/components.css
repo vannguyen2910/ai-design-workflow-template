@@ -238,3 +238,5 @@ h3.lead{margin:0;font-size:var(--text-body1-size)}
 .scale-meta strong{color:var(--text-primary);font:var(--text-subtitle2)}
 .scale-meta code{background:var(--background-neutral);border-radius:var(--rounded-1);padding:0 var(--space-1)}
 .scale-sample{color:var(--text-primary);overflow-wrap:anywhere}
+/* a button label stays on one line; a long one is cut with an ellipsis (full text is in aria-label) */
+.btn-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

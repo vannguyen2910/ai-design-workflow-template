@@ -41,7 +41,7 @@ const COMPONENTS = {
        ['Error', h(Field, { id: 'f3', label: 'Field label', value: '', error: 'Enter a value.', onChange: none })], ['Try it', live('', (v, set) => h(Field, { id: 'f4', label: 'Notes', value: v, onChange: set }))]],
       'The error is linked to the input and announced.', ['No disabled state.']),
     doc('SearchField', 'Find items in a list.', 'Not for entering order details.', "h(SearchField, { id: 'q', label: 'Search vegetables', value, onChange: setValue })",
-      [['Try it', live('', (v, set) => h(SearchField, { id: 'q', label: 'Search vegetables', value: v, onChange: set }))]], 'label is the accessible name and the placeholder.', ['The cursor starts over the icon.', 'The label disappears once text is typed.']),
+      [['Try it', live('', (v, set) => h(SearchField, { id: 'q', label: 'Search vegetables', value: v, onChange: set }))]], 'label is the accessible name and is shown inside the field as the placeholder.', ['The label disappears once text is typed.']),
     doc('Radio', 'Choose exactly one of a few options.', 'Not for on or off: use Checkbox.', "h(Radio, { name: 'method', value: 'pickup', text, sub, checked, onChange })",
       [['Not selected', radio('r1')], ['Selected, with sublabel', radio('r2', { checked: true, sub: 'Free' })]], 'A native radio: arrow keys move within the group.', ['No disabled state.']),
     doc('Checkbox', 'Turn one thing on or off, or pick several.', 'Not for one-of-many: use Radio.', "h(Checkbox, { id: 'gift', text: 'Gift wrap', checked, onChange: setChecked })",

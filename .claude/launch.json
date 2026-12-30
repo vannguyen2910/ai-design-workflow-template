@@ -9,8 +9,26 @@
     {
       "name": "urban-farm-proto",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4341", "-d", "project/urban-farming/work/prototype"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4341",
+        "-d",
+        "project/urban-farming/work/prototype"
+      ],
       "port": 4341
+    },
+    {
+      "name": "urban-farming-report",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4342",
+        "-d",
+        "project/urban-farming"
+      ],
+      "port": 4342
     }
   ]
 }
