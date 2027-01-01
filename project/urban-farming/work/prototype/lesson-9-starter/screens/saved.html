@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved</title>
+<body>
+<script src="../../templates/page.js" data-data="../../e2e-high-level-flow/urban-farm/data/data.js"></script>
+<script>
+// Saved page: same layout as the list page. Add ?empty to the address to see the empty-list pattern.
+const SAVED = new URLSearchParams(location.search).has('empty') ? [] : ['Bunched Beetroot', 'Baby Salad Mix', 'Lady Blue Carrot', 'Golden Potatoes'].map(productByName);
+page({ title: 'Saved', tab: 4, hrefs: ['#', 'list.html', '#', 'saved.html', '#'] }, () => {
+  const [q, setQ] = React.useState('');
+  // patterns/empty-list.md: one short message, one button.
+  if (!SAVED.length) return h(React.Fragment, null, h('h1', null, 'Saved'), h('p', { role: 'status' }, 'Nothing saved yet.'), Btn('Browse all items', { href: 'list.html' }));
+  const shown = SAVED.filter(p => p.name.toLowerCase().includes(q.trim().toLowerCase()));
+  return h(Browse, { heading: 'Saved', empty: 'No item matches.', onClear: () => setQ(''), search: h(SearchField, { id: 'q', label: 'Search saved items', value: q, onChange: setQ }) },
+    shown.length ? shown.map(p => h(React.Fragment, { key: p.name }, LinkCard('../../e2e-high-level-flow/urban-farm/screens/product.html?p=' + encodeURIComponent(p.name), h('div', { className: 'item' }, h('img', { src: ROOT + 'assets/images/' + p.img + '.jpeg', alt: '', className: 'thumb' }), h(Meta, { title: p.name, sub: euro(p.price) }))))) : null);
+});
+</script>

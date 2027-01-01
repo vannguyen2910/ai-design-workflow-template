@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell</title>
+<body>
+<script src="../../templates/page.js" data-data="../../e2e-high-level-flow/urban-farm/data/data.js"></script>
+<script>
+// The empty frame every screen shares: header and tab bar, nothing in between.
+page({ title: 'Title', tab: 1, hrefs: ['#', 'list.html', '#', 'saved.html', '#'], home: { address: 'Header', href: '#' } }, () => null);
+</script>

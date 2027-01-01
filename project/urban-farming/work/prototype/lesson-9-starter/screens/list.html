@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All items</title>
+<body>
+<script src="../../templates/page.js" data-data="../../e2e-high-level-flow/urban-farm/data/data.js"></script>
+<script>
+// List page: Browse layout with TileCard and Toggle, two in a row.
+page({ title: 'All items', tab: 2, hrefs: ['#', 'list.html', '#', 'saved.html', '#'] }, () => {
+  const [q, setQ] = React.useState('');
+  const [season, setSeason] = React.useState(false);
+  const shown = PRODUCTS.filter(p => p.name.toLowerCase().includes(q.trim().toLowerCase()) && (!season || p.badge === 'In season'));
+  return h(Browse, { heading: 'All items', empty: 'No item matches.', onClear: () => { setQ(''); setSeason(false); },
+    search: h(SearchField, { id: 'q', label: 'Search items', value: q, onChange: setQ }),
+    filters: h('div', { className: 'filters' }, h(Toggle, { pressed: season, text: 'In season', onChange: setSeason })) },
+    shown.length ? h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-2)' } }, shown.map(p => h(TileCard, { key: p.name, item: p, detail: p.sub, href: '../../e2e-high-level-flow/urban-farm/screens/product.html?p=' + encodeURIComponent(p.name) }))) : null);
+});
+</script>
