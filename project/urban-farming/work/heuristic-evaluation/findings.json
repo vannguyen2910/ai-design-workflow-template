@@ -1,0 +1,980 @@
+{
+ "title": "Urban Farm - Prototype UX audit",
+ "subtitle": "Urban Farm buyer prototype · Berlin · phone view, 390 px wide · English interface",
+ "assetsBase": "../assets/",
+ "journeys": [
+  {
+   "title": "Journey 1 - Discover and choose",
+   "dir": "journey-1-discover-and-choose",
+   "code": "J1",
+   "screens": [
+    [
+     "01-welcome",
+     "Welcome"
+    ],
+    [
+     "02-create-account",
+     "Create account"
+    ],
+    [
+     "03-home",
+     "Home"
+    ],
+    [
+     "04-home-lower",
+     "Home, lower part"
+    ],
+    [
+     "05-find-farm-food",
+     "Find farm food"
+    ],
+    [
+     "06-pick-up-place-chosen",
+     "Pick up place chosen"
+    ],
+    [
+     "07-explore",
+     "Explore"
+    ],
+    [
+     "08-activities",
+     "Activities"
+    ],
+    [
+     "09-product",
+     "Product"
+    ],
+    [
+     "10-product-choices",
+     "Product choices and message"
+    ],
+    [
+     "11-product-after-adding",
+     "What is on screen after Add to bag"
+    ]
+   ]
+  },
+  {
+   "title": "Journey 2 - Build a bag and pay",
+   "dir": "journey-2-build-a-bag-and-pay",
+   "code": "J2",
+   "screens": [
+    [
+     "01-weekly-bag",
+     "Weekly bag"
+    ],
+    [
+     "02-weekly-bag-size-and-plan",
+     "Size and plan"
+    ],
+    [
+     "03-weekly-bag-contents",
+     "Contents and extras"
+    ],
+    [
+     "04-individual-bags",
+     "Individual bags"
+    ],
+    [
+     "05-bag-detail",
+     "Bag detail"
+    ],
+    [
+     "06-bag-detail-lower",
+     "Bag detail, lower part"
+    ],
+    [
+     "07-cart",
+     "Cart"
+    ],
+    [
+     "08-cart-lower",
+     "Cart, lower part"
+    ],
+    [
+     "09-check-out",
+     "Check out"
+    ],
+    [
+     "10-check-out-weekly-bag",
+     "Check out, weekly bag only"
+    ],
+    [
+     "11-delivery-type",
+     "Delivery type"
+    ],
+    [
+     "12-date-and-time",
+     "Date and time"
+    ],
+    [
+     "13-payment-method",
+     "Payment method"
+    ],
+    [
+     "14-payment-errors",
+     "Payment errors"
+    ]
+   ]
+  },
+  {
+   "title": "Journey 3 - Collect and manage",
+   "dir": "journey-3-collect-and-manage",
+   "code": "J3",
+   "screens": [
+    [
+     "01-order-placed",
+     "Order placed"
+    ],
+    [
+     "02-order-placed-items",
+     "Order placed, items"
+    ],
+    [
+     "03-account",
+     "Account"
+    ],
+    [
+     "04-order-history",
+     "Order history"
+    ],
+    [
+     "05-order-detail",
+     "Order detail"
+    ],
+    [
+     "06-subscription",
+     "Subscription"
+    ],
+    [
+     "07-subscription-cancelled",
+     "Subscription cancelled"
+    ]
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "sev": 2,
+   "at": "J1-01",
+   "pr": [
+    "P8"
+   ],
+   "t": "Main button is below the first view",
+   "where": "Bottom of Welcome; size block on Home",
+   "sees": "On Welcome the picture fills the top half and “Get started” sits below the first view, under three cards and “Skip”. On Home “Start weekly bag” is hidden behind the tab bar.",
+   "pins": [
+    [
+     "J1-01",
+     0.5,
+     0.982
+    ],
+    [
+     "J1-03",
+     0.846,
+     0.923
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "sev": 2,
+   "at": "J1-02",
+   "pr": [
+    "P4",
+    "P1"
+   ],
+   "t": "Sign up order hides the main action",
+   "where": "Buttons under the form",
+   "sees": "“Create account” is the last button, below “Continue with Google” and “Log in”. Both of those open Home straight away, with no sign in and no message.",
+   "pins": [
+    [
+     "J1-02",
+     0.5,
+     0.795
+    ],
+    [
+     "J1-02",
+     0.5,
+     0.563
+    ],
+    [
+     "J1-02",
+     0.885,
+     0.686
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "sev": 3,
+   "at": "J1-03",
+   "pr": [
+    "P2",
+    "P6"
+   ],
+   "t": "Account is hidden behind the address",
+   "where": "Address row at the top of Home",
+   "sees": "The only way from Home to the account is the row “Grimmstr. 10, 10967 Berlin” with a map pin. It opens Account, not an address screen. No tab leads to Account, Orders or Subscription.",
+   "pins": [
+    [
+     "J1-03",
+     0.385,
+     0.041
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "sev": 3,
+   "at": "J1-07",
+   "pr": [
+    "P2",
+    "P4"
+   ],
+   "t": "“From €12,00” is not a real price",
+   "where": "Weekly bag card on Explore; red tag on Home",
+   "sees": "Explore says the Late Summer Harvest Bag is “from €12,00”, but the smallest size costs €16,00. Home tags the same bag “10% OFF” without saying off what.",
+   "pins": [
+    [
+     "J1-07",
+     0.528,
+     0.437
+    ],
+    [
+     "J1-03",
+     0.187,
+     0.24
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "sev": 3,
+   "at": "J1-06",
+   "pr": [
+    "P1",
+    "P5"
+   ],
+   "t": "Chosen pick up place is forgotten in Explore",
+   "where": "Message on the chosen place; product cards on Explore",
+   "sees": "Hermannplatz Market is chosen, where only Grünzeug Hermann sells. Explore does not show the place and still offers Havelland Collective products. An order for them at Hermannplatz went through.",
+   "pins": [
+    [
+     "J1-06",
+     0.359,
+     0.446
+    ],
+    [
+     "J1-06",
+     0.192,
+     0.374
+    ],
+    [
+     "J1-07",
+     0.885,
+     0.871
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "sev": 2,
+   "at": "J1-07",
+   "pr": [
+    "P4",
+    "P2"
+   ],
+   "t": "The + button does not add",
+   "where": "Round + button on product cards",
+   "sees": "A dark round “+” sits next to the price, which usually means add now. It opens the product page instead.",
+   "pins": [
+    [
+     "J1-07",
+     0.523,
+     0.918
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "sev": 1,
+   "at": "J1-07",
+   "pr": [
+    "P6",
+    "P4"
+   ],
+   "t": "Hidden filter and alarming tag",
+   "where": "Filter row; red tags",
+   "sees": "The third filter, root vegetables, is off screen with nothing to hint at it. “IN SEASON” uses the same red tag as “10% OFF”.",
+   "pins": [
+    [
+     "J1-07",
+     0.982,
+     0.222
+    ],
+    [
+     "J1-07",
+     0.187,
+     0.611
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "sev": 2,
+   "at": "J1-08",
+   "pr": [
+    "P1",
+    "P2"
+   ],
+   "t": "Activities looks live but does nothing",
+   "where": "Story pictures; farm cards; “See all farms”; Favourite tab",
+   "sees": "Three story pictures have no title and do not open. One farm is called “Farm”. “See all farms”, the event button “Join” and the Favourite tab give no response.",
+   "pins": [
+    [
+     "J1-08",
+     0.141,
+     0.349
+    ],
+    [
+     "J1-08",
+     0.128,
+     0.757
+    ],
+    [
+     "J1-08",
+     0.179,
+     0.877
+    ],
+    [
+     "J1-08",
+     0.7,
+     0.981
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "sev": 2,
+   "at": "J1-09",
+   "pr": [
+    "P2",
+    "P4"
+   ],
+   "t": "Harvest date is missing",
+   "where": "Facts card under the product name",
+   "sees": "The product shows type, farm, price and “In season”, but no harvest date and no dish idea. Freshness is worded three ways: “Picked within a day of your pick up” (Welcome), “picked the day before you collect it” (product) and “packed within 48 hours of picking” (weekly bag).",
+   "pins": [
+    [
+     "J1-09",
+     0.249,
+     0.748
+    ],
+    [
+     "J1-01",
+     0.333,
+     0.801
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "sev": 3,
+   "at": "J1-11",
+   "pr": [
+    "P1"
+   ],
+   "t": "No visible feedback after Add to bag",
+   "where": "“Add to bag” at the end of the page; green message higher up",
+   "sees": "The button is at the very end, after other products. The message “Added to My bag.” appears more than half a screen above the visible part, so after the tap nothing seems to change.",
+   "pins": [
+    [
+     "J1-11",
+     0.5,
+     0.938
+    ],
+    [
+     "J1-10",
+     0.5,
+     0.883
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "sev": 2,
+   "at": "J1-09",
+   "pr": [
+    "P1",
+    "P3"
+   ],
+   "t": "No path from a product to the bag",
+   "where": "Product header; Cart tab",
+   "sees": "After adding, the product page has no link to the bag or cart and no tab bar. The only way is back to Explore and then Cart. The Cart tab shows no count even with items inside.",
+   "pins": [
+    [
+     "J1-09",
+     0.072,
+     0.041
+    ],
+    [
+     "J1-07",
+     0.9,
+     0.981
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "sev": 2,
+   "at": "J2-02",
+   "pr": [
+    "P5",
+    "P6"
+   ],
+   "t": "Size changes between two screens",
+   "where": "Size buttons S, M, L",
+   "sees": "Home preselects M (€24,00). “See what's inside” opens the same bag with S (€16,00) selected. Here the buttons show only letters; how many people each size feeds was on Home.",
+   "pins": [
+    [
+     "J2-02",
+     0.595,
+     0.142
+    ],
+    [
+     "J1-03",
+     0.5,
+     0.882
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "sev": 2,
+   "at": "J2-03",
+   "pr": [
+    "P2",
+    "P4"
+   ],
+   "t": "Contents do not match the promise",
+   "where": "“Package size” card",
+   "sees": "“Weight: 3 kg” and the same list are shown for every size. The listed parts add up to 1.9 kg. Kale, lettuce and apples, promised on Home, are not in the list.",
+   "pins": [
+    [
+     "J2-03",
+     0.185,
+     0.166
+    ],
+    [
+     "J2-03",
+     0.154,
+     0.626
+    ],
+    [
+     "J2-02",
+     0.185,
+     0.166
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "sev": 3,
+   "at": "J2-07",
+   "pr": [
+    "P4",
+    "P1"
+   ],
+   "t": "Cart facts are wrong",
+   "where": "Lines under each item",
+   "sees": "The cart shows “Size: M” for a size S bag, “Total weight: 1 kg” for a 3 kg bag and “Weight: 50g” for potatoes sold per kilo. Two portions of Rainbow Chard show €2,50 here and €5,00 in the bag.",
+   "pins": [
+    [
+     "J2-07",
+     0.372,
+     0.393
+    ],
+    [
+     "J2-07",
+     0.231,
+     0.286
+    ],
+    [
+     "J2-08",
+     0.351,
+     0.426
+    ],
+    [
+     "J2-08",
+     0.351,
+     0.456
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "sev": 3,
+   "at": "J2-07",
+   "pr": [
+    "P3"
+   ],
+   "t": "One item cannot be removed",
+   "where": "Minus button on quantity 1",
+   "sees": "The minus stops at 1 and there is no remove action, in the cart or in the bag. The only way to drop one vegetable is to remove the whole bag. A weekly bag cannot be taken out at all.",
+   "pins": [
+    [
+     "J2-07",
+     0.715,
+     0.381
+    ],
+    [
+     "J2-05",
+     0.715,
+     0.658
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "sev": 4,
+   "at": "J2-06",
+   "pr": [
+    "P5",
+    "P3"
+   ],
+   "t": "Remove bag deletes at once",
+   "where": "“Remove bag” just above “Done”",
+   "sees": "“Remove bag” has the same solid green style as “Done” and sits right above it. One tap deleted the bag and its three items (€45,00), with no question and no undo.",
+   "pins": [
+    [
+     "J2-06",
+     0.5,
+     0.844
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "sev": 3,
+   "at": "J2-10",
+   "pr": [
+    "P1",
+    "P5"
+   ],
+   "t": "The weekly charge is not stated before paying",
+   "where": "Summary card at check out; “Weekly Subscription” box in the cart",
+   "sees": "After “Start weekly bag” the check out says only “Curated bag €24,00”. Neither this screen nor the payment screen says it repeats every week. In the cart the “Weekly Subscription” box is empty for a weekly bag, and tapping it does nothing.",
+   "pins": [
+    [
+     "J2-10",
+     0.321,
+     0.346
+    ],
+    [
+     "J2-07",
+     0.144,
+     0.522
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "sev": 3,
+   "at": "J2-13",
+   "pr": [
+    "P1",
+    "P5"
+   ],
+   "t": "Payment hides the total",
+   "where": "“Complete” button; payment choices",
+   "sees": "With card selected, the amount is not on the screen. The button that pays says “Complete”. With PayPal or bank the text says “You'll confirm in the next step”, but the order is placed at once.",
+   "pins": [
+    [
+     "J2-13",
+     0.5,
+     0.934
+    ],
+    [
+     "J2-13",
+     0.19,
+     0.298
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "sev": 3,
+   "at": "J2-12",
+   "pr": [
+    "P5",
+    "P1"
+   ],
+   "t": "A closed stall can be booked",
+   "where": "Date and time fields; list of stalls",
+   "sees": "Date and time are typed by hand, and opening days are not shown. Tempelhof Field Stall sells on Saturday and Sunday, but an order for Monday 20 July at 09:00 was accepted.",
+   "pins": [
+    [
+     "J2-12",
+     0.5,
+     0.72
+    ],
+    [
+     "J2-12",
+     0.5,
+     0.805
+    ],
+    [
+     "J2-10",
+     0.282,
+     0.711
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "sev": 2,
+   "at": "J2-08",
+   "pr": [
+    "P4",
+    "P2"
+   ],
+   "t": "Button names do not say what happens",
+   "where": "Main button of each step",
+   "sees": "“Check out” in the cart opens a screen whose button is also “Check out”. “Complete” saves the delivery choice on one screen and pays on the next.",
+   "pins": [
+    [
+     "J2-08",
+     0.5,
+     0.938
+    ],
+    [
+     "J2-12",
+     0.5,
+     0.92
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "sev": 2,
+   "at": "J2-11",
+   "pr": [
+    "P1"
+   ],
+   "t": "Delivery fee appears late",
+   "where": "“Delivery” option",
+   "sees": "The option “Delivery” shows no price. The €3,90 is added on the next screen in a line called “Fee”.",
+   "pins": [
+    [
+     "J2-11",
+     0.241,
+     0.298
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "sev": 2,
+   "at": "J2-11",
+   "pr": [
+    "P2",
+    "P4"
+   ],
+   "t": "Pick up is called delivery",
+   "where": "Titles and labels around pick up",
+   "sees": "Picking up at a stall is set under “Delivery type” and “Delivery date & time”. The account says “Next delivery” for a bag the buyer collects.",
+   "pins": [
+    [
+     "J2-11",
+     0.256,
+     0.041
+    ],
+    [
+     "J2-12",
+     0.338,
+     0.647
+    ],
+    [
+     "J3-03",
+     0.154,
+     0.419
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "sev": 2,
+   "at": "J2-14",
+   "pr": [
+    "P2",
+    "P4"
+   ],
+   "t": "Card fields use the wrong words",
+   "where": "Card form",
+   "sees": "The card number field is called “Account number” and the expiry date “Expired date”. The brand is “Mastercard” in one line and “Master Card” in the next.",
+   "pins": [
+    [
+     "J2-14",
+     0.195,
+     0.54
+    ],
+    [
+     "J2-14",
+     0.282,
+     0.682
+    ],
+    [
+     "J2-14",
+     0.244,
+     0.509
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "sev": 1,
+   "at": "J2-04",
+   "pr": [
+    "P8",
+    "P4"
+   ],
+   "t": "Two equal main buttons",
+   "where": "“+ New bag” and “Continue to cart”; notes field",
+   "sees": "Both buttons are solid green, and “Continue to cart” touches the screen edges while all others have a margin. In the bag the notes label is cut off: “Notes for this bag (e.g. ripeness, substi…”.",
+   "pins": [
+    [
+     "J2-04",
+     0.5,
+     0.232
+    ],
+    [
+     "J2-04",
+     0.5,
+     0.535
+    ],
+    [
+     "J2-05",
+     0.5,
+     0.426
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "sev": 3,
+   "at": "J3-05",
+   "pr": [
+    "P6",
+    "P1"
+   ],
+   "t": "Pick up code is missing from the order",
+   "where": "Order detail",
+   "sees": "The code is shown only on “Order placed”. “Return to my order” and the order history open a page with date, stall and items, but no code.",
+   "pins": [
+    [
+     "J3-05",
+     0.282,
+     0.249
+    ],
+    [
+     "J3-01",
+     0.5,
+     0.432
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "sev": 2,
+   "at": "J3-01",
+   "pr": [
+    "P3",
+    "P2"
+   ],
+   "t": "Back leads to an empty cart",
+   "where": "Back arrow on “Order placed”; title above the items",
+   "sees": "The back arrow opens “Your cart is empty” right after paying. The bought items are listed under the title “Your Cart”.",
+   "pins": [
+    [
+     "J3-01",
+     0.074,
+     0.041
+    ],
+    [
+     "J3-02",
+     0.223,
+     0.156
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "sev": 2,
+   "at": "J3-04",
+   "pr": [
+    "P1",
+    "P3"
+   ],
+   "t": "Orders have no status",
+   "where": "Order card; order detail",
+   "sees": "An order shows number, date and price, but not whether it is being packed, ready or collected. There is no way to change the time or cancel.",
+   "pins": [
+    [
+     "J3-04",
+     0.29,
+     0.249
+    ],
+    [
+     "J3-05",
+     0.269,
+     0.142
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "sev": 2,
+   "at": "J3-03",
+   "pr": [
+    "P10",
+    "P1"
+   ],
+   "t": "Help and most account rows do nothing",
+   "where": "Account list",
+   "sees": "Seven of nine rows give no response, including “FAQs”, “Contact” and “Payments”. An “Account” row sits inside Account. No other screen offers help.",
+   "pins": [
+    [
+     "J3-03",
+     0.172,
+     0.567
+    ],
+    [
+     "J3-03",
+     0.187,
+     0.923
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "sev": 3,
+   "at": "J3-06",
+   "pr": [
+    "P1",
+    "P3"
+   ],
+   "t": "Edit links do nothing",
+   "where": "Five “Edit” links in “Your plan”",
+   "sees": "Size, delivery, frequency, billing and payment method each have an “Edit” link. A tap gives no response.",
+   "pins": [
+    [
+     "J3-06",
+     0.903,
+     0.518
+    ],
+    [
+     "J3-06",
+     0.903,
+     0.612
+    ],
+    [
+     "J3-06",
+     0.903,
+     0.89
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "sev": 3,
+   "at": "J3-06",
+   "pr": [
+    "P2",
+    "P3"
+   ],
+   "t": "Swap items opens the shop page",
+   "where": "“Swap items” button",
+   "sees": "“Swap items” opens the page that sells the weekly bag, with “Add to cart” at the end. Nothing can be swapped there. “Customize this week” on Home goes to the same page.",
+   "pins": [
+    [
+     "J3-06",
+     0.279,
+     0.344
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "sev": 3,
+   "at": "J3-06",
+   "pr": [
+    "P5",
+    "P9"
+   ],
+   "t": "Cancelling takes one tap",
+   "where": "“Cancel subscription”; message after it",
+   "sees": "One tap ends the subscription with no question and no undo. The message “Subscription cancelled.” does not say what happens to the next bag or to what was paid.",
+   "pins": [
+    [
+     "J3-06",
+     0.5,
+     0.987
+    ],
+    [
+     "J3-07",
+     0.274,
+     0.227
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "sev": 2,
+   "at": "J3-06",
+   "pr": [
+    "P1",
+    "P2"
+   ],
+   "t": "Next bag date does not fit the stall",
+   "where": "Date in the green card; delivery row",
+   "sees": "The next bag is “Monday, 3 August, 2026” at Hermannplatz Market, which sells on Tuesday and Friday. The first pick up is 21 July, so one week has no bag and no explanation.",
+   "pins": [
+    [
+     "J3-06",
+     0.385,
+     0.293
+    ],
+    [
+     "J3-06",
+     0.359,
+     0.621
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "sev": 1,
+   "at": "J3-01",
+   "pr": [
+    "P4"
+   ],
+   "t": "Dates in several formats",
+   "where": "Date lines",
+   "sees": "The same moment is “21 July 2026, 16:00” at check out, while the order puts the time first, “16:00”, and then the date. Other dates read “Monday, 3 August, 2026” and “Sunday, Aug 2”.",
+   "pins": [
+    [
+     "J3-01",
+     0.754,
+     0.679
+    ],
+    [
+     "J3-04",
+     0.223,
+     0.286
+    ]
+   ]
+  }
+ ]
+}

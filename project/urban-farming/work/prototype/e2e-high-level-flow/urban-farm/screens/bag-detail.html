@@ -10,6 +10,7 @@ page({ title: 'Bag', back: 'bag.html' }, () => {
   const [name, setName] = React.useState(bag || '');
   const [notes, setNotes] = React.useState((order.notes || {})[bag] || '');
   const [err, setErr] = React.useState('');
+  const [asking, setAsking] = React.useState(false);
   const [, bump] = React.useState(0);
   if (!bagNames(order).includes(bag)) return notFound();
   const submit = e => {
@@ -25,7 +26,7 @@ page({ title: 'Bag', back: 'bag.html' }, () => {
   };
   const remove = () => { order.items = order.items.filter(i => i.bag !== bag); order.bags = bagNames(order).filter(b => b !== bag); save(); location.href = 'bag.html'; };
   const items = inBag(order, bag);
-  return h(Form, { heading: bag, button: 'Done', onSubmit: submit, plain: false },
+  return h(React.Fragment, null, h(Form, { heading: bag, button: 'Done', onSubmit: submit, plain: false },
     Card(Head('Bag'), h(Field, { id: 'bagname', label: 'Bag name', value: name, onChange: setName, error: err }),
       h(Field, { id: 'bagnotes', label: 'Notes for this bag (e.g. ripeness, substitutions)', value: notes, onChange: setNotes })),
     Card(Head('Items', items.length ? '' : 'No items yet. Add some from Explore.'),
@@ -34,8 +35,17 @@ page({ title: 'Bag', back: 'bag.html' }, () => {
         h(Stepper, { label: i.name, value: i.qty, onChange: q => { i.qty = q; save(); bump(n => n + 1); } }))),
       items.length ? KV('Subtotal', euro(bagSum(order, bag))) : null),
     Card(KV('Estimated weight', items.reduce((s, i) => s + i.qty, 0) + ' kg'), Head('Sourced from', [...new Set(items.map(i => (productByName(i.name) || {}).farm).filter(Boolean))].join(', ') || 'Local farms'), KV('Ready for pick up', when(order).replace(/, \d\d:\d\d$/, ''))),
-    LinkCard('explore.html', Head('Add more items', 'Back to Explore')),
-    Btn('Remove bag', { onClick: remove }));
+    LinkCard('explore.html', Head('Add more items', 'Back to Explore'))),
+    h(Line),
+    h(M.Button, { color: 'error', variant: 'text', onClick: () => setAsking(true) }, 'Remove bag'),
+    h(M.Dialog, { open: asking, onClose: () => setAsking(false), 'aria-labelledby': 'ask-title', 'aria-describedby': 'ask-text' },
+      h(M.DialogTitle, { id: 'ask-title' }, `Remove ${bag}?`),
+      h(M.DialogContent, null, h(M.DialogContentText, { id: 'ask-text' }, items.length
+        ? `${items.length} item${items.length === 1 ? '' : 's'} (${euro(bagSum(order, bag))}) will leave your cart. You can't undo this.`
+        : "This bag is empty. You can't undo this.")),
+      h(M.DialogActions, null,
+        h(M.Button, { autoFocus: true, onClick: () => setAsking(false) }, 'Keep bag'),
+        h(M.Button, { color: 'error', variant: 'contained', onClick: remove }, 'Remove bag'))));
 });
 const notFound = () => h(Summary, { heading: 'Bag not found', action: Btn('Back to your bags', { href: 'bag.html' }) }, Card(h('p', null, 'This bag no longer exists.')));
 </script>

@@ -20,7 +20,7 @@
 - Only the pairs listed on design-system.html are measured; success, warning and info text are not.
 
 ## Placeholder
-- Checkout, 17 screens: the catalog has nine products that reuse two photos, and all cost €20,00 per kg (a piece is an eighth of that). The original's Activities and Favourite tabs, Continue with Google, Log in, the personal information, payments, notifications, privacy, FAQs and contact rows, Skip this week and the subscriber's edit of the weekly bag are not built. Cancel does not ask for confirmation. The account name comes from the signup in this tab only.
+- Checkout, 17 screens: the catalog has nine products that reuse two photos, and all cost €20,00 per kg (a piece is an eighth of that). The original's Activities and Favourite tabs, Continue with Google, Log in, the personal information, payments, notifications, privacy, FAQs and contact rows, Skip this week and the subscriber's edit of the weekly bag are not built. The account name comes from the signup in this tab only.
 - Find fresh food: the sample uses five invented farms, two photos and fixed distances. The bottom bar only works for Explore and Favourite. Step 1 of the flow (downloading the app) is not drawn. Notify me does not ask for an email address.
 - The two showcase pages draw their own phone bezel around each running screen (same tokens). Inside it a screen is under 640px wide, so the status bar and the screen's own frame do not show there. A classic scrollbar can show inside a frame on some systems.
 - The hub embeds the showcase in a frame about 520px high, so each phone scrolls inside it; open the showcase in its own window for the full view.

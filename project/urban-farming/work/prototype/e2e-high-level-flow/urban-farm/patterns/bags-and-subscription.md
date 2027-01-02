@@ -18,11 +18,12 @@
 | Product / Bag | Unknown product or bag | "Product not found" or "This bag no longer exists." and a way back |
 | Bags | No bag | "You don't have a bag yet." and Browse Explore |
 | Bag | Rename to empty or to another bag's name | Message, focus on the name |
-| Bag | Remove bag | Its items leave the cart; back to the bags |
+| Bag | Remove bag | Asks first, with the number of items and their price; Keep bag or Esc changes nothing, Remove bag takes its items out of the cart and goes back to the bags |
 | Details | Add to cart | Size, quantity, plan and ticked extras become cart lines; one weekly bag at a time |
 | Orders | No order | "No orders yet." and Browse Explore |
 | Subscription | No placed weekly bag | "No active subscription" and this week's bag |
-| Subscription | Pause, Resume, Cancel | Status changes at once; Cancel says "Subscription cancelled." and ends it |
+| Subscription | Pause, Resume | Status changes at once |
+| Subscription | Cancel | Asks first, with the size and the price per week; Keep subscription or Esc changes nothing, Cancel subscription ends it and says "Subscription cancelled." |
 
 ## Must hold
 - A cart line keeps the bag it was added to; the checkout never needs to know about bags.
@@ -31,4 +32,3 @@
 
 ## Unknown
 - Real prices per unit and real weights (a piece is an eighth of a kilo here) `[to confirm]`.
-- Whether cancelling asks for confirmation `[to confirm]`.

@@ -8,6 +8,7 @@
 page({ title: 'Subscription', back: 'account.html' }, () => {
   const [, bump] = React.useState(0);
   const [msg, setMsg] = React.useState('');
+  const [asking, setAsking] = React.useState(false);
   const set = status => { put('sub', { status }); setMsg(status === 'cancelled' ? 'Subscription cancelled.' : ''); bump(n => n + 1); };
   const s = subscription(), p = load('placed');
   if (!s) return h(Summary, { heading: 'Subscriptions', action: Btn('Start weekly bag', { href: 'details.html' }) },
@@ -24,6 +25,12 @@ page({ title: 'Subscription', back: 'account.html' }, () => {
         h(M.Button, { variant: 'outlined', fullWidth: true, 'aria-label': paused ? 'Resume subscription' : 'Pause subscription', onClick: () => set(paused ? 'active' : 'paused'), sx: { color: 'common.white', borderColor: 'primary.light' } }, paused ? 'Resume' : 'Pause'))),
     SectionLabel('YOUR PLAN'),
     h('div', { className: 'list plan' }, ...plan.map(([k, v, extra]) => h('div', { className: 'planline', key: k }, h('div', null, h('strong', null, k), h('div', { className: 'muted' }, v), extra ? h('div', { className: 'muted' }, extra) : null), h('a', { href: '#', className: 'see', 'aria-label': 'Edit ' + k }, 'Edit')))),
-    h(M.Button, { color: 'error', variant: 'text', onClick: () => set('cancelled'), 'aria-label': 'Cancel subscription' }, 'Cancel subscription'));
+    h(M.Button, { color: 'error', variant: 'text', onClick: () => setAsking(true), 'aria-label': 'Cancel subscription' }, 'Cancel subscription'),
+    h(M.Dialog, { open: asking, onClose: () => setAsking(false), 'aria-labelledby': 'ask-title', 'aria-describedby': 'ask-text' },
+      h(M.DialogTitle, { id: 'ask-title' }, 'Cancel your weekly bag?'),
+      h(M.DialogContent, null, h(M.DialogContentText, { id: 'ask-text' }, `Your subscription (size ${s.size}, ${euro(s.price)} per week) will end. To get a weekly bag again, you start a new one.`)),
+      h(M.DialogActions, null,
+        h(M.Button, { autoFocus: true, onClick: () => setAsking(false) }, 'Keep subscription'),
+        h(M.Button, { color: 'error', variant: 'contained', onClick: () => set('cancelled') }, 'Cancel subscription'))));
 });
 </script>

@@ -130,7 +130,16 @@ addEventListener('load', async () => {
     await until(() => path() === 'bag.html', 'bag.html');
     ok(S('order').items.every(i => i.bag === 'Weekly'), 'items not renamed: ' + JSON.stringify(S('order').items.map(i => i.bag)));
     const r = await open('bag-detail.html?b=My%20bag');
-    btn(r, 'Remove bag').click();
+    const press = name => [...r.querySelectorAll('button')].filter(b => b.textContent === name).pop().click(); // the dialog's button comes last
+    press('Remove bag');
+    await until(() => r.querySelector('[role=dialog]'), 'question before removing');
+    ok(S('order').items.length === 2, 'removed before the answer');
+    press('Keep bag');
+    await until(() => !r.querySelector('[role=dialog]'), 'question closes');
+    ok(path() === 'bag-detail.html' && S('order').items.length === 2, 'Keep bag removed the bag');
+    press('Remove bag');
+    await until(() => r.querySelector('[role=dialog]'), 'question again');
+    press('Remove bag');
     await until(() => path() === 'bag.html', 'back to bags');
     ok(S('order').items.length === 0 && !S('order').bags.includes('My bag'), 'bag not removed');
     ok(text(await open('bag-detail.html?b=gone')).includes('This bag no longer exists.'), 'unknown bag is not explained');
@@ -173,7 +182,16 @@ addEventListener('load', async () => {
     btn(d, 'Pause subscription').click();
     await until(() => text(d).includes('Paused') && btn(d, 'Resume subscription'), 'paused');
     ok(S('sub').status === 'paused', 'pause not stored');
-    btn(d, 'Cancel subscription').click();
+    const press = name => [...d.querySelectorAll('button')].filter(b => b.textContent === name).pop().click(); // the dialog's button comes last
+    press('Cancel subscription');
+    await until(() => d.querySelector('[role=dialog]'), 'question before cancelling');
+    ok(S('sub').status === 'paused', 'cancelled before the answer');
+    press('Keep subscription');
+    await until(() => !d.querySelector('[role=dialog]'), 'question closes');
+    ok(S('sub').status === 'paused', 'Keep subscription changed the status');
+    press('Cancel subscription');
+    await until(() => d.querySelector('[role=dialog]'), 'question again');
+    press('Cancel subscription');
     await until(() => text(d).includes('Subscription cancelled.'), 'cancelled');
     ok(S('sub').status === 'cancelled', 'cancel not stored');
   });
