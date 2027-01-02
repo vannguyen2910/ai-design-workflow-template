@@ -1,0 +1,156 @@
+{
+ "source": "work/sources/anonymised/survey-consumers-2026-05.csv",
+ "multi": {
+  "Q32": [
+   "Product origin transparency",
+   "Review/ratings",
+   "Easy to order",
+   "Delivery tracking",
+   "Subscription options",
+   "Would not use it"
+  ],
+  "Q5": [
+   "Supermarkets",
+   "Local markets",
+   "Organic stores",
+   "Directly from farmers"
+  ],
+  "Q8": [
+   "Price",
+   "Quality/freshness",
+   "Convenience",
+   "Origin of produce",
+   "Sustainability",
+   "Bio"
+  ],
+  "Q18": [
+   "Fresher products",
+   "Better taste",
+   "Support local farmers",
+   "Environmentally friendly",
+   "More trustworthy",
+   "Schmeckt"
+  ],
+  "Q19": [
+   "Too expensive",
+   "Not easily available"
+  ],
+  "Q22": [
+   "Friends/Family",
+   "Social media",
+   "Local markets",
+   "News/articles",
+   "Never heard of it"
+  ],
+  "Q24": [
+   "Fresher products",
+   "Better quality",
+   "Supporting local businesses",
+   "Environmental benefits",
+   "Transparency"
+  ],
+  "Q25": [
+   "I don't know where they sell",
+   "High prices",
+   "Not easily accessible",
+   "Inconvenience",
+   "Limited variety"
+  ],
+  "Q28": [
+   "Prices are too high",
+   "Limited availability of local or sustainable options",
+   "Shopping takes too much time",
+   "Limited access to fresh or high quality products",
+   "nothing",
+   "passt scho",
+   "Stores are not easily accessible / too far away"
+  ]
+ },
+ "free": [
+  "Q27",
+  "Q29",
+  "Q31"
+ ],
+ "ratings": [
+  "R_"
+ ],
+ "expect": {
+  "rows": 14,
+  "counts": {
+   "Q25": {
+    "I don't know where they sell": 10
+   },
+   "Q7": {
+    "In-store (physical shopping)": 14
+   },
+   "Q23": {
+    "Yes": 9,
+    "Maybe": 5
+   }
+  }
+ },
+ "charts_dir": "work/survey/assets",
+ "charts": [
+  {
+   "file": "chart-barriers.svg",
+   "form": "bars",
+   "title": "What prevents buying urban farm products",
+   "column": "Q25"
+  },
+  {
+   "file": "chart-motives.svg",
+   "form": "bars",
+   "title": "What would motivate buying from urban farms",
+   "column": "Q24"
+  },
+  {
+   "file": "chart-factors.svg",
+   "form": "bars",
+   "title": "Rated very or extremely important",
+   "columns": [
+    "R_Q9",
+    "R_Q10",
+    "R_Q11",
+    "R_Q12",
+    "R_Q13",
+    "R_Q14",
+    "R_Q15"
+   ],
+   "labels": {
+    "R_Q9": "Freshness",
+    "R_Q10": "Taste",
+    "R_Q11": "Nutritional value",
+    "R_Q12": "Appearance",
+    "R_Q13": "Organic production",
+    "R_Q14": "Shelf life",
+    "R_Q15": "Origin"
+   }
+  },
+  {
+   "file": "chart-channels.svg",
+   "form": "bars",
+   "title": "Where people usually buy groceries",
+   "column": "Q5"
+  },
+  {
+   "file": "chart-features.svg",
+   "form": "bars",
+   "title": "Features expected in a grocery platform",
+   "column": "Q32"
+  },
+  {
+   "file": "chart-routine.svg",
+   "form": "bars",
+   "title": "Challenges with the current grocery routine",
+   "column": "Q28",
+   "labels": {
+    "Limited availability of local or sustainable options": "Few local or sustainable options",
+    "Limited access to fresh or high quality products": "Hard to get fresh, good food",
+    "Stores are not easily accessible / too far away": "Shops too far away",
+    "Shopping takes too much time": "Takes too much time",
+    "nothing": "Nothing",
+    "passt scho": "\"It is fine\" (German)"
+   }
+  }
+ ]
+}

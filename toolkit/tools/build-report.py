@@ -429,11 +429,7 @@ def collect(case):
         sys.exit("README.md not found in %s" % case)
     overview = Page("overview", ov, "overview")
     weekly, items, ref, ctx = [], [], [], []
-    # Stage pages: one per row of the Pages table in stages/README.md, in that order. Nothing to write per stage:
-    # each page is built from the work files named in the row and the item tables chosen there.
-    idx_ = os.path.join(case, "stages", "README.md")
-    for spec in stage_specs(open(idx_, encoding="utf-8").read() if os.path.isfile(idx_) else ""):
-        weekly.append(StagePage(spec, case))
+    # Stages pages are switched off (owner's decision): weekly stays empty, stages/README.md is not read.
     # Reference pages: every .md file in reference/ (README.md excluded). Drop a new file there and it appears.
     # Known pages keep their ids and come first; the rest follow alphabetically, and the project log goes last.
     ref_dir = os.path.join(case, "standards")
@@ -1706,11 +1702,6 @@ def esc(s):
 def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=False):
     problems = []
     overview, weekly, items, ref, ctx = collect(case)
-    _sidx0 = os.path.join(case, "stages", "README.md")
-    _smd0 = open(_sidx0, encoding="utf-8").read() if os.path.isfile(_sidx0) else ""
-    problems.extend(stage_table_issues(_smd0))
-    if not weekly:
-        problems.append("Stages: the Pages table in stages/README.md has no pages, so Stages is empty")
     for p_ in weekly:  # a stage page and a Work file can share a file name (scope.md): the stage id gets a prefix
         p_.slug, p_.id = p_.id, "stage-" + p_.id
     arts = collect_artifacts(case)
@@ -2113,7 +2104,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         tot_, ver_, dr_ = len(docs_), by_.get("verified", 0), by_.get("draft", 0)
         icon_ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % ST_ICON[st_]
         strip += (
-            '<a class="stcard%s" href="#/journey"><span class="sti">%s</span><span class="stn">%s</span>'
+            '<a class="stcard%s" href="#/docs"><span class="sti">%s</span><span class="stn">%s</span>'
             '<strong class="stnum">%s</strong><span class="stl">%s</span>'
             '<i class="stbar"><b style="width:%d%%"></b><u style="width:%d%%"></u></i></a>' % (
                 " now" if cur_stage.title() == st_ else "", icon_, st_,
@@ -2275,9 +2266,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
         jdocs += '<section class="doc" id="%s" data-title="%s"><a class="back" href="#/journey">← Stages</a><div class="reading"><h1>%s</h1>%s</div>%s<nav class="pn" aria-label="Previous and next page">%s%s</nav></section>' % (
             p.id, esc(p.heading), esc(p.heading),
             ('<p class="lede">%s</p>' % esc(desc)) + stage_html(p), stage_src(p), prev, nxt)
-    v_journey = '<section class="view journey" id="v-journey"><div class="wrap"><div class="jlist"><h1>Stages</h1><p class="lede">Selected and kept up to date automatically from <code>work/</code> and <code>insights/</code>.</p>%s<div class="jcards">%s</div></div>%s</div></section>' % (
-        "",
-        jcards, jdocs)
+    v_journey = ""
 
     # --- reference
     ref_desc = {"gates": "The four gates and the checks in each", "principles": "10 usability heuristics (Heuristic Evaluation): principles every decision should meet", "severity": "Severity scale for usability problems, 0 to 4", "project-log": "One line per decision, with the reason"}
@@ -2549,7 +2538,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
     sec_counts = {"context": len(ctx), "journey": len(weekly), "docs": len(arts), "trace": len(items), "reference": len(ref)}
     nav = "".join('<a href="#/%s" data-nav="%s">%s%s</a>' % (
         k, k, t, ('<span class="nm">%d</span>' % sec_counts[k]) if k in sec_counts else "")
-        for k, t in [("overview", "Overview")] + ([("context", "Context")] if ctx else []) + [("journey", "Stages"), ("docs", "Work"), ("trace", "Insights"), ("reference", "Standards")] + ([("guide", "Guide")] if v_guide else []))
+        for k, t in [("overview", "Overview")] + ([("context", "Context")] if ctx else []) + [("docs", "Work"), ("trace", "Insights"), ("reference", "Standards")] + ([("guide", "Guide")] if v_guide else []))
     sidebar = '<details class="menu" open><summary>Menu</summary><nav class="nav2" aria-label="Report sections">%s</nav></details>' % nav
 
     now = ""  # no timestamp: the report is a pure function of the project files, so rebuilding never creates a diff

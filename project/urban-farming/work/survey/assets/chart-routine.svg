@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Challenges with the current grocery routine. Few local or sustainable options 5 of 14; Hard to get fresh, good food 5 of 14; Takes too much time 4 of 14; Prices are too high 3 of 14; Nothing 1 of 14; &quot;It is fine&quot; (German) 1 of 14; Shops too far away 1 of 14.">
+<rect x="0.0" y="0.0" width="760.0" height="326.0" rx="0" fill="#fff"/>
+<text x="12.0" y="26.0" font-size="19" fill="#1c252e" font-weight="700" text-anchor="start">Challenges with the current grocery routine</text>
+<text x="12.0" y="50.0" font-size="14.5" fill="#4b5762" text-anchor="start">Q28, select all that apply, n = 14.</text>
+<line x1="330.0" y1="66.0" x2="330.0" y2="318.0" stroke="#c4cdd5" stroke-width="1"/>
+<text x="320.0" y="87.0" font-size="15" fill="#4b5762" text-anchor="end">Few local or sustainable options</text>
+<rect x="331.0" y="72.0" width="117.9" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="456.9" y="88.0" font-size="15" fill="#4b5762" text-anchor="start">5 (36%)</text>
+<text x="320.0" y="123.0" font-size="15" fill="#4b5762" text-anchor="end">Hard to get fresh, good food</text>
+<rect x="331.0" y="108.0" width="117.9" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="456.9" y="124.0" font-size="15" fill="#4b5762" text-anchor="start">5 (36%)</text>
+<text x="320.0" y="159.0" font-size="15" fill="#4b5762" text-anchor="end">Takes too much time</text>
+<rect x="331.0" y="144.0" width="94.3" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="433.3" y="160.0" font-size="15" fill="#4b5762" text-anchor="start">4 (29%)</text>
+<text x="320.0" y="195.0" font-size="15" fill="#4b5762" text-anchor="end">Prices are too high</text>
+<rect x="331.0" y="180.0" width="70.7" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="409.7" y="196.0" font-size="15" fill="#4b5762" text-anchor="start">3 (21%)</text>
+<text x="320.0" y="231.0" font-size="15" fill="#4b5762" text-anchor="end">Nothing</text>
+<rect x="331.0" y="216.0" width="23.6" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="362.6" y="232.0" font-size="15" fill="#4b5762" text-anchor="start">1 (7%)</text>
+<text x="320.0" y="267.0" font-size="15" fill="#4b5762" text-anchor="end">&quot;It is fine&quot; (German)</text>
+<rect x="331.0" y="252.0" width="23.6" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="362.6" y="268.0" font-size="15" fill="#4b5762" text-anchor="start">1 (7%)</text>
+<text x="320.0" y="303.0" font-size="15" fill="#4b5762" text-anchor="end">Shops too far away</text>
+<rect x="331.0" y="288.0" width="23.6" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="362.6" y="304.0" font-size="15" fill="#4b5762" text-anchor="start">1 (7%)</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="400" height="400" fill="white"/>
+
+  <!-- Central product story card -->
+  <rect x="110" y="80" width="180" height="220" rx="12" fill="white" stroke="#C8DDD4" stroke-width="1.5"/>
+  <!-- Card header image area -->
+  <rect x="110" y="80" width="180" height="80" rx="12" fill="#A8C9BB"/>
+  <rect x="110" y="148" width="180" height="12" fill="#A8C9BB"/>
+  <!-- Leaf illustration in card header -->
+  <circle cx="176" cy="112" r="22" fill="#4A7C6F" opacity="0.2"/>
+  <path d="M164 118 C164 106 178 96 190 102 C184 112 176 122 168 124 Z" fill="#4A7C6F" opacity="0.8"/>
+  <path d="M164 118 C166 122 168 124 168 124" stroke="#4A7C6F" stroke-width="2" opacity="0.8"/>
+  <!-- Sun -->
+  <circle cx="208" cy="100" r="12" fill="#F5D06A" opacity="0.7"/>
+  <line x1="208" y1="84" x2="208" y2="80" stroke="#F5D06A" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="218" y1="88" x2="221" y2="85" stroke="#F5D06A" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="222" y1="100" x2="226" y2="100" stroke="#F5D06A" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Card content -->
+  <rect x="122" y="162" width="100" height="7" rx="3.5" fill="#2C5F52"/>
+  <rect x="122" y="174" width="150" height="5" rx="2.5" fill="#C8DDD4"/>
+  <rect x="122" y="183" width="130" height="5" rx="2.5" fill="#C8DDD4"/>
+  <rect x="122" y="192" width="140" height="5" rx="2.5" fill="#C8DDD4"/>
+
+  <!-- Harvest date badge -->
+  <rect x="122" y="206" width="120" height="22" rx="11" fill="#E8F2EE"/>
+  <circle cx="136" cy="217" r="6" fill="#4A7C6F"/>
+  <rect x="146" y="213" width="70" height="8" rx="4" fill="#4A7C6F" opacity="0.4"/>
+
+  <!-- Price tag -->
+  <rect x="122" y="236" width="156" height="28" rx="8" fill="#FFF3CD"/>
+  <text x="200" y="254" font-family="Georgia,serif" font-size="14" fill="#8B6914" text-anchor="middle" font-weight="bold">€2.80 / 500g</text>
+
+  <!-- Stars row -->
+  <text x="200" y="288" font-family="Arial" font-size="16" fill="#F5D06A" text-anchor="middle">★★★★★</text>
+
+  <!-- Farmer thinking bubble (left) -->
+  <circle cx="72" cy="120" r="32" fill="#E8F2EE"/>
+  <circle cx="88" cy="146" r="8" fill="#E8F2EE"/>
+  <circle cx="98" cy="158" r="5" fill="#E8F2EE"/>
+  <text x="72" y="113" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">Will they</text>
+  <text x="72" y="126" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">understand</text>
+  <text x="72" y="139" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">the price?</text>
+
+  <!-- Farmer (small, bottom left) -->
+  <circle cx="72" cy="340" r="22" fill="#D4956A"/>
+  <ellipse cx="72" cy="322" rx="22" ry="9" fill="#A07820"/>
+  <ellipse cx="66" cy="340" rx="3" ry="3.5" fill="#3B2A1A"/>
+  <ellipse cx="78" cy="340" rx="3" ry="3.5" fill="#3B2A1A"/>
+  <path d="M67 349 Q72 354 77 349" stroke="#3B2A1A" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="54" y="362" width="36" height="30" rx="8" fill="#4A7C6F"/>
+
+  <!-- Arrow pointing to card -->
+  <path d="M96 340 Q106 310 108 260" stroke="#4A7C6F" stroke-width="2" stroke-dasharray="5 3" fill="none" opacity="0.5"/>
+  <polygon points="106,258 112,268 100,266" fill="#4A7C6F" opacity="0.5"/>
+
+  <!-- CO2 badge (right) -->
+  <rect x="306" y="160" width="74" height="44" rx="10" fill="#E8F2EE" stroke="#4A7C6F" stroke-width="1.5"/>
+  <text x="343" y="178" font-family="Georgia,serif" font-size="10" fill="#2C5F52" text-anchor="middle">CO₂</text>
+  <text x="343" y="194" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#2C5F52" text-anchor="middle">−42%</text>
+
+  <!-- Tasting event badge (right) -->
+  <rect x="300" y="224" width="86" height="44" rx="10" fill="#FFF3CD" stroke="#C8A870" stroke-width="1.5"/>
+  <text x="343" y="243" font-family="Georgia,serif" font-size="9" fill="#8B6914" text-anchor="middle">Tasting</text>
+  <text x="343" y="257" font-family="Georgia,serif" font-size="9" fill="#8B6914" text-anchor="middle">Event ✓</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="What prevents buying urban farm products. I don&#x27;t know where they sell 10 of 14; Not easily accessible 7 of 14; High prices 6 of 14; Inconvenience 2 of 14; Limited variety 1 of 14.">
+<rect x="0.0" y="0.0" width="760.0" height="254.0" rx="0" fill="#fff"/>
+<text x="12.0" y="26.0" font-size="19" fill="#1c252e" font-weight="700" text-anchor="start">What prevents buying urban farm products</text>
+<text x="12.0" y="50.0" font-size="14.5" fill="#4b5762" text-anchor="start">Q25, select all that apply, n = 14.</text>
+<line x1="330.0" y1="66.0" x2="330.0" y2="246.0" stroke="#c4cdd5" stroke-width="1"/>
+<text x="320.0" y="87.0" font-size="15" fill="#4b5762" text-anchor="end">I don&#x27;t know where they sell</text>
+<rect x="331.0" y="72.0" width="235.7" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="574.7" y="88.0" font-size="15" fill="#4b5762" text-anchor="start">10 (71%)</text>
+<text x="320.0" y="123.0" font-size="15" fill="#4b5762" text-anchor="end">Not easily accessible</text>
+<rect x="331.0" y="108.0" width="165.0" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="504.0" y="124.0" font-size="15" fill="#4b5762" text-anchor="start">7 (50%)</text>
+<text x="320.0" y="159.0" font-size="15" fill="#4b5762" text-anchor="end">High prices</text>
+<rect x="331.0" y="144.0" width="141.4" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="480.4" y="160.0" font-size="15" fill="#4b5762" text-anchor="start">6 (43%)</text>
+<text x="320.0" y="195.0" font-size="15" fill="#4b5762" text-anchor="end">Inconvenience</text>
+<rect x="331.0" y="180.0" width="47.1" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="386.1" y="196.0" font-size="15" fill="#4b5762" text-anchor="start">2 (14%)</text>
+<text x="320.0" y="231.0" font-size="15" fill="#4b5762" text-anchor="end">Limited variety</text>
+<rect x="331.0" y="216.0" width="23.6" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="362.6" y="232.0" font-size="15" fill="#4b5762" text-anchor="start">1 (7%)</text>
+</svg>

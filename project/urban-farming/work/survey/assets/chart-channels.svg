@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 218" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Where people usually buy groceries. Supermarkets 11 of 14; Organic stores 10 of 14; Local markets 7 of 14; Directly from farmers 3 of 14.">
+<rect x="0.0" y="0.0" width="760.0" height="218.0" rx="0" fill="#fff"/>
+<text x="12.0" y="26.0" font-size="19" fill="#1c252e" font-weight="700" text-anchor="start">Where people usually buy groceries</text>
+<text x="12.0" y="50.0" font-size="14.5" fill="#4b5762" text-anchor="start">Q5, select all that apply, n = 14.</text>
+<line x1="330.0" y1="66.0" x2="330.0" y2="210.0" stroke="#c4cdd5" stroke-width="1"/>
+<text x="320.0" y="87.0" font-size="15" fill="#4b5762" text-anchor="end">Supermarkets</text>
+<rect x="331.0" y="72.0" width="259.3" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="598.3" y="88.0" font-size="15" fill="#4b5762" text-anchor="start">11 (79%)</text>
+<text x="320.0" y="123.0" font-size="15" fill="#4b5762" text-anchor="end">Organic stores</text>
+<rect x="331.0" y="108.0" width="235.7" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="574.7" y="124.0" font-size="15" fill="#4b5762" text-anchor="start">10 (71%)</text>
+<text x="320.0" y="159.0" font-size="15" fill="#4b5762" text-anchor="end">Local markets</text>
+<rect x="331.0" y="144.0" width="165.0" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="504.0" y="160.0" font-size="15" fill="#4b5762" text-anchor="start">7 (50%)</text>
+<text x="320.0" y="195.0" font-size="15" fill="#4b5762" text-anchor="end">Directly from farmers</text>
+<rect x="331.0" y="180.0" width="70.7" height="22.0" rx="3" fill="#8a96a3"/>
+<text x="409.7" y="196.0" font-size="15" fill="#4b5762" text-anchor="start">3 (21%)</text>
+</svg>

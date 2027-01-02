@@ -6,4 +6,5 @@
 
 | Date | Decision | Reason | Items (IDs) |
 |---|---|---|---|
-| | | | |
+| 2027-01-02 | Fix the discovery gap: show farms, places and selling times as soon as the app opens. AI proposed, owner approved; not verified by a test yet | Rated 3: 10 of 14 respondents do not know where to buy, so they cannot buy | I1 |
+| 2027-01-02 | Fix the access problem: offer pickup points near home or on the way. AI proposed, owner approved; not verified by a test yet | Rated 3: 7 of 14 respondents find urban farm products hard to get | I2 |
