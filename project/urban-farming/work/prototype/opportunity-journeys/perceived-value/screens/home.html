@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+const e = eventById(order.event);
+page(buyerHome(e), () => h(HeroHome, { heading: "This week's harvest",
+  hero: e ? { image: ROOT + 'assets/images/img1.jpeg', alt: 'Fresh vegetables at the tasting', flag: 'JOINED', title: e.title, text: e.place }
+    : { image: ROOT + 'assets/images/img1.jpeg', alt: 'Freshly picked vegetables', title: 'See what you pay for', text: 'When it was picked, how far it came, and who grew it' },
+  heroChildren: e
+    ? h(React.Fragment, null, h('span', { className: 'chip' }, 'Free'), h('h3', null, `${e.day}, ${dateText(e.date)}`), h('p', null, e.time), h('div', { className: 'heroaction' }, Btn('See all tastings', { href: 'taste.html' })))
+    : h('div', { className: 'heroaction' }, Btn("See what's picked this week", { href: 'products.html' })),
+  sections: BUYER_SECTIONS() }));
+</script>

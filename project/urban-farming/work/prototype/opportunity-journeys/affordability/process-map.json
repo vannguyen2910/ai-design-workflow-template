@@ -1,0 +1,35 @@
+{
+  "lanes": ["Consumer", "App", "Farmer"],
+  "bands": [["Plan", 0, 1], ["Choose", 2, 7], ["Collect", 8, 10], ["Come back", 11, 11]],
+  "steps": [
+    {"id": "home", "lane": 0, "col": 0, "text": "Opens the app, sees the offer on Home", "screen": "home.html?start"},
+    {"id": "budget", "lane": 0, "col": 1, "text": "Sets what the week may cost", "screen": "budget.html"},
+    {"id": "season", "lane": 2, "col": 2, "text": "Lists what is in season and its price"},
+    {"id": "list", "lane": 0, "col": 3, "text": "Adds items, watches what is left", "screen": "list.html"},
+    {"id": "within", "lane": 1, "col": 4, "text": "Within budget?", "decision": true},
+    {"id": "total", "lane": 0, "col": 5, "text": "Checks the week's total", "screen": "summary.html", "key": true},
+    {"id": "ready", "lane": 0, "col": 6, "text": "Ready for the full list?", "decision": true},
+    {"id": "trial", "lane": 1, "col": 6, "text": "Swaps the list for one small box", "screen": "summary.html"},
+    {"id": "back", "lane": 0, "col": 7, "text": "Sees the week on Home", "screen": "home.html"},
+    {"id": "pack", "lane": 2, "col": 8, "text": "Picks and packs the order"},
+    {"id": "collect", "lane": 0, "col": 9, "text": "Collects it"},
+    {"id": "cook", "lane": 0, "col": 10, "text": "Cooks and eats"},
+    {"id": "next", "lane": 1, "col": 11, "text": "Starts next week from the same budget", "assumed": true}
+  ],
+  "arrows": [
+    ["home", "budget"],
+    ["budget", "list"],
+    ["season", "list", {"dx": -30}],
+    ["list", "within"],
+    ["within", "list", {"label": "NO", "via": "under", "dx": 30}],
+    ["within", "total", {"label": "YES"}],
+    ["total", "ready"],
+    ["ready", "back", {"label": "YES"}],
+    ["ready", "trial", {"label": "NO"}],
+    ["trial", "back"],
+    ["back", "pack"],
+    ["pack", "collect"],
+    ["collect", "cook"],
+    ["cook", "next"]
+  ]
+}

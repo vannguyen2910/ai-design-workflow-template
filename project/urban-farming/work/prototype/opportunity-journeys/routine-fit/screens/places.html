@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places on your way · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('time', 'routine.html');
+page({ title: 'Places on your way', back: 'routine.html' }, () => {
+  const [direct, setDirect] = React.useState(false);
+  const fit = PLACES.filter(p => matches(p, order)).map((p, i) => ({ ...p, n: i + 1 })), shown = fit.filter(p => !direct || !p.detour);
+  const row = (icon, text) => h('div', { className: 'withicon' }, h(Icon, { d: ICONS[icon] }), text);
+  const tile = p => h('a', { key: p.id, className: 'card link tile', href: 'place.html?p=' + p.id },
+    h('div', { className: 'tilephoto' }, h('img', { className: 'cover', src: photo(p), alt: '' })),
+    h('strong', null, `${p.n}. ${p.name}`), h('div', { className: 'muted' }, hours(p)), row('pin', p.stop),
+    h('div', { className: 'pick' }, h('strong', { className: 'green' }, detourText(p))));
+  const shelf = (title, text, list) => list.length ? h('section', { key: title, className: 'sect2' }, Head(title, text), h('div', { className: 'hscroll' }, ...list.map(tile))) : null;
+  const none = (text, action) => [h('p', { key: 'none', role: 'status' }, text), h(React.Fragment, { key: 'action' }, action)];
+  return h(Browse, { heading: 'Places on your way', empty: '',
+    search: h('p', { className: 'lede' }, `${order.stops.join(', ')} · ${order.time}`),
+    filters: fit.length ? h('div', { className: 'filters' }, h(Toggle, { pressed: direct, text: 'No detour', onChange: setDirect })) : null },
+    !fit.length ? none('No place fits that routine yet.', Btn('Change my routine', { href: 'routine.html' }))
+      : !shown.length ? none('No place without a detour.', Btn('Show all places', { onClick: () => setDirect(false) }))
+      : [h(MapImg, { key: 'map', pins: shown.map(p => [...p.pin, p.n]) }),
+        shelf('On your route', 'You already pass by', shown.filter(p => !p.detour)),
+        shelf('A short detour', 'A few minutes more', shown.filter(p => p.detour))]);
+});
+</script>

@@ -1627,6 +1627,15 @@ METHOD_ORDER = [
 ]
 
 
+def doc_file(folder):
+    """The markdown of a document folder: index.md, else <folder name>.md. None if neither exists."""
+    for fn in ("index.md", os.path.basename(folder) + ".md"):
+        p = os.path.join(folder, fn)
+        if os.path.isfile(p):
+            return p
+    return None
+
+
 def collect_artifacts(case):
     base = os.path.join(case, "work")
     out = []
@@ -1638,9 +1647,9 @@ def collect_artifacts(case):
         full = os.path.join(base, name)
         if os.path.isfile(full) and name.endswith(".md"):
             out.append(Artifact(name[:-3], full, None))
-        elif os.path.isdir(full) and os.path.isfile(os.path.join(full, "index.md")):
-            # a folder is a document only when it has an index.md (sources/, original-docs/ stay plain folders)
-            out.append(Artifact(name, os.path.join(full, "index.md"), full))
+        elif os.path.isdir(full) and doc_file(full):
+            # a folder is a document only when it has such a file (sources/, original-docs/ stay plain folders)
+            out.append(Artifact(name, doc_file(full), full))
     # Cards follow the double diamond: Discover, Define, Develop, Deliver, Learn; inside a stage, the usual order of the methods.
     stage_rank = {"setup": 0, "discover": 1, "define": 2, "develop": 3, "deliver": 4, "learn": 5}
     seq = {k: n for n, k in enumerate(METHOD_ORDER)}
@@ -2423,7 +2432,7 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
               '<input id="dsearch" class="tsearch" type="search" placeholder="Search documents" aria-label="Search documents">'
               '<div class="tabs2" role="tablist" aria-label="Filter by stage">%s</div>'
               '<p class="tcount" id="dcount" aria-live="polite"></p>%s</div>%s</div></section>') % (
-        where(["work/"], "drop a single <code>.md</code> file into the folder; for several files (images, PDFs, video) create a subfolder with an <code>index.md</code>. Or ask the AI tool: \"add this document to the project\"."), sfilters, grid, adocs)
+        where(["work/"], "drop a single <code>.md</code> file into the folder; for several files (images, PDFs, video) create a subfolder with a <code>.md</code> file of the same name. Or ask the AI tool: \"add this document to the project\"."), sfilters, grid, adocs)
 
     # --- trace: tree
     def tnode(i, kids="", cnt="", leaf=True, opened=False):

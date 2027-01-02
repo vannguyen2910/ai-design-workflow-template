@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+const done = order.ready;
+page(buyerHome(done), () => h(HeroHome, { heading: "This week's harvest",
+  hero: done ? { image: ROOT + 'assets/images/img2.jpeg', alt: 'Vegetables in season', flag: 'READY', title: `Your week for ${euro(weekTotal(order))}`, text: order.trial ? 'One small box of seasonal vegetables' : chosen(order).map(([, name]) => name).join(' · ') }
+    : { image: ROOT + 'assets/images/img2.jpeg', alt: 'Vegetables in season', title: 'Eat local on your budget', text: 'Say what the week may cost. We keep count.' },
+  heroChildren: done
+    ? h(React.Fragment, null, h('span', { className: 'chip' }, leftText(order.budget, weekTotal(order))), h('div', { className: 'heroaction' }, Btn('Change my list', { href: 'list.html' })))
+    : h('div', { className: 'heroaction' }, Btn('Set my weekly budget', { href: 'budget.html' })),
+  sections: BUYER_SECTIONS() }));
+</script>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places to sell · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Places to sell', back: 'home.html' }, () => {
+  const [group, setGroup] = React.useState('');
+  const groups = [...new Set(CHANNELS.map(c => c.group))];
+  const tile = c => h('a', { key: c.id, className: 'card link tile', href: 'offer.html?c=' + c.id, 'aria-label': `Offer here: ${c.name}, ${c.fee}` },
+    h('div', { className: 'tilephoto' }, h('img', { className: 'cover', src: ROOT + `assets/images/img${CHANNELS.indexOf(c) % 2 + 1}.jpeg`, alt: '' })),
+    h('strong', null, c.name), h('div', { className: 'withicon' }, h(Icon, { d: ICONS.clock }), c.time),
+    h('div', { className: 'pick' }, h('strong', { className: 'green' }, c.fee), h('span', { className: 'plus' }, h(Icon, { d: ICONS.plus }))));
+  return h(Browse, { heading: 'Places to sell', empty: '', search: h('p', { className: 'lede' }, 'Compare your time and the fee'),
+    filters: h('div', { className: 'filters' }, ...groups.map(g => h(Toggle, { key: g, pressed: group === g, text: g, onChange: on => setGroup(on ? g : '') }))) },
+    groups.filter(g => !group || g === group).map(g => h('section', { key: g, className: 'sect2' }, Head(g), h('div', { className: 'hscroll' }, ...CHANNELS.filter(c => c.group === g).map(tile)))));
+});
+</script>

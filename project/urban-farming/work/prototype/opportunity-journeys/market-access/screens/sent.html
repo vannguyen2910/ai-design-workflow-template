@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offer sent · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('channel', 'channels.html') && needs('sent', 'offer.html');
+const c = channelById(order.channel);
+page({ title: 'Offer sent', back: 'offer.html' }, () => !c || !order.sent ? null : h(Confirmation, { heading: 'Your offer is sent!', infoTitle: 'Offer information',
+  info: [['Where', c.name], ['Product', order.product], ['Amount', order.kg + ' kg'], ['Price per kg', euro(parseNumber(order.price))], ['Fee', c.fee], ['Your time', c.time]],
+  map: h(React.Fragment, null, h(Line), h('div', { className: 'row total' }, h('span', null, 'You keep, if all is sold'), h('strong', null, euro(keeps(c, parseNumber(order.kg), parseNumber(order.price)))))),
+  action: Btn('Back to home', { href: 'home.html' }) },
+  LinkCard('channels.html', Head('Offer somewhere else', 'Compare the other places'))));
+</script>

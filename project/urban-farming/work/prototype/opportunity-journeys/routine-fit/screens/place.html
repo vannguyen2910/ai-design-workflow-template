@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('time', 'routine.html');
+const p = placeById(new URLSearchParams(location.search).get('p') || (demo ? order.place : ''));
+page({ title: p ? p.name : 'Place', back: 'places.html' }, () => {
+  const [day, setDay] = React.useState(p && (p.id === order.place && order.day || openings(p)[0].day));
+  if (!p) return h(Summary, { heading: 'Place not found.', action: Btn('Back to places', { href: 'places.html' }) }, Card(h('p', null, 'This place is not in the list.')));
+  const submit = e => { e.preventDefault(); Object.assign(order, { place: p.id, day }); save(); location.href = 'done.html'; };
+  return h(ProductDetail, { heading: p.name, image: photo(p), alt: 'Fresh vegetables sold at ' + p.name, button: 'Pick up here', onSubmit: submit },
+    Card(Head(p.stop, hours(p)), KV('Extra time', detourText(p))),
+    Card(Head('Which day are you there?'), ...openings(p).map(o => h(Radio, { key: o.day, name: 'day', value: o.day, text: o.day, sub: `${o.date}, ${p.from} to ${p.to}`, checked: day === o.day, onChange: setDay }))),
+    Card(Head('Where it is'), h(MapImg, { pins: [p.pin] })),
+    h('div', { className: 'sect2' }, Head('Farms selling here'), h('div', { className: 'hscroll' },
+      ...p.farms.map((f, n) => h(InfoTile, { key: f, image: ROOT + `assets/images/img${n % 2 + 1}.jpeg`, title: f, rows: [['clock', `${p.from} to ${p.to}`], ['pin', p.stop]] })))));
+});
+</script>

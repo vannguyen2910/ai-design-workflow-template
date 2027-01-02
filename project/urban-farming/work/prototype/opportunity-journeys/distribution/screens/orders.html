@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Orders', back: 'home.html' }, () => h(Summary, { heading: 'Orders for Tuesday', action: Btn('Choose handover', { href: 'handover.html' }) },
+  Card(Head('Summary', `${sum('orders')} orders`), ...PLACES.map(p => KV(`${p.pin[2]}. ${p.name}`, `${p.orders} orders`)),
+    h(Line), h('div', { className: 'row total' }, h('span', null, 'Total'), h('strong', null, euro(sum('worth'))))),
+  Card(Head('Pick up places', `Ready by ${DAY}`), h(MapImg, { pins: PLACES.map(p => p.pin) }))));
+</script>

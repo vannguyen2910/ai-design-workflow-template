@@ -2,7 +2,7 @@
 
 This folder is **where everything made in the project sits in one place**: the working files of each stage (`scope.md`, `problem-brief.md`, `findings.md`...), and the documents (competitor analysis, persona, wireframes, prototype, user flow...).
 
-Every file or folder with an `index.md` here becomes a card in the **Work** section of the `index.html` report, linked to the items it is evidence for (opportunity, hypothesis, decision, evidence, metric). From a decision, a reader clicks through to the document behind it, and back. Sections with "(AI draft)" in the heading are hidden from the report.
+Every `.md` file, or folder holding a `.md` file of the same name (`user-flow/user-flow.md`), here becomes a card in the **Work** section of the `index.html` report, linked to the items it is evidence for (opportunity, hypothesis, decision, evidence, metric). From a decision, a reader clicks through to the document behind it, and back. Sections with "(AI draft)" in the heading are hidden from the report.
 
 Two subfolders do not become cards: `sources/` (research data, with `_raw-private/`, which is never given to the AI) and `original-docs/` if there is one. A subfolder only becomes a card when it has an `index.md`.
 
@@ -13,7 +13,7 @@ Pick your situation:
 | You have | What to do |
 |---|---|
 | A text file (`.md`) | Put it in the `work/` folder, for example `competitor-analysis.md` |
-| Several files: images, PDFs, HTML, video | Create a subfolder in `work/` (for example `user-flow/`), add an `index.md` that describes it, then **drop the files into that folder** |
+| Several files: images, PDFs, HTML, video | Create a subfolder in `work/` (for example `user-flow/`), add a `.md` file of the same name that describes it, then **drop the files into that folder** |
 | Content that already lives elsewhere in the project (for example `work/sources/`) | Create an `.md` file here and use `source:` to point at it, so the content is not copied twice |
 | A Figma, Miro or Notion link | Write the link in the document (see "External links" below) |
 
@@ -29,7 +29,7 @@ The report recognises the format from the file extension, **you do not configure
 
 1. Create the folder `work/<short-name>/`, for example `work/wireframes/`.
 2. Drop the images, videos, PDFs into it.
-3. Add an `index.md` file (copy it from a template in `skills/<skill>/templates/` at the workspace root) with a `title` and a `type`.
+3. Add a `<folder-name>.md` file (copy it from a template in `skills/<skill>/templates/` at the workspace root) with a `title` and a `type`.
 
 Done. The report builds a document page with a **card in the Work section**, the first image as the cover, and every file in the folder shown on the page. You can ask the AI tool to do all three steps: *"Add these images to the project as a wireframe document."*
 

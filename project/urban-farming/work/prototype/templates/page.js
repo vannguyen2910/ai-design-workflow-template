@@ -12,9 +12,12 @@ document.write(
   '<div id="root"></div>'
 );
 // The only shell: header from the library, the screen, then the optional bottom area.
-// Usage: page({ title, back, home, tab, hrefs, bar }, ScreenComponent)
+// Usage: page({ title, back, home, tab, tabs, hrefs, bar, step }, ScreenComponent)
+// step = 'end' when a screen shown twice in a walk-through is now the last step (see walk in showcase/manifest.js).
 // home = { address, href } replaces the sub top bar; tab = 1..5 adds the bottom nav; bar = element pinned above it.
-function page({ title, back, home, tab, hrefs = ['#', '#', '#', '#', 'cart.html'], bar }, Screen) {
+function page({ title, back, home, tab, tabs, hrefs = ['#', '#', '#', '#', 'cart.html'], bar, step }, Screen) {
+  // Tells the page around the phone which screen is open, so its step list can follow.
+  if (parent !== window) parent.postMessage({ screen: location.pathname.split('/').pop(), end: step === 'end' }, '*');
   ReactDOM.createRoot(document.getElementById('root')).render(h(ThemeRoot, null,
     // Fake phone status bar; CSS shows it only inside the wide-window phone frame.
     h('div', { className: 'status', 'aria-hidden': true }, h('span', null, '9:41'),
@@ -23,5 +26,5 @@ function page({ title, back, home, tab, hrefs = ['#', '#', '#', '#', 'cart.html'
         h('svg', { viewBox: '0 0 28 12' }, h('rect', { x: 0, y: 0, width: 24, height: 12, rx: 3, fill: 'none', stroke: 'currentColor' }), h('rect', { x: 2, y: 2, width: 20, height: 8, rx: 2 }), h('rect', { x: 25, y: 4, width: 2, height: 4, rx: 1 })))),
     tab && !home ? null : h('header', { className: 'top' }, home ? h(LocationBar, home) : h(TopBar, { title }), back ? h('a', { href: back, 'aria-label': 'Back', className: 'back' }, h(Icon, { d: ICONS.back })) : null),
     h('main', null, h(Screen)),
-    tab || bar ? h('div', { className: 'bottom' }, bar, tab ? h(NavBar, { active: tab, hrefs, cartCount: order.items.length }) : null) : null));
+    tab || bar ? h('div', { className: 'bottom' }, bar, tab ? h(NavBar, { active: tab, tabs, hrefs, cartCount: order.items.length }) : null) : null));
 }

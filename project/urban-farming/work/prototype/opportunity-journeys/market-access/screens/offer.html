@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your offer · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+if (channelById(asked.get('c'))) { Object.assign(order, { channel: asked.get('c'), sent: false }); save(); }
+needs('channel', 'channels.html');
+const c = channelById(order.channel);
+page({ title: 'Your offer', back: 'channels.html' }, () => {
+  const [v, setV] = React.useState({ ...order });
+  const [err, setErr] = React.useState({});
+  if (!c) return null;
+  const field = (id, label) => h(Field, { id, label, value: v[id], error: err[id], onChange: x => { Object.assign(order, { [id]: x, sent: false }); save(); setV(old => ({ ...old, [id]: x })); } });
+  const kg = parseNumber(v.kg), price = parseNumber(v.price), left = kg && price ? keeps(c, kg, price) : null;
+  const submit = e => {
+    e.preventDefault();
+    const bad = {};
+    if (!v.product.trim()) bad.product = 'Enter what you offer.';
+    if (!kg) bad.kg = 'Enter an amount in kg, like 10.';
+    if (!price) bad.price = 'Enter a price, like 3,50.';
+    setErr(bad);
+    if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
+    order.sent = true; save(); location.href = 'sent.html';
+  };
+  return h(Form, { heading: 'Your offer', button: 'Send offer', onSubmit: submit },
+    Card(Head('Your offer', `${c.name} · ${c.fee}`), field('product', 'Product'), field('kg', 'Amount (kg)'), field('price', 'Price per kg (€)')),
+    Card(h('div', { role: 'status' }, Head('You keep ' + (left === null ? '–' : euro(left)), 'After the fee, if you sell all of it')),
+      left < 0 ? h(Notice, { severity: 'warning', text: `The fee is ${euro(-left)} more than you earn.` }) : null));
+});
+</script>

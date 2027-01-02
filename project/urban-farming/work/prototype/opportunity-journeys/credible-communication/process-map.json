@@ -1,0 +1,33 @@
+{
+  "lanes": ["Farmer", "App", "Consumer"],
+  "bands": [["Prepare", 0, 2], ["Publish", 3, 6], ["Be found", 7, 10], ["Keep fresh", 11, 11]],
+  "steps": [
+    {"id": "home", "lane": 0, "col": 0, "text": "Opens the app, sees the offer on Home", "screen": "home.html?start"},
+    {"id": "profile", "lane": 0, "col": 1, "text": "Describes the farm and how it grows", "screen": "profile.html"},
+    {"id": "harvest", "lane": 0, "col": 2, "text": "Picks, then adds product and date", "screen": "harvest.html"},
+    {"id": "valid", "lane": 1, "col": 3, "text": "Is the date valid?", "decision": true},
+    {"id": "preview", "lane": 0, "col": 4, "text": "Checks it as a buyer sees it, publishes", "screen": "preview.html", "key": true},
+    {"id": "live", "lane": 1, "col": 5, "text": "Puts the profile online", "screen": "live.html"},
+    {"id": "back", "lane": 0, "col": 6, "text": "Sees the live profile on Home", "screen": "home.html"},
+    {"id": "read", "lane": 2, "col": 7, "text": "Reads the profile and the harvest date"},
+    {"id": "trust", "lane": 2, "col": 8, "text": "Trusts it?", "decision": true},
+    {"id": "meet", "lane": 2, "col": 9, "text": "Meets the farmer at the stand"},
+    {"id": "buy", "lane": 2, "col": 10, "text": "Buys"},
+    {"id": "again", "lane": 1, "col": 11, "text": "Asks for a new date next week", "assumed": true}
+  ],
+  "arrows": [
+    ["home", "profile"],
+    ["profile", "harvest"],
+    ["harvest", "valid"],
+    ["valid", "harvest", {"label": "NO", "via": "under"}],
+    ["valid", "preview", {"label": "YES"}],
+    ["preview", "live"],
+    ["live", "back"],
+    ["live", "read", {"via": "under"}],
+    ["read", "trust"],
+    ["trust", "meet", {"label": "NO"}],
+    ["trust", "buy", {"label": "YES", "via": "over"}],
+    ["meet", "buy"],
+    ["buy", "again"]
+  ]
+}

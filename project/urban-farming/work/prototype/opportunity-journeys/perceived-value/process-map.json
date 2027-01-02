@@ -1,0 +1,36 @@
+{
+  "lanes": ["Consumer", "App", "Farmer", "Tasting event"],
+  "bands": [["Notice", 0, 1], ["Compare", 2, 4], ["Taste", 5, 8], ["Decide", 9, 11]],
+  "steps": [
+    {"id": "price", "lane": 0, "col": 0, "text": "Sees a price higher than at the supermarket"},
+    {"id": "record", "lane": 2, "col": 0, "text": "Records when and how it was picked"},
+    {"id": "home", "lane": 0, "col": 1, "text": "Opens the app, sees the invitation on Home", "screen": "home.html?start"},
+    {"id": "show", "lane": 1, "col": 1, "text": "Shows how fresh and how near it is"},
+    {"id": "look", "lane": 0, "col": 2, "text": "Looks at what was picked this week", "screen": "products.html"},
+    {"id": "read", "lane": 0, "col": 3, "text": "Reads what the price pays for", "screen": "product.html", "key": true},
+    {"id": "worth", "lane": 0, "col": 4, "text": "Worth the price?", "decision": true},
+    {"id": "taste", "lane": 0, "col": 5, "text": "Chooses a tasting", "screen": "taste.html"},
+    {"id": "joined", "lane": 1, "col": 6, "text": "Confirms the date and place", "screen": "joined.html"},
+    {"id": "back", "lane": 0, "col": 7, "text": "Sees the tasting on Home", "screen": "home.html"},
+    {"id": "event", "lane": 3, "col": 8, "text": "Lets people taste and ask the farmer"},
+    {"id": "sure", "lane": 0, "col": 9, "text": "Convinced?", "decision": true},
+    {"id": "stay", "lane": 0, "col": 10, "text": "Stays with the supermarket for now"},
+    {"id": "buy", "lane": 0, "col": 11, "text": "Buys it"}
+  ],
+  "arrows": [
+    ["price", "home"],
+    ["record", "show"],
+    ["home", "look"],
+    ["show", "look"],
+    ["look", "read"],
+    ["read", "worth"],
+    ["worth", "taste", {"label": "NO"}],
+    ["worth", "buy", {"label": "YES", "via": "over"}],
+    ["taste", "joined"],
+    ["joined", "back"],
+    ["back", "event"],
+    ["event", "sure", {"dx": -30}],
+    ["sure", "buy", {"label": "YES", "via": "under"}],
+    ["sure", "stay", {"label": "NO"}]
+  ]
+}

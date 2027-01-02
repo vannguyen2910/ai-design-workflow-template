@@ -28,7 +28,7 @@ page({ home: { address: 'Grimmstr. 10, 10967 Berlin', href: 'account.html' }, ta
     h('h3', { className: 'lead' }, 'or customize your own bag'),
     h('a', { className: 'card link bagcard', href: 'bag.html' }, h('img', { src: ROOT + 'assets/images/img1.jpeg', alt: '' }),
       h('div', null, Head('Individual bag', 'Pick exactly what you want'), h('strong', null, 'from ' + euro(12))), h('span', { className: 'pillbtn' }, 'Customize')),
-    h('div', { className: 'sect2' }, Head('Fresh groceries around the corner', 'See where you can find our pop-up stalls'), h(MapImg, { pins: [[17, 35], [48, 25], [66, 32], [42, 55], [28, 68], [58, 80], [78, 62]] }), h('a', { href: 'explore.html', className: 'see' }, 'See full map →')),
+    h('div', { className: 'sect2' }, Head('Fresh groceries around the corner', 'See where you can find our pop-up stalls'), h(MapImg, { pins: Object.values(STALL_INFO).map(s => s.pin.slice(0, 2)) }), h('a', { href: 'find.html', className: 'see' }, 'See places and opening times →')),
     h('div', { className: 'sect2' }, Head('Farms in the area'), h('div', { className: 'hscroll' }, ...Object.entries(FARMS).map(([name, f], n) =>
       h(InfoTile, { key: name, image: ROOT + `assets/images/img${n % 2 + 1}.jpeg`, title: name, rows: [['clock', f.hours], ['pin', f.address]] })))),
     h('div', { className: 'sect2' }, Head('Seasonal harvest'), h('div', { className: 'hscroll' }, ...['Lady Blue Carrot', 'Wild Rocket', 'Golden Potatoes'].map(n => { const p = productByName(n);

@@ -1,14 +1,18 @@
-// Usage: node tools/new-prototype.js <name> "<question>" [--root DIR]
-// Makes e2e-high-level-flow/<name>/ (flow.md, README.md, data/data.js, screens/) and adds it to showcase/manifest.js.
+// Usage: node tools/new-prototype.js <name> "<question>" [--opportunity "<statement>" --who "<who>"] [--root DIR]
+// Makes e2e-high-level-flow/<name>/, or opportunity-journeys/<name>/ with --opportunity
+// (flow.md, README.md, data/data.js, screens/), and adds it to showcase/manifest.js.
 const fs = require('fs'), path = require('path');
-const argv = process.argv.slice(2), at = argv.indexOf('--root');
-const root = at >= 0 ? argv.splice(at, 2)[1] : path.join(__dirname, '..');
+const argv = process.argv.slice(2);
+const flag = name => { const at = argv.indexOf(name); return at >= 0 ? argv.splice(at, 2)[1] : undefined; };
+const root = flag('--root') || path.join(__dirname, '..'), opportunity = flag('--opportunity'), who = flag('--who');
 const [name, question] = argv;
 const die = msg => { console.error(msg); process.exit(1); };
 if (!name || !question) die('Usage: node tools/new-prototype.js <name> "<question>"');
 if (!/^[a-z][a-z0-9-]*$/.test(name)) die(`"${name}": use lowercase letters, digits and hyphens, starting with a letter`);
-const dir = path.join(root, 'e2e-high-level-flow', name), manifest = path.join(root, 'showcase/manifest.js');
-if (fs.existsSync(dir)) die(`e2e-high-level-flow/${name} already exists; nothing was changed`);
+if (!opportunity !== !who) die('--opportunity and --who go together');
+const folder = opportunity ? 'opportunity-journeys' : 'e2e-high-level-flow';
+const dir = path.join(root, folder, name), manifest = path.join(root, 'showcase/manifest.js');
+for (const f of ['e2e-high-level-flow', 'opportunity-journeys']) if (fs.existsSync(path.join(root, f, name))) die(`${f}/${name} already exists; nothing was changed`);
 const marker = '  // scaffold:prototypes';
 const src = fs.readFileSync(manifest, 'utf8');
 if (!src.includes(marker)) die(`showcase/manifest.js has no "${marker.trim()}" line`);
@@ -39,7 +43,7 @@ Who sees this prototype, and what they do next.
 
 Built from the One View and \`flow.md\`. Start with the Screen plan prompt in \`docs/demo-script.md\`, then build one screen at a time.
 
-Open: http://localhost:4341/e2e-high-level-flow/${name}/screens/ (run \`python3 -m http.server 4341\` in the prototype folder).
+Open: http://localhost:4341/${folder}/${name}/screens/ (run \`python3 -m http.server 4341\` in the prototype folder).
 
 Add each screen to \`showcase/manifest.js\` and to the Steps table in \`flow.md\`; \`node design-system/tests/check.js\` fails until both match the files.
 `,
@@ -57,6 +61,6 @@ const euro = n => '€' + n.toFixed(2).replace('.', ',');
 for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); }
 fs.mkdirSync(path.join(dir, 'screens'), { recursive: true });
 fs.writeFileSync(path.join(dir, 'screens/.gitkeep'), ''); // git does not keep an empty folder
-const entry = `  { id: ${JSON.stringify(name)}, title: ${JSON.stringify(title)}, start: '', source: 'To fill in.', question: ${JSON.stringify(question)}, viewer: 'To fill in.', screens: [] },\n`;
+const entry = `  { id: ${JSON.stringify(name)}, title: ${JSON.stringify(title)}, start: '', source: 'To fill in.', question: ${JSON.stringify(question)}, viewer: 'To fill in.', ${opportunity ? `who: ${JSON.stringify(who)}, name: ${JSON.stringify(title)}, opportunity: ${JSON.stringify(opportunity)}, solutions: [], ` : ''}screens: [] },\n`;
 fs.writeFileSync(manifest, src.replace(marker, entry + marker));
-console.log(`Created e2e-high-level-flow/${name}/ and added it to showcase/manifest.js. Next: fill in flow.md, then build screens.`);
+console.log(`Created ${folder}/${name}/ and added it to showcase/manifest.js. Next: fill in flow.md, then build screens.`);

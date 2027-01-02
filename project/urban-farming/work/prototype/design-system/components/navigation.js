@@ -1,7 +1,8 @@
 // Navigation
 const TABS = [['For you', 'home'], ['Explore', 'search'], ['Activities', 'calendar'], ['Favourite', 'heart'], ['Cart', 'cart']];
-const NavBar = ({ active, hrefs, cartCount }) => h(M.BottomNavigation, { component: 'nav', 'aria-label': 'Main', value: active - 1, showLabels: true, className: 'navbar' },
-  TABS.map(([t, icon], i) => h(M.BottomNavigationAction, { key: t, component: 'a', href: hrefs[i], label: t, icon: h(Icon, { d: ICONS[icon] }), 'aria-current': active === i + 1 ? 'page' : undefined,
+// tabs = [[label, icon], ...] replaces the default five.
+const NavBar = ({ active, hrefs, cartCount, tabs = TABS }) => h(M.BottomNavigation, { component: 'nav', 'aria-label': 'Main', value: active - 1, showLabels: true, className: 'navbar' },
+  tabs.map(([t, icon], i) => h(M.BottomNavigationAction, { key: t, component: 'a', href: hrefs[i], label: t, icon: h(Icon, { d: ICONS[icon] }), 'aria-current': active === i + 1 ? 'page' : undefined,
     'aria-label': t === 'Cart' && cartCount ? `Cart, ${cartCount} items` : t })));
 // A card that opens another screen; the chevron is the visual cue on such rows.
 const LinkCard = (href, ...children) => h('a', { className: 'card link', href }, ...children, h('span', { className: 'chev', 'aria-hidden': true }, h(Icon, { d: ICONS.chevron })));

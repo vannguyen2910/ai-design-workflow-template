@@ -7,7 +7,7 @@ Can a buyer go from the For you screen to a placed order, and find that order ag
 Course students. They learn the method and build their own prototype the same way.
 
 ## Source
-`docs/user-flow.md`, Flow 2 "Order and collect my box", and the 17 screens of the original Urban farm checkout prototype (the published artifact). The screens run in the order a new buyer meets them.
+`docs/user-flow.md`, Flow 2 "Order and collect my box", and the 17 screens of the original Urban farm checkout prototype (the published artifact). `find.html` is a later draft for Flow 1 "Find fresh food near me"; it is not in Figma. The screens run in the order a new buyer meets them.
 
 ## Steps
 
@@ -16,6 +16,7 @@ Course students. They learn the method and build their own prototype the same wa
 | `onboarding.html` | Reads why the app exists, taps Get started or skips | Nothing to type here |
 | `signup.html` | Enters name, email and password | Empty or wrong field: the message names it, focus moves to the first one, what was typed stays |
 | `home.html` | Sees this week's bag, picks a size and starts a weekly bag, or looks around | A subscriber sees the next delivery instead of the offer |
+| `find.html` | Sees where and when farms sell nearby, filters by time, chooses a pick up place | Nothing matches: say so and offer Clear search |
 | `explore.html` | Searches and filters the products, opens one | Nothing matches: say so and offer Clear search |
 | `activities.html` | Reads farm stories and finds an event | None |
 | `product.html` | Chooses unit, quantity and the bag, adds it | New bag without a name; unknown product |

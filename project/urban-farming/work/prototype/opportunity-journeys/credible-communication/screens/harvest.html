@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This week's harvest · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('farm', 'profile.html') && needs('how', 'profile.html');
+page({ title: "This week's harvest", back: 'profile.html' }, () => {
+  const [v, setV] = React.useState({ ...order });
+  const [err, setErr] = React.useState({});
+  const field = (id, label) => h(Field, { id, label, value: v[id], error: err[id], onChange: x => { keep(id, x); setV(old => ({ ...old, [id]: x })); } });
+  const submit = e => {
+    e.preventDefault();
+    const bad = {}, iso = toISO(v.picked);
+    if (!v.product.trim()) bad.product = 'Enter what you picked.';
+    if (!iso || iso > TODAY) bad.picked = 'Enter a date up to 18/07/2026 as DD/MM/YYYY.';
+    setErr(bad);
+    if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
+    location.href = 'preview.html';
+  };
+  return h(Form, { heading: 'Your harvest', button: 'See it as a buyer', onSubmit: submit },
+    Card(Head('Your harvest', 'Buyers see the date next to the product'), field('product', 'Product'), field('picked', 'Picked on (DD/MM/YYYY)')));
+});
+</script>

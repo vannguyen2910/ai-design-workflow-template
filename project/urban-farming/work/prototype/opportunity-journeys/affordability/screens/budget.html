@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your budget · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Your budget', back: 'home.html' }, () => {
+  const [v, setV] = React.useState(order.typed);
+  const [err, setErr] = React.useState('');
+  const submit = e => {
+    e.preventDefault();
+    const budget = parseNumber(v);
+    setErr(budget ? '' : 'Enter an amount like 20 or 12,50.');
+    if (!budget) return document.getElementById('budget').focus();
+    Object.assign(order, { budget, typed: v.trim(), ready: false, trial: false });
+    save(); location.href = 'list.html';
+  };
+  return h(Form, { heading: 'Weekly budget', button: 'Build my list', onSubmit: submit },
+    Card(Head('Weekly budget', 'What can you spend on vegetables?'), h(Field, { id: 'budget', label: 'Amount (€)', value: v, onChange: setV, error: err })));
+});
+</script>

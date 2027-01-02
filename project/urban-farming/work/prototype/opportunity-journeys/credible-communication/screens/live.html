@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile published · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('farm', 'profile.html') && needs('live', 'preview.html');
+page({ title: 'Profile published', back: 'preview.html' }, () => h(Confirmation, { heading: 'Your profile is live!', infoTitle: 'Profile information',
+  info: [['Farm', order.farm], ['Product', order.product], ['Picked on', toISO(order.picked) ? dateText(toISO(order.picked)) : '']],
+  action: Btn('Back to home', { href: 'home.html' }) },
+  LinkCard('profile.html', Head('Edit my profile', 'You publish it again after a change'))));
+</script>

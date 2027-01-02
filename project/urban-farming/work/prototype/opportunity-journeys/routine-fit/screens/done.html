@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It fits your week · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('place', 'routine.html');
+const p = placeById(order.place);
+page({ title: 'Your pick up', back: 'places.html' }, () => {
+  if (!p) return null;
+  const { day, date } = openings(p).find(o => o.day === order.day) || openings(p)[0];
+  return h(Confirmation, { heading: 'It fits your week', infoTitle: 'Pick up information',
+    info: [['Pick up date', `${day}, ${date}`], ['Time', `${p.from} to ${p.to}`], ['Place', p.name], ['Extra time', detourText(p)]],
+    map: h(MapImg, { pins: [p.pin] }), action: Btn('Back to home', { href: 'home.html' }) },
+    LinkCard('routine.html', Head('Change my routine', `${order.stops.join(', ')} · ${order.time}`)));
+});
+</script>

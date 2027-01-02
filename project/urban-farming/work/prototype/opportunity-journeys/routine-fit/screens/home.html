@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+// The journey starts and ends here: first an invitation, then the chosen pick up.
+const p = placeById(order.place);
+page(buyerHome(p), () => {
+  const o = p && (openings(p).find(x => x.day === order.day) || openings(p)[0]);
+  return h(HeroHome, { heading: "This week's harvest",
+    hero: p ? { image: photo(p), alt: 'Fresh vegetables sold at ' + p.name, flag: 'CONFIRMED', title: 'Your next pick up', text: p.name }
+      : { image: ROOT + 'assets/images/img1.jpeg', alt: 'Fresh vegetables from urban farms', title: 'Pick up on your way', text: 'Fresh food at places you already pass by' },
+    heroChildren: p
+      ? h(React.Fragment, null, h('span', { className: 'chip' }, detourText(p)), h('h3', null, `${o.day}, ${o.date}`), h('p', null, `${p.from} to ${p.to}`), h('div', { className: 'heroaction' }, Btn('Change my routine', { href: 'routine.html' })))
+      : h('div', { className: 'heroaction' }, Btn('Find places on my way', { href: 'routine.html' })),
+    sections: BUYER_SECTIONS(PLACES.map(x => x.pin)) });
+});
+</script>

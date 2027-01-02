@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+const c = order.sent && channelById(order.channel);
+page(farmerHome(c), () => h(HeroHome, { heading: 'Your farm this week',
+  hero: c ? { image: ROOT + 'assets/images/img2.jpeg', alt: 'Your harvest', flag: 'SENT', title: 'Your offer is sent', text: c.name }
+    : { image: ROOT + 'assets/images/img2.jpeg', alt: 'A full harvest', title: 'More harvest than buyers?', text: 'Sell it in one more place, and see what you keep' },
+  heroChildren: c
+    ? h(React.Fragment, null, h('span', { className: 'chip' }, `You keep ${euro(keeps(c, parseNumber(order.kg), parseNumber(order.price)))}`), h('h3', null, `${order.kg} kg ${order.product}`), h('p', null, `${euro(parseNumber(order.price))} per kg`), h('div', { className: 'heroaction' }, Btn('Offer somewhere else', { href: 'channels.html' })))
+    : h('div', { className: 'heroaction' }, Btn('Find a place to sell', { href: 'channels.html' })),
+  sections: FARMER_SECTIONS() }));
+</script>

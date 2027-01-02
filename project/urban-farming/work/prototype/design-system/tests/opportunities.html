@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>running</title>
+<body>
+<!-- Run: python3 -m http.server 4341 in work/prototype, open /design-system/tests/opportunities.html. Tab title is PASS or FAIL n.
+     The opportunity journeys and their process maps, opened for real in a frame. -->
+<script src="../../showcase/manifest.js"></script>
+<script>
+const results = [];
+const ok = (c, m) => { if (!c) throw new Error(m); };
+const frame = document.body.appendChild(document.createElement('iframe'));
+frame.style.cssText = 'width:390px;height:800px;border:1px solid #ccc';
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const until = async (fn, what) => { for (let i = 0; i < 40; i++) { try { if (fn()) return; } catch (e) {} await wait(100); } throw new Error('timeout: ' + what); };
+const S = (id, key) => JSON.parse(sessionStorage.getItem(id + ':' + key) || 'null');
+const doc = () => frame.contentDocument;
+const path = () => frame.contentWindow.location.pathname.split('/').pop();
+const text = () => doc().querySelector('main').textContent;
+const btn = name => [...doc().querySelectorAll('button, a')].find(b => b.getAttribute('aria-label') === name);
+const pick = value => doc().querySelector(`input[value="${value}"], input[id="${value}"]`).click();
+const checked = () => [...doc().querySelectorAll('input:checked')].map(i => i.id || i.value);
+const type = (input, value) => {
+  Object.getOwnPropertyDescriptor(frame.contentWindow.HTMLInputElement.prototype, 'value').set.call(input, value);
+  input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+};
+const visit = async url => {
+  frame.contentWindow.location.replace('about:blank');
+  await until(() => frame.contentWindow.location.href === 'about:blank', 'blank frame');
+  frame.contentWindow.location.replace(new URL(url, location.href));
+  await until(() => doc().readyState === 'complete' && doc().querySelector('main h1'), url);
+};
+// Clears the tab's state, stores each seed key for this journey, opens one screen.
+const open = async (id, file, seed = {}) => {
+  sessionStorage.clear();
+  for (const [k, v] of Object.entries(seed)) sessionStorage.setItem(id + ':' + k, JSON.stringify(v));
+  await visit(`../../opportunity-journeys/${id}/screens/${file}`);
+};
+const narrow = async (id, files) => {
+  for (const f of files) {
+    frame.style.width = '320px';
+    await open(id, f + '?demo');
+    ok(doc().documentElement.scrollWidth <= 320, `${f} scrolls sideways (${doc().documentElement.scrollWidth}px)`);
+  }
+  frame.style.width = '390px';
+};
+// The process map links every built screen, each link opens that very screen, and branches are labelled.
+const checkMap = async id => {
+  const p = PROTOTYPES.find(x => x.id === id), map = `../../opportunity-journeys/${id}/process-map.html`;
+  await visit(map);
+  const links = [...doc().querySelectorAll('a')], hrefs = links.map(a => a.getAttribute('href'));
+  ok(links.some(a => a.textContent.trim() === 'Opportunity'), 'no link back to the opportunity');
+  for (const t of ['YES', 'NO']) ok([...doc().querySelectorAll('svg text')].some(x => x.textContent === t), 'no ' + t + ' label');
+  for (const s of p.screens) {
+    ok(hrefs.includes(`screens/${s.file}?demo`), 'no step opens ' + s.file);
+    sessionStorage.clear();
+    await visit(`../../opportunity-journeys/${id}/screens/${s.file}?demo`);
+    await wait(300);
+    ok(path() === s.file, `${s.file} opened ${path()}`);
+  }
+};
+const test = async (name, fn) => { try { await fn(); results.push('PASS ' + name); } catch (e) { results.push('FAIL ' + name + ': ' + e.message); } };
+
+addEventListener('load', async () => {
+  const R = 'routine-fit', fit = { stops: ['Supermarket'], time: 'After work' };
+  await test('routine: needs a stop and a time', async () => {
+    await open(R, 'routine.html');
+    btn('Show places on my way').click();
+    await until(() => text().includes('Choose at least one place you already go to.'), 'stop error');
+    ok(text().includes('Choose a time that suits you.') && path() === 'routine.html', 'no time error');
+  });
+  await test('routine: supermarket after work gives one place with no detour', async () => {
+    await open(R, 'routine.html');
+    pick('Supermarket'); pick('After work'); await wait(50);
+    btn('Show places on my way').click();
+    await until(() => path() === 'places.html' && doc().querySelector('main h1'), 'places.html');
+    const cards = doc().querySelectorAll('main a.tile');
+    ok(cards.length === 1 && /Supermarket forecourt stand/.test(cards[0].textContent) && /No detour/.test(cards[0].textContent), text());
+  });
+  await test('places: No detour hides longer trips and can leave nothing', async () => {
+    await open(R, 'places.html', { order: { items: [], stops: ['Home'], time: 'Weekend' } });
+    ok(text().includes('Neighbourhood market') && text().includes('+6 min'), text());
+    btn('No detour').click();
+    await until(() => text().includes('No place without a detour.') && btn('Show all places'), 'empty after the filter');
+    btn('Show all places').click();
+    await until(() => text().includes('Neighbourhood market'), 'place is back');
+  });
+  await test('routine: nothing fits', async () => {
+    await open(R, 'places.html', { order: { items: [], stops: ['Office'], time: 'Weekend' } });
+    ok(text().includes('No place fits that routine yet.') && btn('Change my routine').getAttribute('href') === 'routine.html', text());
+  });
+  await test('routine: back keeps the answers', async () => {
+    await open(R, 'routine.html', { order: { items: [], ...fit } });
+    ok(checked().join() === 'Supermarket,After work', checked().join());
+  });
+  await test('routine: a middle screen with no routine goes to the start', async () => {
+    for (const f of ['places.html', 'place.html', 'done.html']) { await open(R, f); await until(() => path() === 'routine.html', f); }
+  });
+  await test('routine: pick up is saved and confirmed', async () => {
+    await open(R, 'places.html', { order: { items: [], ...fit } });
+    doc().querySelector('main a.tile').click();
+    await until(() => path() === 'place.html' && btn('Pick up here'), 'place.html');
+    ok(checked().join() === 'Tuesday', 'soonest day is not chosen');
+    pick('Friday'); await wait(50); btn('Pick up here').click();
+    await until(() => path() === 'done.html' && doc().querySelector('main h1'), 'done.html');
+    ok(text().includes('Friday, 24 July 2026'), text());
+    await visit('../../opportunity-journeys/routine-fit/screens/done.html?demo');
+    ok(text().includes('Tuesday, 21 July 2026'), text());
+    ok(S(R, 'order').place === 'supermarket', JSON.stringify(S(R, 'order')));
+  });
+  await test('routine: starts on Home and comes back to it', async () => {
+    await open(R, 'home.html');
+    ok(text().includes('Pick up on your way') && !text().includes('CONFIRMED') && doc().querySelector('nav[aria-label="Main"]'), text());
+    ok(btn('Find places on my way').getAttribute('href') === 'routine.html', 'the offer leads elsewhere');
+    await open(R, 'done.html?demo');
+    btn('Back to home').click();
+    await until(() => path() === 'home.html' && text().includes('CONFIRMED'), 'home.html');
+    ok(text().includes('Supermarket forecourt stand') && text().includes('Tuesday, 21 July 2026'), text());
+    await visit('../../opportunity-journeys/routine-fit/screens/home.html?start');
+    ok(text().includes('Pick up on your way') && !S(R, 'order').place, '?start keeps the old pick up');
+  });
+  await test('routine: an unknown place says so', async () => {
+    await open(R, 'place.html?p=zzz', { order: { items: [], ...fit } });
+    ok(text().includes('Place not found.') && btn('Back to places'), text());
+  });
+  await test('routine: no sideways scroll at 320', () => narrow(R, ['home.html', 'routine.html', 'places.html', 'place.html', 'done.html']));
+  await test('routine: process map', () => checkMap(R));
+  // --- the other five journeys
+  const at = (file, what) => until(() => path() === file && doc().querySelector('main h1') && (!what || text().includes(what)), file + (what ? ': ' + what : ''));
+  const field = (id, v) => type(doc().getElementById(id), v);
+  const press = name => { const b = btn(name); if (!b) throw new Error('no button ' + name); b.click(); };
+  // Home shows the offer first, the last screen leads back to it, and ?start clears what was chosen.
+  const loop = async (id, offer, last, result) => {
+    await open(id, 'home.html');
+    ok(text().includes(offer) && doc().querySelector('nav[aria-label="Main"]'), 'first Home: ' + text());
+    await open(id, last + '?demo'); press('Back to home');
+    await at('home.html', result);
+    await visit(`../../opportunity-journeys/${id}/screens/home.html?start`);
+    ok(text().includes(offer) && !text().includes(result), '?start keeps the result');
+  };
+  const sendsBack = async (id, pairs) => { for (const [f, to] of pairs) { await open(id, f); await until(() => path() === to, `${f} to ${to}, got ${path()}`); } };
+
+  const A = 'affordability', money = budget => ({ order: { items: [], budget, typed: String(budget), list: {}, ready: false, trial: false } });
+  await test('affordability: the budget must be an amount', async () => {
+    for (const bad of ['', '0', 'abc', '-5', '12,505']) { await open(A, 'budget.html'); field('budget', bad); await wait(50); press('Build my list'); await until(() => text().includes('Enter an amount like 20 or 12,50.'), 'error for ' + bad); ok(path() === 'budget.html', bad); }
+    field('budget', '12,50'); await wait(50); press('Build my list'); await at('list.html', '€12,50 left of €12,50');
+    ok(S(A, 'order').budget === 12.5, 'budget ' + S(A, 'order').budget);
+  });
+  await test('affordability: over budget stops the list until something goes', async () => {
+    await open(A, 'list.html', money(5));
+    ok(btn('Use this list').disabled, 'an empty list can be used');
+    const more = [...doc().querySelectorAll('main button')].filter(b => /potatoes/i.test(b.getAttribute('aria-label') || ''));
+    const plus = more[more.length - 1], minus = more[0];
+    plus.click(); await wait(50); plus.click(); await wait(50);
+    ok(text().includes('€0,00 left of €5,00') && !btn('Use this list').disabled, 'exactly on budget: ' + text());
+    plus.click(); await until(() => text().includes('€2,50 over your budget.'), 'over');
+    ok(btn('Use this list').disabled, 'over budget can be used');
+    minus.click(); await until(() => !btn('Use this list').disabled, 'back in budget');
+    press('Use this list'); await at('summary.html', '€5,00');
+    ok(!text().includes('Not sure yet?'), 'offers a box dearer than the budget');
+  });
+  await test('affordability: the small box replaces the list', async () => {
+    const link = q => doc().querySelector(`main a[href="summary.html?box=${q}"]`);
+    await open(A, 'summary.html?demo'); ok(text().includes('€11,00') && text().includes('Potatoes'), text());
+    link(1).click(); await at('summary.html', 'Small seasonal box'); ok(S(A, 'order').trial && !text().includes('Potatoes'), text());
+    link(0).click(); await at('summary.html', 'Potatoes'); ok(!S(A, 'order').trial, 'still the box');
+    await open(A, 'summary.html?box=1', { order: { ...money(5).order, list: { potatoes: 1 }, ready: true } }); ok(!S(A, 'order').trial, 'a box dearer than the budget was taken');
+  });
+  await test('affordability: middle screens need an answer', () => sendsBack(A, [['list.html', 'budget.html'], ['summary.html', 'budget.html']]));
+  await test('affordability: Home to Home', () => loop(A, 'Eat local on your budget', 'summary.html', 'READY'));
+
+  const V = 'perceived-value';
+  await test('value: freshness comes from the picking date, and the filter works', async () => {
+    await open(V, 'products.html'); ok(text().includes('Picked yesterday') && text().includes('Picked 5 days ago'), text());
+    press('Picked in the last 2 days'); await until(() => !text().includes('New Potatoes') && text().includes('Green Beans'), 'filter');
+    field('q', 'zzz'); await until(() => text().includes('No product matches.'), 'empty');
+  });
+  await test('value: says what the price pays for, without health or CO2 claims', async () => {
+    await open(V, 'product.html?p=tomatoes'); ok(text().includes('12 km away') && text().includes('17 July 2026'), text());
+    for (const f of ['home.html', 'products.html', 'product.html?p=tomatoes', 'taste.html', 'joined.html?e=tomatoes']) { await open(V, f); ok(!/CO2|health/i.test(text()), f); }
+    await open(V, 'product.html?p=zzz'); ok(text().includes('Product not found.'), text());
+  });
+  await test('value: one tasting at a time', async () => {
+    await open(V, 'taste.html'); press('Join Tomato tasting'); await at('joined.html', 'Saturday, 25 July 2026');
+    await visit('../../opportunity-journeys/perceived-value/screens/taste.html'); ok(btn('See Tomato tasting'), 'not marked as joined');
+    press('Join Harvest day'); await at('joined.html', 'Saturday, 1 August 2026'); ok(S(V, 'order').event === 'harvest', 'not moved');
+  });
+  await test('value: no tasting goes back to the list', () => sendsBack(V, [['joined.html', 'taste.html'], ['joined.html?e=zzz', 'taste.html']]));
+  await test('value: Home to Home', () => loop(V, 'See what you pay for', 'joined.html', 'JOINED'));
+
+  const C = 'credible-communication', farm = { items: [], farm: 'Test Farm', story: '', how: 'In soil', product: '', picked: '', live: false };
+  await test('credible: name and method are required, the text stays', async () => {
+    await open(C, 'profile.html'); press("Add this week's harvest"); await at('profile.html', 'Enter your farm name.'); ok(text().includes('Say how you grow your food.'), 'method');
+    field('farm', 'Test Farm'); await wait(50); await visit('../../opportunity-journeys/credible-communication/screens/profile.html'); ok(doc().getElementById('farm').value === 'Test Farm', 'text lost');
+  });
+  await test('credible: future and impossible dates are refused, today is fine', async () => {
+    for (const bad of ['19/07/2026', '31/02/2026', '2026-07-17', '']) { await open(C, 'harvest.html', { order: { ...farm, product: 'Beans' } }); field('picked', bad); await wait(50); press('See it as a buyer'); await at('harvest.html', 'Enter a date up to 18/07/2026'); }
+    field('picked', '18/07/2026'); await wait(50); press('See it as a buyer'); await at('preview.html', '18 July 2026');
+  });
+  await test('credible: typed text is shown as text, and editing unpublishes', async () => {
+    await open(C, 'preview.html', { order: { ...farm, farm: '<img src=x onerror=alert(1)>', product: 'Beans', picked: '17/07/2026' } });
+    ok(text().includes('<img src=x') && !doc().querySelector('img[src="x"]'), 'markup ran'); ok(!text().includes('Our story'), 'empty story shown');
+    press('Publish profile'); await at('live.html', 'Your profile is live!'); ok(S(C, 'order').live, 'not saved');
+    await visit('../../opportunity-journeys/credible-communication/screens/profile.html'); field('how', 'In pots'); await wait(50); ok(!S(C, 'order').live, 'an edit is live without publishing');
+  });
+  await test('credible: middle screens need an answer', () => sendsBack(C, [['harvest.html', 'profile.html'], ['preview.html', 'profile.html'], ['live.html', 'profile.html']]));
+  await test('credible: Home to Home', () => loop(C, 'Show who grows the food', 'live.html', 'LIVE'));
+
+  const K = 'market-access';
+  await test('market: what is left after each kind of fee', async () => {
+    for (const [c, kept] of [['app', '€27,60'], ['popup', '€15,00'], ['store', '€22,50']]) {
+      await open(K, 'offer.html?c=' + c); field('product', 'Potatoes'); await wait(30); field('kg', '10'); await wait(30); field('price', '3'); await until(() => text().includes(kept), c + ' ' + kept);
+    }
+  });
+  await test('market: warns when the fee is higher than the sales', async () => {
+    await open(K, 'offer.html?c=popup'); field('kg', '2'); await wait(30); field('price', '3,50'); await until(() => text().includes('The fee is €8,00 more than you earn.'), 'warning');
+  });
+  await test('market: amount and price are required', async () => {
+    await open(K, 'offer.html?c=app'); press('Send offer'); await at('offer.html', 'Enter a price, like 3,50.'); ok(text().includes('Enter an amount in kg, like 10.') && text().includes('Enter what you offer.'), text());
+  });
+  await test('market: middle screens need an answer', () => sendsBack(K, [['offer.html', 'channels.html'], ['offer.html?c=zzz', 'channels.html'], ['sent.html', 'channels.html']]));
+  await test('market: Home to Home', () => loop(K, 'More harvest than buyers?', 'sent.html', 'SENT'));
+
+  const D = 'distribution';
+  await test('distribution: a choice is needed, and the cost is taken off', async () => {
+    await open(D, 'orders.html'); ok(text().includes('14 orders') && text().includes('€210,00'), text());
+    await open(D, 'handover.html'); press('Confirm handover'); await at('handover.html', 'Choose how to hand over.');
+    for (const [w, kept] of [['route', '€192,00'], ['hub', '€202,00'], ['drive', '€186,00']]) { pick(w); await until(() => text().includes(kept), w + ' ' + kept); }
+    press('Confirm handover'); await at('confirmed.html', 'Three stops on Tuesday');
+  });
+  await test('distribution: middle screens need an answer', () => sendsBack(D, [['confirmed.html', 'orders.html']]));
+  await test('distribution: Home to Home', () => loop(D, '14 orders for Tuesday', 'confirmed.html', 'AGREED'));
+
+  for (const id of [A, V, C, K, D]) {
+    await test(id + ': no sideways scroll at 320', () => narrow(id, PROTOTYPES.find(p => p.id === id).screens.map(s => s.file)));
+    await test(id + ': process map', () => checkMap(id));
+  }
+  const failed = results.filter(r => r.startsWith('FAIL')).length;
+  document.title = failed ? 'FAIL ' + failed : 'PASS';
+  document.body.appendChild(document.createElement('pre')).textContent = results.join('\n');
+});
+</script>

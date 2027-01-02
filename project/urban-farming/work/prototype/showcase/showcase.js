@@ -1,6 +1,9 @@
 // Showcase page. Device and Section live here, not in design-system/components/: they are for showing screens, not for building them.
-const screenUrl = (p, s) => `../e2e-high-level-flow/${p.id}/screens/${s.file}`;
-const flowUrl = p => `../e2e-high-level-flow/${p.id}/flow.md`;
+const screenUrl = (p, s) => `../${dirOf(p)}/screens/${s.file}`;
+const flowUrl = p => `../${dirOf(p)}/flow.md`;
+// Outside this folder: opens from the hub or from the files, not from a server started in this folder.
+const OPPORTUNITY_MAP = '../../opportunity-map/opportunity-map.html';
+const nameOf = p => p.name || p.title;
 const allScreens = () => PROTOTYPES.flatMap(p => p.screens.map(s => ({ p, s })));
 const usedBy = t => t.name === 'page' ? allScreens() : allScreens().filter(({ s }) => s.template === t.name);
 
@@ -27,15 +30,39 @@ const Screens = () => h(Section, { id: 'screens', title: 'Screens', lede: 'Every
     h('div', { className: 'devices' }, p.screens.map(s => h('article', { key: s.file, className: 'shot' },
       h(Device, { src: screenUrl(p, s), title: s.title }), h('h3', null, s.title), h('span', { className: 'tag' }, s.template), h('p', null, s.does)))))));
 
-const PrototypeCard = p => {
-  const first = p.screens.find(s => s.file === p.start);
-  return h('article', { key: p.id, 'data-prototype': p.id, className: 'shot' },
-    h('h2', null, p.title), h('p', null, h('strong', null, 'Question: '), p.question), h('p', null, h('strong', null, 'Viewer: '), p.viewer),
-    h('p', null, h('strong', null, 'Built from: '), p.source),
-    first ? h(Device, { src: screenUrl(p, first), title: p.title + ' prototype' }) : h('p', null, 'No screens yet.'),
-    h('div', { className: 'links' }, first ? Link('Open full screen', screenUrl(p, first)) : null, Link('Read the flow', flowUrl(p)), Link('Known gaps', '../docs/KNOWN-GAPS.md')));
+// Where a prototype comes from: opportunity, process map, prototype. Links open in a new tab.
+const Chain = p => {
+  const out = (text, href) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
+  const steps = [p.opportunity && out('Opportunity', `${OPPORTUNITY_MAP}#${p.id}`), (p.opportunity || p.map) && out('Process map', p.opportunity ? `../${dirOf(p)}/process-map.html` : p.map), h('strong', { 'aria-current': 'page' }, 'Prototype')].filter(Boolean);
+  return h('nav', { className: 'chain', 'aria-label': 'Where this comes from' }, steps.map((s, i) => h(React.Fragment, { key: i }, i ? h('span', { 'aria-hidden': true }, '→') : null, s)));
 };
-const Prototypes = () => h(Section, { id: 'prototypes', title: 'E2E high level flow', lede: 'Each prototype answers one question and is built from a user flow.' }, PROTOTYPES.map(PrototypeCard));
+// One page is one prototype: prototypes.html?p=<id>. Without an id, or with an unknown one, it is the first in the manifest.
+// #p=<id> works too: the hub's link check does not accept ?p=.
+const shown = PROTOTYPES.find(p => p.id === new URLSearchParams(location.search || location.hash.slice(1)).get('p')) || PROTOTYPES[0];
+// The steps of the walk-through beside the running phone. Each screen reports itself (templates/page.js), so the list follows the phone.
+const Walk = ({ p }) => {
+  const steps = p.walk.map(w => ({ ...p.screens.find(s => s.file === w.url.split('?')[0]), ...w })), url = w => screenUrl(p, { file: w.url });
+  const phone = React.useRef(null), [at, setAt] = React.useState(0);
+  React.useEffect(() => {
+    const follow = e => { const f = phone.current.querySelector('iframe'); if (e.source === f.contentWindow) setAt(steps.findIndex(s => s.file === e.data.screen && !!s.end === !!e.data.end)); };
+    addEventListener('message', follow); return () => removeEventListener('message', follow);
+  }, []);
+  const go = w => phone.current.querySelector('iframe').contentWindow.location.replace(new URL(url(w), location.href));
+  return h('div', { className: 'walk' },
+    h('nav', { 'aria-label': 'Steps' }, h('h2', null, 'Steps'), h('p', { className: 'caption' }, 'Use the phone, or select a step to jump to it.'),
+      h('ol', null, steps.map((s, i) => h('li', { key: i }, h('button', { type: 'button', 'aria-current': i === at ? 'step' : undefined, onClick: () => go(s) }, h('span', { className: 'num' }, i + 1), h('span', null, h('strong', null, s.title), h('span', null, s.does))))))),
+    h('div', { ref: phone }, h(Device, { src: url(steps[0]), title: nameOf(p) + ' prototype' })));
+};
+const Prototype = () => {
+  const p = shown, first = p.screens.find(s => s.file === p.start);
+  return h(Section, { id: p.id, title: nameOf(p), lede: p.opportunity || p.lede },
+    h('div', { className: 'shot' }, Chain(p), h('p', null, h('strong', null, 'Question: '), p.question),
+      p.walk ? h(Walk, { p }) : first ? h(Device, { src: screenUrl(p, first), title: nameOf(p) + ' prototype' }) : h('p', null, 'No screens yet.'),
+      h('div', { className: 'links' }, first ? Link('Open full screen', screenUrl(p, first) + (p.walk ? '?start' : '')) : null, Link('Read the flow', flowUrl(p)), Link('Known gaps', '../docs/KNOWN-GAPS.md')),
+      h('p', null, h('strong', null, 'Viewer: '), p.viewer),
+      p.solutions ? h('div', null, h('strong', null, 'Solutions tried'), h('ul', null, p.solutions.map(s => h('li', { key: s }, s)))) : null,
+      h('p', null, h('strong', null, 'Built from: '), p.source)));
+};
 
 const CopyKit = () => h(Section, { id: 'copy-kit', title: 'Copy this kit', lede: 'To build your own prototype, copy these into your project, then make a prototype from your user flow.' },
   h('ul', null, KIT.map(k => h('li', { key: k.path }, h('code', null, k.path), ' ' + k.what))),
@@ -46,13 +73,13 @@ const CopyKit = () => h(Section, { id: 'copy-kit', title: 'Copy this kit', lede:
     h('li', null, 'Ask the AI to plan the screens from ', h('code', null, 'flow.md'), ' and ', h('code', null, 'AGENTS.md'), ', then build one screen at a time.'),
     h('li', null, 'Run ', h('code', null, 'node design-system/tests/check.js'), ' before you call it done.')));
 
-// Two pages: kit.html (what you copy) and prototypes.html (what was built from a user flow).
+// kit.html is what you copy; prototypes.html shows one prototype at a time. nav = [link, text, current?].
 const PAGES = {
-  kit: { nav: [['one-view', 'Design System'], ['templates', 'Templates'], ['screens', 'Screens'], ['copy-kit', 'Copy this kit']], parts: [OneView, Templates, Screens, CopyKit] },
-  prototypes: { nav: [['prototypes', 'E2E high level flow']], parts: [Prototypes] },
+  kit: { nav: [['#one-view', 'Design System'], ['#templates', 'Templates'], ['#screens', 'Screens'], ['#copy-kit', 'Copy this kit']], parts: [OneView, Templates, Screens, CopyKit] },
+  prototypes: { nav: PROTOTYPES.map(p => ['?p=' + p.id, nameOf(p), p === shown]), parts: [Prototype] },
 }[PAGE];
 const Showcase = () => h('div', { className: 'shell' },
-  h('nav', { className: 'side', 'aria-label': 'Sections' }, h('strong', null, 'Urban Farm'), h('div', null, PAGES.nav.map(([id, text]) => h('a', { key: id, href: '#' + id }, text)))),
+  h('nav', { className: 'side', 'aria-label': PAGE === 'kit' ? 'Sections' : 'Prototypes' }, h('strong', null, 'Urban Farm'), h('div', null, PAGES.nav.map(([href, text, current]) => h('a', { key: href, href, 'aria-current': current ? 'page' : undefined }, text)))),
   h('main', null, PAGES.parts.map((C, i) => h(C, { key: i }))));
 // wait for tokens.css before drawing
-addEventListener('load', () => { document.body.className = 'docs'; ReactDOM.createRoot(document.getElementById('root')).render(h(ThemeRoot, null, h(Showcase))); });
+addEventListener('load', () => { document.body.className = 'docs'; if (PAGE === 'prototypes') document.title = nameOf(shown) + ' · Urban Farm'; ReactDOM.createRoot(document.getElementById('root')).render(h(ThemeRoot, null, h(Showcase))); });

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover agreed · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('way', 'orders.html');
+const x = wayById(order.way);
+page({ title: 'Handover agreed', back: 'handover.html' }, () => !x ? null : h(Confirmation, { heading: stopsText(x), infoTitle: 'Handover information',
+  info: [['Day', DAY], ['Time', x.time], ['Where', x.where], ['Prepare', `${sum('orders')} orders, sorted by place`], ['Your time', x.min + ' min'], ['Cost', euro(x.cost)]],
+  map: h(React.Fragment, null, h(MapImg, { pins: x.id === 'drive' ? PLACES.map(p => p.pin) : [[44, 64]] }), h(Line), h('div', { className: 'row total' }, h('span', null, 'You keep'), h('strong', null, euro(keep(x))))),
+  action: Btn('Back to home', { href: 'home.html' }) },
+  LinkCard('handover.html', Head('Change handover', x.name))));
+</script>

@@ -32,9 +32,11 @@ Run it in this folder, then open http://localhost:4341/showcase/kit.html or http
 | `templates/` | Layout: `page.js` is the shell, `form.js` and `summary.js` are screen types |
 | `docs/KNOWN-GAPS.md` | What is not done |
 | `patterns/` | How it behaves |
-| `showcase/` | The two pages students open (`kit.html`, `prototypes.html`); `manifest.js` lists the templates and prototypes |
+| `showcase/` | The two pages students open (`kit.html`, `prototypes.html`); `prototypes.html?p=<id>` shows one prototype per page, with its steps (`walk` in `manifest.js`) beside the phone; `manifest.js` lists the templates and prototypes |
 | `tools/` | `new-prototype.js` makes the folder for the next prototype |
 | `e2e-high-level-flow/<name>/` | One folder per prototype: `flow.md`, `data/data.js`, `screens/` (`screens/assets/` holds the map the library loads) |
+| `opportunity-journeys/<name>/` | One folder per opportunity: the same files, plus `process-map.json` and the `process-map.html` drawn from it |
+| `opportunity-journeys/home-frame.js` | The Home every journey starts and ends on, one for buyers and one for farmers |
 | `assets/` | Images used in screens |
 | `research/` | Test findings and project notes (older paths inside) |
 | `archive/` | The two bundled HTML files |

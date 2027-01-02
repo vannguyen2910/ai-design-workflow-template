@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasting joined · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+if (eventById(asked.get('e'))) { order.event = asked.get('e'); save(); }
+needs('event', 'taste.html');
+const e = eventById(order.event);
+page({ title: 'Tasting joined', back: 'taste.html' }, () => !e ? null : h(Confirmation, { heading: 'You are on the list!', infoTitle: 'Tasting information',
+  info: [['Tasting', e.title], ['Date', `${e.day}, ${dateText(e.date)}`], ['Time', e.time], ['Market stall', e.place], ['Address', e.address]],
+  map: h(React.Fragment, null, h(MapImg, { pins: [e.pin] }), h(Line), h('div', { className: 'row total' }, h('span', null, 'Total'), h('strong', null, 'Free'))),
+  action: Btn('Back to home', { href: 'home.html' }) },
+  LinkCard('taste.html', Head('Choose another tasting', 'You can join one at a time'))));
+</script>

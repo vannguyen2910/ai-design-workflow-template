@@ -8,6 +8,7 @@ Why: one shell keeps header, loading order and navigation the same everywhere.
   Bad: a screen with its own `<header>` or `<link>` tags
 - Read the comment at the top of the template before using it.
 - Inside it use `summary.js` (facts, one action), `form.js` (input, one submit) or `browse.js` (look around).
+- In an opportunity journey, build each screen like the full-flow screen with the same template, and end with a confirmation, then Home.
 - Design for a phone, 390px wide. Top-level screens get `tab`; steps get `back`.
 
 ## Don't

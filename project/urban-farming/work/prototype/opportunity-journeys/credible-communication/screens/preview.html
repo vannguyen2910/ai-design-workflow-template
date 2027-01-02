@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What buyers see · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const ready = needs('farm', 'profile.html') && needs('how', 'profile.html') && needs('product', 'harvest.html') && needs('picked', 'harvest.html');
+const iso = toISO(order.picked);
+if (ready && (!iso || iso > TODAY)) location.replace('harvest.html');
+page({ title: 'What buyers see', back: 'harvest.html' }, () => {
+  const submit = e => { e.preventDefault(); order.live = true; save(); location.href = 'live.html'; };
+  return h(ProductDetail, { heading: order.farm, image: ROOT + 'assets/images/img1.jpeg', alt: 'Sample photo of vegetables', button: 'Publish profile', onSubmit: submit },
+    Card(Head(order.product, 'In season now'), KV('Picked on', iso ? dateText(iso) : '')),
+    Card(Head('How it is grown'), h('p', null, order.how)),
+    order.story.trim() ? Card(Head('Our story'), h('p', null, order.story)) : null,
+    h(Notice, { severity: 'info', text: 'Nobody sees this page until you publish it.' }));
+});
+</script>

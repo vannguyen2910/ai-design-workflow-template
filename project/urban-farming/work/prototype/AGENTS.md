@@ -5,7 +5,7 @@
 2. Only library components, used through `design-system/components/`.
 3. Money, delivery, date and payment come from the prototype's `data/data.js`.
 4. Follow `rules/done.md` before saying something is done.
-5. A new prototype starts with `node tools/new-prototype.js <name> "<question>"`; never copy another prototype's screens.
+5. A new prototype starts with `node tools/new-prototype.js <name> "<question>"`; never copy another prototype's screens. For an opportunity add `--opportunity "<statement>" --who "<who>"`, and draw its map with `node tools/process-map.js <name>`. Start and end a journey on Home, and list its steps under `walk` in `showcase/manifest.js`.
 
 ## Read before you…
 

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your list · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+needs('budget', 'budget.html');
+page({ title: 'Your list', back: 'budget.html' }, () => {
+  const [list, setList] = React.useState(order.list);
+  const change = id => n => { const next = { ...list, [id]: n }; Object.assign(order, { list: next, ready: false, trial: false }); save(); setList(next); };
+  const total = listTotal(list), over = cents(total - order.budget);
+  const use = () => { order.ready = true; save(); location.href = 'summary.html'; };
+  return h(CartReview, { heading: 'In season this week', empty: '', total: euro(total), lines: [['Weekly budget', euro(order.budget)]],
+    items: SEASON.map(([id, name, pack, price], n) => ({ key: id, image: photo(n), title: name, detail: pack, price: euro(price), qty: list[id] || 0, min: 0, onChange: change(id) })),
+    action: h(React.Fragment, null,
+      over > 0 ? h(Notice, { severity: 'error', text: `${euro(over)} over your budget. Take something out.` }) : h(Notice, { severity: 'success', text: leftText(order.budget, total) }),
+      Btn('Use this list', { onClick: use, disabled: over > 0 || !total })) });
+});
+</script>

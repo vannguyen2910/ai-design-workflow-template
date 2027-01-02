@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your routine · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Your routine', back: 'home.html' }, () => {
+  const [stops, setStops] = React.useState(order.stops);
+  const [time, setTime] = React.useState(order.time);
+  const [err, setErr] = React.useState({});
+  const submit = e => {
+    e.preventDefault();
+    const bad = { stops: stops.length ? '' : 'Choose at least one place you already go to.', time: time ? '' : 'Choose a time that suits you.' };
+    setErr(bad);
+    if (bad.stops) return document.getElementById(STOPS[0]).focus();
+    if (bad.time) return document.querySelector('input[name=time]').focus();
+    Object.assign(order, { stops, time, place: '', day: '' });
+    save(); location.href = 'places.html';
+  };
+  const error = text => text ? h(Notice, { severity: 'error', text }) : null;
+  return h(Form, { heading: 'Where do you already go?', button: 'Show places on my way', onSubmit: submit },
+    Card(Head('Where do you already go?', 'Choose all that fit a normal week'),
+      ...STOPS.map(s => h(Checkbox, { key: s, id: s, text: s, checked: stops.includes(s), onChange: on => setStops(old => on ? [...old, s] : old.filter(x => x !== s)) })), error(err.stops)),
+    Card(Head('When does it suit you?', 'Around your usual trips'),
+      ...Object.entries(TIMES).map(([t, [sub]]) => h(Radio, { key: t, name: 'time', value: t, text: t, sub, checked: time === t, onChange: setTime })), error(err.time)));
+});
+</script>

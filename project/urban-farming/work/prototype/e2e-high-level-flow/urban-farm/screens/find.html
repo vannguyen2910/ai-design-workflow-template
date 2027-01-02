@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find farm food · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Find farm food', back: 'home.html' }, () => {
+  const [q, setQ] = React.useState('');
+  const [time, setTime] = React.useState('');
+  const [chosen, setChosen] = React.useState('');
+  const needle = q.trim().toLowerCase();
+  const shown = Object.entries(STALL_INFO).filter(([name, s]) => (!time || STALL_TIMES[time](s)) && [name, STALLS[name], ...s.farms].join(' ').toLowerCase().includes(needle));
+  const choose = name => { Object.assign(order, { method: 'pickup', stall: name, date: nextOpen(name), time: STALL_INFO[name].from }); save(); setChosen(name); };
+  // The button that was pressed is gone after choosing, so focus moves to the next step.
+  React.useEffect(() => { if (chosen) document.querySelector('main a[href="explore.html"]')?.focus(); }, [chosen]);
+  const row = (icon, text) => h('div', { className: 'withicon', key: icon }, h(Icon, { d: ICONS[icon] }), text);
+  return h(Browse, { heading: 'Farm food near you', empty: 'No place matches. Try another time or clear the search.', onClear: () => { setQ(''); setTime(''); },
+    search: h(SearchField, { id: 'q', label: 'Search a place or farm', value: q, onChange: setQ }),
+    filters: h('div', { className: 'filters', role: 'group', 'aria-label': 'When can you go?' }, ...Object.keys(STALL_TIMES).map(t => h(Toggle, { key: t, pressed: time === t, text: t, onChange: on => setTime(on ? t : '') }))) },
+    shown.length ? [h(MapImg, { key: 'map', pins: shown.map(([, s]) => s.pin) }),
+      ...shown.map(([name, s]) => h('section', { key: name, className: 'card', 'aria-label': name },
+        Head(`${s.pin[2]}. ${name}`, `${s.km.toFixed(1)} km away`),
+        h('div', { className: 'head' }, row('clock', `${s.days.map(d => DAYS[d]).join(' and ')}, ${s.from} to ${s.to}`), row('pin', STALLS[name]), row('store', s.farms.join(', '))),
+        chosen === name
+          ? h(React.Fragment, null, h(Notice, { severity: 'success', text: `You pick up here on ${when(order)}.` }), Btn('See products', { href: 'explore.html' }))
+          : Btn('Pick up at ' + name, { variant: 'outlined', onClick: () => choose(name) })))] : []);
+});
+</script>

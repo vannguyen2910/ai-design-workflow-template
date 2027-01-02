@@ -12,7 +12,11 @@ const NS = 'urban-farm';
 const load = k => JSON.parse(sessionStorage.getItem(NS + ':' + k) || 'null');
 const put = (k, v) => sessionStorage.setItem(NS + ':' + k, JSON.stringify(v));
 const reset = () => Object.keys(sessionStorage).filter(k => k.startsWith(NS + ':')).forEach(k => sessionStorage.removeItem(k));
-const order = load('order') || NEW();
+// From the step list on prototypes.html: ?start clears everything, ?demo fills in what a later screen needs.
+const asked = new URLSearchParams(location.search), demo = asked.has('demo');
+if (asked.has('start')) reset();
+if (demo && !load('placed')) put('placed', { ...NEW(), id: 'UF-1001' });
+const order = (!demo || load('order')?.items.length) && load('order') || NEW();
 const save = () => put('order', order);
 const euro = n => '€' + n.toFixed(2).replace('.', ',');
 const subtotal = o => o.items.reduce((s, i) => s + i.qty * i.price, 0);
@@ -26,6 +30,16 @@ const FARMS = {
   'Havelland Collective': { hours: 'Monday to Friday, 08:00 to 18:00', address: 'Grimmstr. 10, 10967 Berlin' }
 };
 const [GH, HC] = Object.keys(FARMS);
+// When and where each stall sells (sample data). days: 0 = Sunday; pin = [left %, top %, number on the map].
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const STALL_INFO = {
+  'Kreuzberg Market': { days: [1, 4], from: '09:00', to: '14:00', km: 0.4, farms: [GH, HC], pin: [30, 36, 1] },
+  'Hermannplatz Market': { days: [2, 5], from: '16:00', to: '20:00', km: 0.9, farms: [GH], pin: [53, 58, 2] },
+  'Tempelhof Field Stall': { days: [6, 0], from: '10:00', to: '16:00', km: 2.4, farms: [HC], pin: [82, 76, 3] }
+};
+const dayOf = iso => new Date(iso + 'T00:00Z').getUTCDay();
+const STALL_TIMES = { 'Open today': s => s.days.includes(dayOf(TODAY)), 'After work': s => s.to >= '19:00', 'Weekend': s => s.days.some(d => d === 0 || d === 6) };
+const nextOpen = name => { const d = new Date(TODAY + 'T00:00Z'); while (!STALL_INFO[name].days.includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); };
 const CATALOG = [
   ['Harvest of the week', [
     { name: 'Bunched Beetroot', sub: 'Predominantly firm-cooking', price: 20, badge: 'In season', img: 'img2', farm: GH },

@@ -26,4 +26,13 @@ assert.strictEqual(r.status, 1, 'a second run must fail');
 assert(fs.readFileSync(path.join(root, 'e2e-high-level-flow/find-food/flow.md'), 'utf8').endsWith('edited'), 'a second run overwrote files');
 for (const bad of ['New Proto', '1abc', 'a_b']) assert.strictEqual(run(bad, 'q').status, 1, bad + ' should be rejected');
 assert(!exists('e2e-high-level-flow/New Proto'), 'an invalid name created a folder');
+
+// an opportunity journey gets its own folder and keeps the statement
+r = run('fit', 'Does it fit?', '--opportunity', 'Consumers need X.', '--who', 'Consumer');
+assert.strictEqual(r.status, 0, r.stderr);
+assert(exists('opportunity-journeys/fit/flow.md') && !exists('e2e-high-level-flow/fit'), 'wrong folder');
+const fit = new Function(fs.readFileSync(path.join(root, 'showcase/manifest.js'), 'utf8') + '; return PROTOTYPES')().find(p => p.id === 'fit');
+assert.deepStrictEqual([fit.opportunity, fit.who], ['Consumers need X.', 'Consumer']);
+assert.strictEqual(run('fit2', 'q', '--opportunity', 'X').status, 1, '--opportunity without --who must fail');
+assert.strictEqual(run('fit', 'q').status, 1, 'an id must be unique across both folders');
 console.log('PASS new-prototype');

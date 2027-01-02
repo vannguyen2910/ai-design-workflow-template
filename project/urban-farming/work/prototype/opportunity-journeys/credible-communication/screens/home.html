@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+const done = order.live;
+page(farmerHome(done), () => h(HeroHome, { heading: 'Your farm this week',
+  hero: done ? { image: ROOT + 'assets/images/img1.jpeg', alt: 'Vegetables from your farm', flag: 'LIVE', title: order.farm, text: 'Buyers can read your profile' }
+    : { image: ROOT + 'assets/images/img1.jpeg', alt: 'Freshly picked vegetables', title: 'Show who grows the food', text: 'Tell buyers how you grow and when you picked' },
+  heroChildren: done
+    ? h(React.Fragment, null, h('span', { className: 'chip' }, order.product), h('h3', null, 'Picked on'), h('p', null, dateText(toISO(order.picked))), h('div', { className: 'heroaction' }, Btn('Edit my profile', { href: 'profile.html' })))
+    : h('div', { className: 'heroaction' }, Btn('Create my profile', { href: 'profile.html' })),
+  sections: FARMER_SECTIONS() }));
+</script>

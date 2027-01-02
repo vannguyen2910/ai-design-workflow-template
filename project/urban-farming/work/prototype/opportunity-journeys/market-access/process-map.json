@@ -1,0 +1,32 @@
+{
+  "lanes": ["Farmer", "App", "Sales channel", "Consumer"],
+  "bands": [["Look", 0, 2], ["Offer", 3, 6], ["Sell", 7, 10], ["Come back", 11, 11]],
+  "steps": [
+    {"id": "more", "lane": 0, "col": 0, "text": "Has more harvest than regular buyers take"},
+    {"id": "home", "lane": 0, "col": 1, "text": "Opens the app, sees the offer on Home", "screen": "home.html?start"},
+    {"id": "compare", "lane": 0, "col": 2, "text": "Compares places by time and fee", "screen": "channels.html"},
+    {"id": "enter", "lane": 0, "col": 3, "text": "Enters amount and price, sees what is left", "screen": "offer.html", "key": true},
+    {"id": "worth", "lane": 0, "col": 4, "text": "Worth it?", "decision": true},
+    {"id": "send", "lane": 1, "col": 5, "text": "Sends the offer", "screen": "sent.html"},
+    {"id": "back", "lane": 0, "col": 6, "text": "Sees the offer on Home", "screen": "home.html"},
+    {"id": "accept", "lane": 2, "col": 7, "text": "Accepts the offer?", "decision": true},
+    {"id": "suggest", "lane": 1, "col": 8, "text": "Suggests another place", "assumed": true},
+    {"id": "bring", "lane": 0, "col": 9, "text": "Brings the harvest"},
+    {"id": "buys", "lane": 3, "col": 10, "text": "Buys it there"},
+    {"id": "again", "lane": 0, "col": 11, "text": "Offers again next week"}
+  ],
+  "arrows": [
+    ["more", "home"],
+    ["home", "compare"],
+    ["compare", "enter"],
+    ["enter", "worth"],
+    ["worth", "compare", {"label": "NO", "via": "over"}],
+    ["worth", "send", {"label": "YES"}],
+    ["send", "back"],
+    ["send", "accept", {"via": "under"}],
+    ["accept", "suggest", {"label": "NO"}],
+    ["accept", "bring", {"label": "YES", "via": "under"}],
+    ["bring", "buys"],
+    ["buys", "again"]
+  ]
+}

@@ -75,6 +75,23 @@ addEventListener('load', async () => {
     ok(text(d).includes('Next delivery') && text(d).includes(NEXT_DELIVERY), 'no next delivery');
     ok(!btn(d, 'Start weekly bag'), 'still offers a new weekly bag');
   });
+  await test('find: filters places by time, clears, and keeps the chosen place for pick up', async () => {
+    const places = d => d.querySelectorAll('main section.card').length;
+    ok(links(await open('home.html'), 'find.html').length === 1, 'home has no link to find.html');
+    const d = await open('find.html');
+    ok(places(d) === Object.keys(STALLS).length, 'places: ' + places(d));
+    btn(d, 'Open today').click();
+    await until(() => places(d) === 1 && text(d).includes('Tempelhof Field Stall'), 'only the Saturday stall is open today');
+    type(d, d.querySelector('#q'), 'zzz');
+    await until(() => text(d).includes('No place matches'), 'no match message');
+    btn(d, 'Clear search').click();
+    await until(() => places(d) === 3, 'all places back');
+    btn(d, 'Pick up at Hermannplatz Market').click();
+    await until(() => text(d).includes('You pick up here on 21 July 2026, 16:00.'), 'confirmation');
+    const o = S('order');
+    ok(o.stall === 'Hermannplatz Market' && o.date === '2026-07-21' && o.time === '16:00' && o.method === 'pickup', 'order: ' + JSON.stringify(o));
+    await until(() => d.activeElement.getAttribute('href') === 'explore.html', 'focus on See products');
+  });
   await test('explore lists every product, searches and filters by group', async () => {
     const d = await open('explore.html');
     ok(links(d, 'product.html').length === PRODUCTS.length, 'products: ' + links(d, 'product.html').length);
@@ -196,7 +213,7 @@ addEventListener('load', async () => {
     ok(S('sub').status === 'cancelled', 'cancel not stored');
   });
   await test('no sideways scroll at 320 and 768', async () => {
-    const files = ['onboarding', 'signup', 'home', 'explore', 'details', 'product.html?p=Spinach', 'bag', 'bag-detail.html?b=My%20bag', 'account', 'orders', 'order-detail.html?o=UF-1001', 'subscription']
+    const files = ['onboarding', 'signup', 'home', 'find', 'explore', 'details', 'product.html?p=Spinach', 'bag', 'bag-detail.html?b=My%20bag', 'account', 'orders', 'order-detail.html?o=UF-1001', 'subscription']
       .map(f => f.includes('.html') ? f : f + '.html');
     for (const w of [320, 768]) {
       frame.style.width = w + 'px';

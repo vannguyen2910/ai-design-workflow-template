@@ -4,9 +4,9 @@ const ItemList = o => o.items.map(i => h('div', { className: 'item', key: Object
   h('div', null, h('strong', null, i.name), h('div', { className: 'muted' }, 'Qty: ' + i.qty)),
   h('strong', null, euro(i.qty * i.price))));
 const SumList = o => [KV('Subtotal', euro(subtotal(o))), fee(o) ? KV('Fee', euro(fee(o))) : null, h(Line, { key: 'l' }), KV('Total', euro(total(o)))];
-// A map with round marks. pins = [[left %, top %], ...]; one centred mark by default.
+// A map with round marks. pins = [[left %, top %, number?], ...]; one centred mark by default. A number ties the mark to a list below.
 const MapImg = ({ pins = [[50, 50]] } = {}) => h('div', { className: 'mapwrap' }, h('img', { className: 'map', src: 'assets/map-plain.png', alt: 'Map' }), // the image sits next to each screen
-  ...pins.map(([x, y], i) => h('span', { key: i, className: 'pin', 'aria-hidden': true, style: { left: x + '%', top: y + '%' } }, h(Icon, { d: ICONS.store }))));
+  ...pins.map(([x, y, n], i) => h('span', { key: i, className: 'pin', 'aria-hidden': true, style: { left: x + '%', top: y + '%' } }, n || h(Icon, { d: ICONS.store }))));
 // A card with a full-width image on top, then a title and rows that each start with an icon.
 const InfoTile = ({ image, title, rows = [] }) => h('div', { className: 'card tile info' }, h('img', { className: 'cover', src: image, alt: '' }), h('strong', null, title),
   ...rows.map(([icon, text]) => h('div', { className: 'withicon', key: text }, h(Icon, { d: ICONS[icon] }), text)));

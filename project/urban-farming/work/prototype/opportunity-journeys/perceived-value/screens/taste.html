@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tastings · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Tastings', back: 'products.html' }, () => h(Summary, { heading: 'Taste before you buy' },
+  h('p', { className: 'lede' }, 'Meet the farmer, try it, then decide'), h(Line),
+  h('div', { className: 'sect2' }, Head('Events'), h('div', { className: 'hscroll' }, ...EVENTS.map((e, n) =>
+    h('a', { key: e.id, className: 'card link tile', href: 'joined.html?e=' + e.id, 'aria-label': (e.id === order.event ? 'See ' : 'Join ') + e.title },
+      h('div', { className: 'tilephoto' }, h('img', { className: 'cover', src: ROOT + `assets/images/img${n % 2 + 1}.jpeg`, alt: '' }), e.id === order.event ? h('span', { className: 'flag' }, 'JOINED') : null),
+      h('strong', null, e.title), h('div', { className: 'muted' }, `${e.day}, ${dateText(e.date)}`), h('div', { className: 'muted' }, e.place),
+      h('div', { className: 'pick' }, h('strong', { className: 'green' }, 'Free'), h('span', { className: 'pillbtn dark' }, e.id === order.event ? 'See' : 'Join'))))))));
+</script>

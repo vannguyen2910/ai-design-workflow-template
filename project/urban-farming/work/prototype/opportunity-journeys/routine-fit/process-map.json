@@ -1,0 +1,32 @@
+{
+  "lanes": ["Consumer", "App", "Pick up place", "Farmer"],
+  "bands": [["Plan", 0, 2], ["Choose", 3, 8], ["Collect", 9, 13], ["Come back", 14, 15]],
+  "steps": [
+    { "id": "week", "lane": 0, "col": 0, "text": "Plans the usual week of work and shopping" },
+    { "id": "home", "lane": 0, "col": 1, "text": "Opens the app, sees the offer on Home", "screen": "home.html?start" },
+    { "id": "routine", "lane": 0, "col": 2, "text": "Says where and when they already go", "screen": "routine.html" },
+    { "id": "look", "lane": 1, "col": 3, "text": "Looks for places on that route" },
+    { "id": "fits", "lane": 1, "col": 4, "text": "Does a place fit?", "decision": true },
+    { "id": "compare", "lane": 0, "col": 5, "text": "Compares the places on the way", "screen": "places.html" },
+    { "id": "choose", "lane": 0, "col": 6, "text": "Checks hours and farms, chooses day and place", "screen": "place.html", "key": true },
+    { "id": "confirm", "lane": 1, "col": 7, "text": "Confirms place, date and time", "screen": "done.html" },
+    { "id": "back", "lane": 0, "col": 8, "text": "Sees the pick up on Home", "screen": "home.html" },
+    { "id": "pack", "lane": 3, "col": 9, "text": "Picks and packs the order" },
+    { "id": "bring", "lane": 3, "col": 10, "text": "Brings it to the place" },
+    { "id": "remind", "lane": 1, "col": 10, "text": "Sends a reminder" },
+    { "id": "pass", "lane": 0, "col": 11, "text": "Passes by on the usual trip" },
+    { "id": "keep", "lane": 2, "col": 11, "text": "Keeps it until the next opening", "assumed": true },
+    { "id": "collected", "lane": 2, "col": 12, "text": "Collected before closing?", "decision": true },
+    { "id": "hand", "lane": 2, "col": 13, "text": "Hands it over" },
+    { "id": "cook", "lane": 0, "col": 14, "text": "Cooks and eats" },
+    { "id": "again", "lane": 1, "col": 15, "text": "Offers the same place next week", "assumed": true }
+  ],
+  "arrows": [
+    ["week", "home"], ["home", "routine"], ["routine", "look"], ["look", "fits"],
+    ["fits", "compare", { "label": "YES" }], ["fits", "routine", { "label": "NO", "via": "under" }],
+    ["compare", "choose"], ["choose", "confirm"], ["confirm", "back"], ["confirm", "pack", { "via": "under" }], ["pack", "bring"],
+    ["bring", "remind", { "dx": -24 }], ["remind", "pass"], ["pass", "collected"],
+    ["collected", "hand", { "label": "YES" }], ["collected", "keep", { "label": "NO" }], ["keep", "remind", { "via": "over", "dx": 24 }],
+    ["hand", "cook"], ["cook", "again"]
+  ]
+}

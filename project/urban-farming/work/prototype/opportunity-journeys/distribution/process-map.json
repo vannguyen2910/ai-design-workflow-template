@@ -1,0 +1,36 @@
+{
+  "lanes": ["Farmer", "App", "Shared route or hub", "Pick up place", "Consumer"],
+  "bands": [["Collect orders", 0, 3], ["Hand over", 4, 7], ["Deliver", 8, 11], ["Come back", 12, 12]],
+  "steps": [
+    {"id": "order", "lane": 4, "col": 0, "text": "Orders and chooses a pick up place"},
+    {"id": "group", "lane": 1, "col": 1, "text": "Groups the orders by place"},
+    {"id": "home", "lane": 0, "col": 2, "text": "Opens the app, sees the orders on Home", "screen": "home.html?start"},
+    {"id": "see", "lane": 0, "col": 3, "text": "Checks the orders for each place", "screen": "orders.html"},
+    {"id": "choose", "lane": 0, "col": 4, "text": "Compares time and cost, chooses", "screen": "handover.html", "key": true},
+    {"id": "shared", "lane": 0, "col": 5, "text": "Shared handover?", "decision": true},
+    {"id": "confirm", "lane": 1, "col": 6, "text": "Confirms the stop and what to prepare", "screen": "confirmed.html"},
+    {"id": "back", "lane": 0, "col": 7, "text": "Sees the handover on Home", "screen": "home.html"},
+    {"id": "pack", "lane": 0, "col": 8, "text": "Packs and hands over once"},
+    {"id": "takes", "lane": 2, "col": 9, "text": "Takes the orders to the places"},
+    {"id": "drive", "lane": 0, "col": 10, "text": "Drives to every place"},
+    {"id": "hand", "lane": 3, "col": 10, "text": "Hands each order to its buyer"},
+    {"id": "collect", "lane": 4, "col": 11, "text": "Collects the order"},
+    {"id": "pays", "lane": 1, "col": 12, "text": "Pays out what is left after the cost", "assumed": true}
+  ],
+  "arrows": [
+    ["order", "group"],
+    ["group", "home"],
+    ["home", "see"],
+    ["see", "choose"],
+    ["choose", "shared"],
+    ["shared", "confirm", {"label": "YES"}],
+    ["shared", "drive", {"label": "NO", "via": "over"}],
+    ["confirm", "back"],
+    ["back", "pack"],
+    ["pack", "takes"],
+    ["takes", "hand", {"dx": -30}],
+    ["drive", "hand", {"dx": 30}],
+    ["hand", "collect"],
+    ["collect", "pays"]
+  ]
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script src="../../home-frame.js"></script>
+<script>
+const x = wayById(order.way);
+page(farmerHome(x), () => h(HeroHome, { heading: 'Your farm this week',
+  hero: x ? { image: ROOT + 'assets/images/img1.jpeg', alt: 'Packed vegetables', flag: 'AGREED', title: stopsText(x), text: x.name }
+    : { image: ROOT + 'assets/images/img1.jpeg', alt: 'Vegetables ready to pack', title: `${sum('orders')} orders for Tuesday`, text: 'Hand them over in one stop' },
+  heroChildren: x
+    ? h(React.Fragment, null, h('span', { className: 'chip' }, `You keep ${euro(keep(x))}`), h('h3', null, DAY), h('p', null, `${x.time}, ${x.where.toLowerCase()}`), h('div', { className: 'heroaction' }, Btn('Change handover', { href: 'handover.html' })))
+    : h('div', { className: 'heroaction' }, Btn('See my orders', { href: 'orders.html' })),
+  sections: FARMER_SECTIONS() }));
+</script>

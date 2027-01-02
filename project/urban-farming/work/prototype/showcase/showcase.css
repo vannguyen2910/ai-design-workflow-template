@@ -6,3 +6,17 @@
 .docs .tag{align-self:flex-start;padding:0 var(--space-1);border:1px solid var(--grey-32);border-radius:var(--rounded-2);font-size:var(--text-caption-size)}
 .docs .shot{display:flex;flex-direction:column;gap:var(--space-1);min-width:0}
 .docs .links{max-width:var(--content-width);display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.docs .chain{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1)}
+.docs .chain a{display:inline-flex;align-items:center;min-height:var(--target-min)}
+/* the steps beside the phone; on a narrow window the phone comes first so it stays in view */
+.docs .walk{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:flex-start;margin:var(--space-2) 0}
+.walk>nav{flex:1 1 15rem;max-width:28rem;min-width:0}.walk>div{flex:0 1 auto;max-width:100%}
+.docs .walk h2{margin:0}.docs .walk p{margin:0 0 var(--space-1)}
+.walk ol{list-style:none;margin:0;padding:0}
+.walk button{display:flex;gap:var(--space-1-5);width:100%;min-height:var(--target-min);padding:var(--space-1);border:0;border-radius:var(--rounded-1);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.walk button>span:last-child{display:flex;flex-direction:column;min-width:0}.walk button>span:last-child>span{color:var(--text-secondary);font-size:var(--text-body2-size)}
+.walk .num{flex:none;display:flex;align-items:center;justify-content:center;width:var(--space-3);height:var(--space-3);border:1px solid var(--grey-32);border-radius:50%;font-size:var(--text-caption-size)}
+.walk button:hover{background:var(--grey-8)}.walk button[aria-current=step]{background:var(--primary-8)}
+.walk button[aria-current=step] .num{background:var(--primary-main);border-color:var(--primary-main);color:var(--white-main)}
+.walk button:focus-visible{outline:2px solid var(--primary-main);outline-offset:2px}
+@media (width < 48rem){.walk>nav{order:1}}

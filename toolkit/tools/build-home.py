@@ -119,9 +119,10 @@ def count_documents(case):
             continue
         p = os.path.join(base, name)
         if os.path.isdir(p):
-            st = front_status(os.path.join(p, "index.md"))
-            if not os.path.isfile(os.path.join(p, "index.md")):
+            doc = next((f for f in (os.path.join(p, "index.md"), os.path.join(p, name + ".md")) if os.path.isfile(f)), None)
+            if not doc:
                 continue
+            st = front_status(doc)
         elif name.endswith(".md"):
             st = front_status(p)
         else:

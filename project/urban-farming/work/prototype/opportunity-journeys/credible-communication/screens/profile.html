@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your farm · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Your farm', back: 'home.html' }, () => {
+  const [v, setV] = React.useState({ ...order });
+  const [err, setErr] = React.useState({});
+  const field = (id, label) => h(Field, { id, label, value: v[id], error: err[id], onChange: x => { keep(id, x); setV(old => ({ ...old, [id]: x })); } });
+  const submit = e => {
+    e.preventDefault();
+    const bad = {};
+    if (!v.farm.trim()) bad.farm = 'Enter your farm name.';
+    if (!v.how.trim()) bad.how = 'Say how you grow your food.';
+    setErr(bad);
+    if (Object.keys(bad).length) return document.getElementById(Object.keys(bad)[0]).focus();
+    location.href = 'harvest.html';
+  };
+  return h(Form, { heading: 'Your farm', button: "Add this week's harvest", onSubmit: submit },
+    Card(Head('Your farm', 'Buyers read this before they buy'), field('farm', 'Farm name'), field('story', 'Your story (optional)')),
+    Card(Head('How you grow', 'In your own words, one or two sentences'), field('how', 'Growing method')));
+});
+</script>

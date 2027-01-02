@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Handover', back: 'orders.html' }, () => {
+  const [way, setWay] = React.useState(order.way);
+  const [err, setErr] = React.useState('');
+  const submit = e => {
+    e.preventDefault();
+    if (!way) { setErr('Choose how to hand over.'); return document.querySelector('input[name=way]').focus(); }
+    order.way = way; save(); location.href = 'confirmed.html';
+  };
+  const x = wayById(way);
+  return h(Form, { heading: 'Handover method', button: 'Confirm handover', onSubmit: submit },
+    Card(Head('Handover method', 'Your time and the cost for Tuesday'),
+      ...WAYS.map(o => h(Radio, { key: o.id, name: 'way', value: o.id, text: o.name, sub: `${o.about} · ${o.min} min · ${euro(o.cost)}`, checked: way === o.id, onChange: w => { setWay(w); setErr(''); } })),
+      err ? h(Notice, { severity: 'error', text: err }) : null),
+    Card(h('div', { role: 'status' }, Head('You keep ' + (x ? euro(keep(x)) : '–'), x ? `Orders worth ${euro(sum('worth'))}, less ${euro(x.cost)}` : 'Choose a handover first'))));
+});
+</script>

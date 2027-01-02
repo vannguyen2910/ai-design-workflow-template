@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your week · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+const ready = needs('budget', 'budget.html') && needs('ready', 'list.html');
+// ?box=1 takes the small box instead of the list, ?box=0 goes back to the list.
+if (ready && asked.has('box')) { order.trial = asked.get('box') === '1' && TRIAL <= order.budget; save(); }
+page({ title: 'Your week', back: 'list.html' }, () => {
+  const total = weekTotal(order);
+  const items = order.trial ? [{ name: 'Small seasonal box', img: 'img1', qty: 1, price: TRIAL }]
+    : chosen(order).map(([id, name, pack, price]) => ({ name: `${name}, ${pack}`, img: 'img' + (SEASON.findIndex(x => x[0] === id) % 2 + 1), qty: order.list[id], price }));
+  return h(Confirmation, { heading: 'Your week is ready!', infoTitle: 'Your budget',
+    info: [['Weekly budget', euro(order.budget)], ['Left', euro(cents(order.budget - total))]],
+    map: h(React.Fragment, null, h(Line), h('div', { className: 'row total' }, h('span', null, 'Total'), h('strong', null, euro(total)))),
+    action: Btn('Back to home', { href: 'home.html' }) },
+    Card(Head('Items', order.trial ? 'You pay once, no subscription' : 'In season in July'), ...ItemList({ items })),
+    order.trial ? LinkCard('summary.html?box=0', Head('Use my list instead', euro(listTotal(order.list))))
+      : TRIAL <= order.budget ? LinkCard('summary.html?box=1', Head('Not sure yet?', `Try a small box once for ${euro(TRIAL)}`)) : null);
+});
+</script>

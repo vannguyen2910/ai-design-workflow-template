@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picked this week · Urban Farm</title>
+<body>
+<script src="../../../templates/page.js"></script>
+<script>
+page({ title: 'Picked this week', back: 'home.html' }, () => {
+  const [q, setQ] = React.useState('');
+  const [fresh, setFresh] = React.useState(false);
+  const shown = PRODUCTS.filter(p => p.name.toLowerCase().includes(q.trim().toLowerCase()) && (!fresh || age(p.picked) <= 2));
+  return h(Browse, { heading: 'Picked this week', empty: 'No product matches.', onClear: () => { setQ(''); setFresh(false); },
+    search: h(SearchField, { id: 'q', label: 'Search products', value: q, onChange: setQ }),
+    filters: h('div', { className: 'filters' }, h(Toggle, { pressed: fresh, text: 'Picked in the last 2 days', onChange: setFresh })) },
+    [...new Set(shown.map(p => p.farm))].map(farm => h('section', { key: farm, className: 'sect2' }, Head('From ' + farm),
+      h('div', { className: 'hscroll' }, ...shown.filter(p => p.farm === farm).map(p => h(TileCard, { key: p.id, item: p, detail: pickedText(p.picked), extra: p.km + ' km away', href: 'product.html?p=' + p.id }))))));
+});
+</script>
