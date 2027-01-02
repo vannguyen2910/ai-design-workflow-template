@@ -76,12 +76,26 @@ addEventListener('load', async () => {
     }
     frame.style.width = '390px';
   });
+  // Rule: a new buyer's cart is empty; ?demo fills it and the next screen still has it.
+  await test('a new cart is empty, ?demo fills it', async () => {
+    const go = async (url, done, what) => { frame.src = `../../${url}`; await until(() => { const d = frame.contentDocument; return d && d.querySelector('main h1') && done(d); }, what); return frame.contentDocument; };
+    sessionStorage.clear();
+    await go('e2e-high-level-flow/urban-farm/screens/cart.html?new', d => text(d).includes('Your cart is empty'), 'empty cart');
+    const p = await go('e2e-high-level-flow/urban-farm/screens/product.html?p=Spinach', d => d.querySelector('form'), 'product');
+    p.querySelector('form').requestSubmit();
+    await until(() => text(p).includes('Added to My bag.'), 'added without naming a bag');
+    ok(JSON.parse(sessionStorage.getItem('urban-farm:order')).items.map(i => i.name).join() === 'Spinach', 'the cart holds more than what was added');
+    sessionStorage.clear();
+    const d = await go('screens/cart.html', d => text(d).includes('Golden Potatoes'), 'the old link shows the sample order');
+    d.querySelector('a[href="checkout.html"]').click();
+    await until(() => frame.contentWindow.location.pathname.endsWith('/checkout.html') && frame.contentDocument.querySelector('main h1') && text(frame.contentDocument).includes('€25,00'), 'check out keeps the sample order');
+  });
   // Review Focus 2: Restart demo clears this prototype's state only.
   await test('restart keeps other prototype state', async () => {
     const d = await open('cart.html', { items: [] });
     sessionStorage.setItem('other:order', '"keep"');
-    [...d.querySelectorAll('button')].find(b => /Restart demo/.test(b.textContent)).click();
-    await until(() => !sessionStorage.getItem('urban-farm:order') && frame.contentDocument.querySelector('main h1'), 'restart');
+    [...d.querySelectorAll('a')].find(b => /Restart demo/.test(b.textContent)).click();
+    await until(() => !sessionStorage.getItem('urban-farm:order') && frame.contentWindow.location.pathname.endsWith('/onboarding.html') && frame.contentDocument.querySelector('main h1'), 'restart');
     ok(sessionStorage.getItem('other:order') === '"keep"', 'the other prototype lost its state');
   });
   // Review Focus 1: the link students already have must keep working.

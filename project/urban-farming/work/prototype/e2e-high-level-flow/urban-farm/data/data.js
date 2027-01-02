@@ -1,5 +1,6 @@
 // The one order every screen reads (e2e-high-level-flow/urban-farm/patterns/order-state.md).
 const FEE = 3.9, TODAY = '2026-07-18'; // shortcut: fixed demo date, use the real date when slots are real
+// The sample order: for ?demo links, the Design System page and the tests. A new buyer starts with an empty cart.
 const NEW = () => ({
   items: [{ name: 'Golden Potatoes', qty: 1, price: 20, img: 'img1', bag: 'My bag' }, { name: 'Rainbow Chard', qty: 2, price: 2.5, img: 'img2', bag: 'My bag' }],
   bags: ['My bag'],
@@ -16,7 +17,8 @@ const reset = () => Object.keys(sessionStorage).filter(k => k.startsWith(NS + ':
 const asked = new URLSearchParams(location.search), demo = asked.has('demo');
 if (asked.has('start')) reset();
 if (demo && !load('placed')) put('placed', { ...NEW(), id: 'UF-1001' });
-const order = (!demo || load('order')?.items.length) && load('order') || NEW();
+if (demo && !load('order')?.items.length) put('order', NEW()); // saved, so the next screen still has it
+const order = load('order') || { ...NEW(), items: [] };
 const save = () => put('order', order);
 const euro = n => '€' + n.toFixed(2).replace('.', ',');
 const subtotal = o => o.items.reduce((s, i) => s + i.qty * i.price, 0);

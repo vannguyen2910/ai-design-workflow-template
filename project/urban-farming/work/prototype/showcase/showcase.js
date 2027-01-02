@@ -1,5 +1,7 @@
 // Showcase page. Device and Section live here, not in design-system/components/: they are for showing screens, not for building them.
 const screenUrl = (p, s) => `../${dirOf(p)}/screens/${s.file}`;
+// A screen on its own needs the sample order: a new buyer's cart is empty. The journeys bring their own samples.
+const sampleUrl = (p, s) => screenUrl(p, s) + (p.opportunity ? '' : '?demo');
 const flowUrl = p => `../${dirOf(p)}/flow.md`;
 // Outside this folder: opens from the hub or from the files, not from a server started in this folder.
 const OPPORTUNITY_MAP = '../../opportunity-map/opportunity-map.html';
@@ -20,7 +22,7 @@ const TemplateCard = t => {
   const users = usedBy(t), ex = t.example && allScreens().find(({ s }) => s.file === t.example);
   return h('article', { key: t.name }, h('h2', null, t.name + '.js'), h('p', null, t.use),
     h('p', null, ex ? 'Example: ' + ex.s.title : users.length ? 'Used by: ' + (t.name === 'page' ? 'every screen' : users.map(({ s }) => s.title).join(', ')) : 'Not used by any screen yet.'),
-    (users[0] || ex) ? h(Device, { src: screenUrl((users[0] || ex).p, (users[0] || ex).s), title: `${t.name} example: ${(users[0] || ex).s.title}` }) : null);
+    (users[0] || ex) ? h(Device, { src: sampleUrl((users[0] || ex).p, (users[0] || ex).s), title: `${t.name} example: ${(users[0] || ex).s.title}` }) : null);
 };
 const Templates = () => h(Section, { id: 'templates', title: 'Templates', lede: 'Each screen is one template. A template decides the layout, so a screen only fills it.' },
   h('div', { className: 'devices' }, TEMPLATES.map(TemplateCard)));
@@ -28,7 +30,7 @@ const Templates = () => h(Section, { id: 'templates', title: 'Templates', lede: 
 const Screens = () => h(Section, { id: 'screens', title: 'Screens', lede: 'Every screen that is built, running for real. Tap inside a phone to use it.' },
   PROTOTYPES.map(p => h('div', { key: p.id, className: 'shot' }, h('h2', null, p.title),
     h('div', { className: 'devices' }, p.screens.map(s => h('article', { key: s.file, className: 'shot' },
-      h(Device, { src: screenUrl(p, s), title: s.title }), h('h3', null, s.title), h('span', { className: 'tag' }, s.template), h('p', null, s.does)))))));
+      h(Device, { src: sampleUrl(p, s), title: s.title }), h('h3', null, s.title), h('span', { className: 'tag' }, s.template), h('p', null, s.does)))))));
 
 // Where a prototype comes from: opportunity, process map, prototype. Links open in a new tab.
 const Chain = p => {

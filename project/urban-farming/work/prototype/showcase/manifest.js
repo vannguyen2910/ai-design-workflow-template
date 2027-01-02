@@ -40,7 +40,7 @@ const PROTOTYPES = [
       { file: 'placed.html', title: 'Order placed', template: 'summary', does: 'Sees the order; a pick up code if picking up' },
       { file: 'account.html', title: 'Account', template: 'summary', does: 'Sees the account, opens orders or subscriptions, logs out' },
       { file: 'orders.html', title: 'Order history', template: 'browse', does: 'Sees the placed orders, opens one' },
-      { file: 'order-detail.html', title: 'Order', template: 'summary', does: 'Reads items, totals, date and place' },
+      { file: 'order-detail.html', title: 'Order', template: 'summary', does: 'Reads items, totals, date and place; shows the pick up code if picking up' },
       { file: 'subscription.html', title: 'Subscription', template: 'summary', does: 'Pauses, resumes or cancels the weekly bag, or swaps its items' },
     ] },
   { id: 'routine-fit', title: 'Routine Fit', start: 'home.html', who: 'Consumer', name: 'Routine Fit',

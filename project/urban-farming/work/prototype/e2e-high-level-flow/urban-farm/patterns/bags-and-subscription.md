@@ -21,6 +21,7 @@
 | Bag | Remove bag | Asks first, with the number of items and their price; Keep bag or Esc changes nothing, Remove bag takes its items out of the cart and goes back to the bags |
 | Details | Add to cart | Size, quantity, plan and ticked extras become cart lines; one weekly bag at a time |
 | Orders | No order | "No orders yet." and Browse Explore |
+| Order | Opened from the history | Pick up: the code comes first, as on Order placed. Delivery: no code |
 | Subscription | No placed weekly bag | "No active subscription" and this week's bag |
 | Subscription | Pause, Resume | Status changes at once |
 | Subscription | Cancel | Asks first, with the size and the price per week; Keep subscription or Esc changes nothing, Cancel subscription ends it and says "Subscription cancelled." |

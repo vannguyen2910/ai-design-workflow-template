@@ -172,7 +172,7 @@ const NO_MATCH = PICK_SEARCH + ', p[role=status], p[role=status] + button';
 const FIELDS = 'form .card:has(input)';
 const EXAMPLES = {
   'browse-and-search': [['All items: search and filters above the results', 'explore.html', PICK_SEARCH + ', main section:first-of-type'], ['The list narrows as you type', 'explore.html', PICK_SEARCH + ', main section', type('carrot')], ['No match: say so and offer to clear', 'explore.html', NO_MATCH, type('zzz')]],
-  'edit-quantity': [['A stepper on each item; minus is off at the minimum', 'cart.html', '.cartitem'], ['Choosing how many before adding', 'product.html?p=Golden%20Potatoes', '.card:has(.stepper)']],
+  'edit-quantity': [['A stepper on each item; minus is off at the minimum', 'cart.html?demo', '.cartitem'], ['Choosing how many before adding', 'product.html?p=Golden%20Potatoes', '.card:has(.stepper)']],
   'submit-a-form': [['A label on every field, one button that says what happens', 'signup.html', FIELDS + ', form > button'], ['Sent with fields empty: an error under each one', 'signup.html', FIELDS + ', form > button', send]],
   feedback: [['Failed input: the message sits under its field', 'signup.html', FIELDS, send], ['Nothing to show: what is empty and one next step', 'explore.html', NO_MATCH, type('zzz')]],
   navigation: [['Top-level screen: nav bar, current tab marked', 'home.html', '.bottom'], ['Step inside a task: back arrow, no nav bar', 'product.html?p=Golden%20Potatoes', 'header.top']],
@@ -202,13 +202,13 @@ const Pattern = ({ name }) => {
 };
 
 const TEMPLATES = [
-  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
-  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
-  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/delivery.html'],
+  ['page', 'The shell around every screen: header with back, the screen, then an optional action bar and tab bar. The other templates sit inside it.', "page({ title, back, home, tab, hrefs, bar }, Screen)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html?demo'],
+  ['summary', 'Facts about the order and one next step.', "h(Summary, { heading, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html?demo'],
+  ['form', 'The person enters or chooses something, then submits once.', "h(Form, { heading, button, onSubmit }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/delivery.html?demo'],
   ['browse', 'The person looks around: search, filters, results or an empty message.', "h(Browse, { heading, search, filters, empty, onClear }, results)", 'design-system.html?preview=browse'],
   ['hero-home', 'One highlighted offer first, then sections and sideways shelves.', "h(HeroHome, { heading, hero, heroChildren, sections })", ROOT + 'e2e-high-level-flow/urban-farm/screens/home.html'],
   ['product-detail', 'A full-width picture, the choices, one add button.', "h(ProductDetail, { heading, image, alt, button, onSubmit }, ...choices)", ROOT + 'e2e-high-level-flow/urban-farm/screens/product.html'],
-  ['cart-review', 'Items with steppers, a price breakdown, a large total, one button.', "h(CartReview, { heading, items, lines, total, action, empty })", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html'],
+  ['cart-review', 'Items with steppers, a price breakdown, a large total, one button.', "h(CartReview, { heading, items, lines, total, action, empty })", ROOT + 'e2e-high-level-flow/urban-farm/screens/cart.html?demo'],
   ['confirmation', 'A code to present, the facts to remember, a map.', "h(Confirmation, { heading, code, info, map, action }, ...cards)", ROOT + 'e2e-high-level-flow/urban-farm/screens/placed.html'],
   ['intro', 'The first screen: one picture, a few reasons, one way in.', "h(Intro, { heading, hero, reasons, action, skip })", ROOT + 'e2e-high-level-flow/urban-farm/screens/onboarding.html'],
   ['settings-list', 'Who the person is, then grouped rows that open other screens.', "h(SettingsList, { heading, name, banner, groups, action })", ROOT + 'e2e-high-level-flow/urban-farm/screens/account.html'],

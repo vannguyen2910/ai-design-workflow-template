@@ -189,6 +189,9 @@ addEventListener('load', async () => {
     ok(links(d, 'order-detail.html?o=UF-1001').length === 1, 'order not listed');
     const x = await open('order-detail.html?o=UF-1001', {}, { placed: sub() });
     ok(text(x).includes('UF-1001') && text(x).includes('Late Summer Harvest') && text(x).includes('Total'), 'detail: ' + text(x).slice(0, 100));
+    ok(x.querySelector('img[alt="Pick up code UF-1001"]'), 'no pick up code');
+    const v = await open('order-detail.html?o=UF-1001', {}, { placed: sub({ method: 'delivery', address: 'Test 1' }) });
+    ok(text(v).includes('Test 1') && !v.querySelector('img.qr'), 'a delivery shows a pick up code');
     ok(text(await open('order-detail.html?o=UF-9999', {}, { placed: sub() })).includes('Order not found.'), 'unknown order is not explained');
   });
   await test('subscription: none, active, paused, cancelled', async () => {

@@ -19,7 +19,7 @@ Run the server in the `Prototype` folder:
 python3 -m http.server 4341
 ```
 
-Then start at http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html
+Then start at http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html?demo (`?demo` fills the cart with a sample order; a new buyer's cart is empty)
 
 ## Expected behaviour
 

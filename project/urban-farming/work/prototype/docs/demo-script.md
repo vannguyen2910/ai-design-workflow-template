@@ -10,11 +10,11 @@ Mở một terminal trong thư mục `work/prototype/`:
 python3 -m http.server 4341
 ```
 
-Mở sẵn các tab: `http://localhost:4341/showcase/kit.html` (bộ kit: One View, template, màn, cách copy), `http://localhost:4341/showcase/prototypes.html` (prototype dựng từ user flow), `http://localhost:4341/design-system/docs/design-system.html`, `http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html`, và `http://localhost:4341/design-system/tests/flow.html`. Đặt cửa sổ ở độ rộng điện thoại (390px) khi đi qua các màn.
+Mở sẵn các tab: `http://localhost:4341/showcase/kit.html` (bộ kit: One View, template, màn, cách copy), `http://localhost:4341/showcase/prototypes.html` (prototype dựng từ user flow), `http://localhost:4341/design-system/docs/design-system.html`, `http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html?demo` (có sẵn đơn mẫu; không có `?demo` thì giỏ hàng trống), và `http://localhost:4341/design-system/tests/flow.html`. Đặt cửa sổ ở độ rộng điện thoại (390px) khi đi qua các màn.
 
 Trước giờ học, tự đi qua bản lưu trữ ở bước 1 một lần và chọn hai chỗ lệch giữa các màn để chỉ ra; kịch bản này chưa liệt kê chúng vì chưa ai đi hết bản đó.
 
-Trước khi bắt đầu, xoá đơn cũ: mở console ở tab cart và gõ `sessionStorage.clear()`.
+Trước khi bắt đầu, xoá đơn cũ: mở console ở tab cart và gõ `sessionStorage.clear()`, rồi tải lại tab.
 
 ## Các bước
 
@@ -23,7 +23,7 @@ Trước khi bắt đầu, xoá đơn cũ: mở console ở tab cart và gõ `se
 | 1 | L9 mục 1.1 | Dựng từng màn từ đầu thì lệch dần: màu, nút, tên gọi. Đây là bản đầu của dự án này, rộng hơn bản hiện tại (mở bằng màn giới thiệu) và dựng trước khi có hệ thống. Cho học viên tự tìm chỗ lệch giữa các màn: màu nút, thanh điều hướng, tên gọi. | `archive/Urban Farm Prototype (archived).html` |
 | 2 | L9 mục 2 | One View là một trang có ba layer: token, component, template. Mở lần lượt Colour, Btn, rồi template `page` (vỏ chung) và `form`. Mỗi component có trạng thái, cách dùng, cách tránh và vấn đề đã biết. | `design-system/docs/design-system.html` |
 | 3 | L9 mục 4 | Rules cho AI: một file mục lục, và mỗi việc chỉ đọc đúng rule của việc đó. Mở `AGENTS.md`, rồi `rules/tokens.md` ("Do", "Don't", "Check"). | `AGENTS.md`, `rules/tokens.md` |
-| 4 | L10 mục 1.1 | Không bảo AI dựng ngay. Gửi prompt xin kế hoạch màn trước (bên dưới), sửa kế hoạch, rồi dựng một màn và dừng lại. Đừng chạy AI thật ở đây: cho xem kết quả đã có, cart rồi checkout, vì chúng được dựng đúng cách này. | `screens/cart.html`, `screens/checkout.html` |
+| 4 | L10 mục 1.1 | Không bảo AI dựng ngay. Gửi prompt xin kế hoạch màn trước (bên dưới), sửa kế hoạch, rồi dựng một màn và dừng lại. Đừng chạy AI thật ở đây: cho xem kết quả đã có, cart rồi checkout, vì chúng được dựng đúng cách này. | `screens/cart.html?demo`, `screens/checkout.html?demo` |
 | 5 | L10 mục 1.4 | Review là phần dài nhất. Bằng chứng là trang đã mở, không phải bản tóm tắt của AI. Mở bảng so với Figma, chỉ ra một lỗi được sửa ở layer component (màu nút) chứ không sửa từng màn. Sau đó làm phần "Đổi một token" bên dưới. | `docs/figma/screen-diff.md`, `design-system/tokens/tokens.css` |
 | 6 | L10 mục 1.1 | Kiểm tra có máy chạy: `check.js` bắt giá trị thô, `test.html` kiểm component, `flow.html` kiểm các luật thanh toán. Chạy lần lượt, cả hai tab phải có tiêu đề PASS. | `design-system/tests/` |
 | 7 | L10 mục 2 | Chia sẻ có ba thứ: đường dẫn, file rules, và danh sách điều chưa làm. Mở danh sách và đọc to ba mục: chưa có dark mode, chưa có độ rộng thứ hai, vài quyết định chủ sản phẩm còn mở. | `KNOWN-GAPS.md` |
@@ -71,4 +71,4 @@ Mục đích: cho học viên thấy token là layer rộng nhất, đổi một
 
 - Số thẻ thử trên màn Payment là `4242 4242 4242 4242`, hạn `09/27`, CVV `123`. Đây là giá trị thử, không phải thẻ thật.
 - Ngày "hôm nay" của prototype cố định là 18/07/2026, nên mọi ngày chọn phải từ ngày đó.
-- Sau khi đặt đơn, giỏ hàng trống; bấm Back to cart rồi dùng nút "Restart demo" hoặc `sessionStorage.clear()` để làm lại.
+- Sau khi đặt đơn, giỏ hàng trống; mở lại `cart.html?demo` để có đơn mẫu mới. Nút "Restart demo" xóa hết và quay về màn chào.

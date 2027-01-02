@@ -14,7 +14,7 @@ Showcase and prototypes for the Urban Farm course demo. Two pages: `showcase/kit
 python3 -m http.server 4341
 ```
 
-Run it in this folder, then open http://localhost:4341/showcase/kit.html or http://localhost:4341/showcase/prototypes.html (the checkout prototype starts at http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html).
+Run it in this folder, then open http://localhost:4341/showcase/kit.html or http://localhost:4341/showcase/prototypes.html (the checkout prototype starts at http://localhost:4341/e2e-high-level-flow/urban-farm/screens/cart.html?demo).
 
 ## Words
 

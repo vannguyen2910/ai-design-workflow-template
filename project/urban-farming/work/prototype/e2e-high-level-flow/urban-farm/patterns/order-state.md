@@ -20,4 +20,5 @@
 - When the fee is not zero, it has its own line.
 - Cart shows "Subtotal": the delivery choice is not made yet. `[to confirm]`
 - What was confirmed with Complete is kept when you leave and come back.
+- A new buyer's cart is empty. Only a `?demo` link fills it with the sample order.
 - Empty cart: no way into Check out.

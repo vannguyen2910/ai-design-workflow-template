@@ -9,6 +9,7 @@ const o = orders().find(x => x.id === new URLSearchParams(location.search).get('
 page({ title: 'Order', back: 'orders.html' }, () => !o
   ? h(Summary, { heading: 'Order not found', action: Btn('Back to order history', { href: 'orders.html' }) }, Card(h('p', null, 'Order not found.')))
   : h(Summary, { heading: 'Order ' + o.id, action: Btn('Back to order history', { href: 'orders.html' }) },
+      o.method === 'pickup' ? Card(Head('Your pick up code'), h('img', { className: 'qr', src: '../../../assets/images/qr.png', alt: 'Pick up code ' + o.id })) : null,
       Card(Head('Order information'), KV(o.method === 'delivery' ? 'Delivery date' : 'Pick up date', when(o).replace(/^(.*), (\d\d:\d\d)$/, '$2 | $1')), h(Line),
         o.method === 'pickup' ? [KV('Market stall', o.stall), h(Line, { key: 'l' })] : null,
         KV(o.method === 'delivery' ? 'Delivered to' : 'Address', o.method === 'delivery' ? o.address : STALLS[o.stall]), h(Line), KV('Payment', PAY[o.pay]),

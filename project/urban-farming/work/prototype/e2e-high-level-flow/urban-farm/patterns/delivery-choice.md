@@ -18,7 +18,7 @@
 
 ## Must hold
 - One default date and time, the same wherever it shows. `[to confirm]` which date.
-- Order placed: pick up shows code, stall and "Pick up date"; delivery shows address and "Delivery date", no code.
+- Order placed and the order in the history: pick up shows code, stall and "Pick up date"; delivery shows address and "Delivery date", no code.
 
 ## Unknown
 - Delivery area, opening hours, available time slots, weight limit (the prototype always says 3 kg).
