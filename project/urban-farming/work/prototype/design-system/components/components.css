@@ -243,4 +243,10 @@ h3.lead{margin:0;font-size:var(--text-body1-size)}
 /* template page: the screen sits on a stage, centred, above the notes */
 .stage{display:flex;justify-content:center;padding:var(--space-4);border:1px dashed var(--grey-32);border-radius:var(--rounded-2)}
 .stage iframe{background:var(--background-paper)}
+.stage.examples{flex-wrap:wrap;gap:var(--space-4);align-items:flex-start}
+.examples figure{margin:0;width:var(--content-width);max-width:100%}
+.examples figcaption{margin-bottom:var(--space-2)}
+.docs .prose{display:flex;flex-direction:column;gap:var(--space-2)}
+.docs .prose :is(h2,h3){margin-top:var(--space-3)}
+.docs .prose+section{gap:var(--space-2);margin-top:var(--space-3)}
 .docs .caption{color:var(--text-secondary);font-size:var(--text-body2-size)}

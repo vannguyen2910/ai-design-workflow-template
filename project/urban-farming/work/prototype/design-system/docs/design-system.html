@@ -146,8 +146,14 @@ const contrast = () => table(['Text', 'On', 'Ratio', 'AA, normal text'], PAIRS.m
 }));
 
 // ---- Patterns, read from patterns/*.md
-const PATTERNS = ['browse-and-search', 'feedback', 'navigation'];
-const inline = t => t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).map((p, i) => p.startsWith('**') ? h('strong', { key: i }, p.slice(2, -2)) : p.startsWith('`') ? h('code', { key: i }, p.slice(1, -1)) : p);
+const PATTERNS = ['README', 'browse-and-search', 'edit-quantity', 'submit-a-form', 'feedback', 'navigation'];
+const patternName = p => p === 'README' ? 'about patterns' : p.replace(/-/g, ' ');
+const inline = t => t.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([\w-]+\.md\))/).map((p, i) => {
+  if (p.startsWith('**')) return h('strong', { key: i }, p.slice(2, -2));
+  if (p.startsWith('`')) return h('code', { key: i }, p.slice(1, -1));
+  const link = p.match(/^\[(.+)\]\(([\w-]+)\.md\)$/); // a link to another pattern file opens its page here
+  return link ? h('a', { key: i, href: '#' + link[2] }, link[1]) : p;
+});
 const markdown = text => text.trim().split(/\n\s*\n|\n(?=#)/).map((block, i) => {
   const lines = block.split('\n');
   if (lines[0].startsWith('#')) return h(React.Fragment, { key: i }, h(lines[0].startsWith('## ') ? 'h2' : 'h1', null, lines[0].replace(/^#+ /, '')), markdown(lines.slice(1).join('\n')));
@@ -155,10 +161,44 @@ const markdown = text => text.trim().split(/\n\s*\n|\n(?=#)/).map((block, i) => 
   if (lines[0].startsWith('- ')) return h('ul', { key: i }, lines.map((l, j) => h('li', { key: j }, inline(l.slice(2)))));
   return lines[0] ? lines.map((l, j) => h('p', { key: i + '-' + j }, inline(l))) : null;
 });
+// Examples are the real prototype screens, so they never go stale like screenshots do.
+// `act` puts a screen into the state the caption names; it must not save anything, as all frames share one session.
+const type = text => d => { const i = d.querySelector('input'); Object.getOwnPropertyDescriptor(d.defaultView.HTMLInputElement.prototype, 'value').set.call(i, text); i.dispatchEvent(new d.defaultView.Event('input', { bubbles: true })); };
+const send = d => d.querySelector('form').requestSubmit();
+const SCREENS = ROOT + 'e2e-high-level-flow/urban-farm/screens/';
+// [caption, screen, parts of the screen that belong to the pattern, action that puts it in the state]
+const PICK_SEARCH = '.MuiTextField-root:has(input[type=search]), .filters';
+const NO_MATCH = PICK_SEARCH + ', p[role=status], p[role=status] + button';
+const FIELDS = 'form .card:has(input)';
+const EXAMPLES = {
+  'browse-and-search': [['All items: search and filters above the results', 'explore.html', PICK_SEARCH + ', main section:first-of-type'], ['The list narrows as you type', 'explore.html', PICK_SEARCH + ', main section', type('carrot')], ['No match: say so and offer to clear', 'explore.html', NO_MATCH, type('zzz')]],
+  'edit-quantity': [['A stepper on each item; minus is off at the minimum', 'cart.html', '.cartitem'], ['Choosing how many before adding', 'product.html?p=Golden%20Potatoes', '.card:has(.stepper)']],
+  'submit-a-form': [['A label on every field, one button that says what happens', 'signup.html', FIELDS + ', form > button'], ['Sent with fields empty: an error under each one', 'signup.html', FIELDS + ', form > button', send]],
+  feedback: [['Failed input: the message sits under its field', 'signup.html', FIELDS, send], ['Nothing to show: what is empty and one next step', 'explore.html', NO_MATCH, type('zzz')]],
+  navigation: [['Top-level screen: nav bar, current tab marked', 'home.html', '.bottom'], ['Step inside a task: back arrow, no nav bar', 'product.html?p=Golden%20Potatoes', 'header.top']],
+};
+// hide everything in the screen except the kept parts, then fit the frame to what is left
+const crop = (frame, keep) => {
+  const d = frame.contentDocument;
+  if (!d.querySelector(keep)) return;
+  const walk = el => [...el.children].forEach(c => { if (c.matches(keep)) return; if (c.querySelector(keep)) walk(c); else c.style.display = 'none'; });
+  walk(d.body);
+  d.head.appendChild(d.createElement('style')).textContent = 'html{overflow:hidden}body{min-height:0!important;height:auto!important;margin:0!important}main{padding:var(--space-2)!important}.top,.bottom{position:static!important}';
+  // watch the frame itself: a hidden pattern page has no layout until it is shown
+  new ResizeObserver(() => { const tall = d.body.offsetHeight; if (tall) frame.style.height = tall + 2 + 'px'; }).observe(frame);
+};
+const Example = ({ caption, file, keep, act }) => {
+  // the screen renders after the frame loads, so wait for its heading before acting
+  const ready = e => { const frame = e.target; let tries = 50; const wait = () => { const d = frame.contentDocument; if (!d) return; if (!d.querySelector('h1')) return void (tries-- && setTimeout(wait, 100)); const y = scrollY; act?.(d); setTimeout(() => { d.activeElement?.blur(); crop(frame, keep); scrollTo(0, y); }, 100); }; wait(); };
+  return h('figure', null, h('figcaption', null, caption), h('iframe', { src: SCREENS + file, title: 'Example: ' + caption, onLoad: ready }));
+};
+
 const Pattern = ({ name }) => {
   const [text, setText] = React.useState('');
   React.useEffect(() => { fetch(`${ROOT}patterns/${name}.md`).then(r => r.ok ? r.text() : Promise.reject()).then(setText, () => setText(`Could not load patterns/${name}.md. Open this page through the local server.`)); }, []);
-  return h('article', { id: name, className: 'prose' }, markdown(text));
+  const examples = EXAMPLES[name];
+  return h('article', { id: name }, h('div', { className: 'prose' }, markdown(text)),
+    examples && text ? section('Examples', h('div', { className: 'stage examples' }, examples.map(([caption, file, keep, act]) => h(Example, { key: caption, caption, file, keep, act })))) : null);
 };
 
 const TEMPLATES = [
@@ -211,7 +251,7 @@ const NAV = [
   ['Foundations', [...TOKENS.map(([t]) => [t, 'token-' + t.toLowerCase()]), ['Contrast', 'contrast']]],
   ...Object.entries(COMPONENTS).map(([g, list]) => [g, list.map(c => [c.name, id(c.name)])]),
   ['Templates', TEMPLATES.map(([t]) => [t[0].toUpperCase() + t.slice(1), 'template-' + t])],
-  ['Patterns', PATTERNS.map(p => [p.replace(/-/g, ' '), p])],
+  ['Patterns', PATTERNS.map(p => [patternName(p), p])],
 ];
 const GROUPS = NAV.slice(1); // Overview is a link of its own, the rest fold open and shut
 const GROUP_INFO = {

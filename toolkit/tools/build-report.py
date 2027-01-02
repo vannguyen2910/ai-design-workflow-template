@@ -1613,6 +1613,7 @@ class Artifact(object):
         self.media = [str(x) for x in _aslist(self.meta.get("media"))]
         self.embed = str(self.meta.get("embed") or "").lower() in ("true", "yes", "1")
         self.embed_url = str(self.meta.get("embed_url") or "").strip()
+        self.card_url = str(self.meta.get("card_url") or "").strip()  # the Work card opens this page in a new tab, skipping the document page
 
 
 METHOD_ORDER = [
@@ -2378,9 +2379,9 @@ def build(case, out_path, theme="minimal", switcher=False, team=False, bundle=Fa
                 break
         n_media = len(media_of(a)) + len(a.links)
         badge = ('<span class="st st-%s">%s</span>' % (a.status, esc(ART_STATUS.get(a.status, a.status)))) if a.status else ""
-        return ('<a class="acard" href="#/%s" data-type="%s" data-stage="%s" data-text="%s">%s<h3>%s</h3><p>%s</p>'
+        return ('<a class="acard" href="%s"%s data-type="%s" data-stage="%s" data-text="%s">%s<h3>%s</h3><p>%s</p>'
                 '<span class="ameta">%s%s%s</span></a>') % (
-            a.id, esc(a.type), esc(a.stage), esc((a.title + " " + a.summary + " " + a.type).lower()), thumb,
+            esc(a.card_url or "#/" + a.id), ' target="_blank" rel="noopener"' if a.card_url else "", esc(a.type), esc(a.stage), esc((a.title + " " + a.summary + " " + a.type).lower()), thumb,
             esc(a.title), esc(a.summary),
             esc(a.stage) if a.stage else "", (" · " + badge) if badge else "", (" · %d files/links" % n_media) if n_media else "")
 
